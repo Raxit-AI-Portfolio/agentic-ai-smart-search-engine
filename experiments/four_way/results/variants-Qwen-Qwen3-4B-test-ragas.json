@@ -1,0 +1,836 @@
+{
+  "results_file": "variants-Qwen-Qwen3-4B-test.json",
+  "judge_model_name": "gemini-3.5-flash-lite",
+  "ragas_version": "0.4.4",
+  "created_at": "2027-01-02T17:43:03.171187",
+  "summaries": [
+    {
+      "variant": "C0",
+      "scored_count": 58,
+      "mean_faithfulness": 0.8994252873563219,
+      "fully_supported_count": 48,
+      "error_count": 0
+    },
+    {
+      "variant": "C",
+      "scored_count": 58,
+      "mean_faithfulness": 0.8850574712643678,
+      "fully_supported_count": 47,
+      "error_count": 0
+    }
+  ],
+  "scores": [
+    {
+      "question_id": "test-001",
+      "variant": "C0",
+      "answer": "You have 30 days to return the trainers.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-002",
+      "variant": "C0",
+      "answer": "You have 30 calendar days from the delivery date to return the item.",
+      "faithfulness": 0.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-003",
+      "variant": "C0",
+      "answer": "No, you cannot get a refund for the e-book as it is non-returnable once accessed.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-004",
+      "variant": "C0",
+      "answer": "The return window starts on the date the carrier marks the shipment as 'Delivered,' not the order date.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-005",
+      "variant": "C0",
+      "answer": "Yes, the lipstick is returnable as it is a wrong item received.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-006",
+      "variant": "C0",
+      "answer": "If you paid cash at the door (Cash on Delivery), your refund will be issued as eKart Store Credit by default. You can request a bank transfer refund by providing valid bank account details through the returns portal, which takes 7–10 business days to process.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-007",
+      "variant": "C0",
+      "answer": "Bank transfer refunds for cash on delivery (COD) orders take 7–10 business days to process.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-008",
+      "variant": "C0",
+      "answer": "For a change-of-mind return on Furniture & Large Items, the customer is shown the estimated return shipping cost before confirming, and the customer is responsible for return shipping unless the item arrived damaged or defective.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-009",
+      "variant": "C0",
+      "answer": "The inspection of a returned item takes up to 2 business days.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-010",
+      "variant": "C0",
+      "answer": "Once an order has shipped, it cannot be cancelled. You must wait for delivery and then initiate a standard return.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-011",
+      "variant": "C0",
+      "answer": "Yes, customer support leads and above may authorize a one-time policy exception for extenuating circumstances such as being received damaged, defective, or materially different from the listing, or documented illness.",
+      "faithfulness": 0.6666666666666666,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-012",
+      "variant": "C0",
+      "answer": "Yes, for change-of-mind returns on Furniture & Large Items, the customer is shown the estimated return shipping cost before confirming, and the driver can bring the return label.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-015",
+      "variant": "C0",
+      "answer": "The latest you can first reply is within < 4 hours.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-016",
+      "variant": "C0",
+      "answer": "Customer support agents handle public comments through standardized channels, with response SLAs defined in the customer support SOP. Escalations are managed according to the tier structure and authority limits outlined in the document.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-017",
+      "variant": "C0",
+      "answer": "The Trust & Safety queue",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-018",
+      "variant": "C0",
+      "answer": "$750",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-019",
+      "variant": "C0",
+      "answer": "Only Tier 3 (Team Leads / Trust & Safety) agents are allowed to shut down a customer's account.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-020",
+      "variant": "C0",
+      "answer": "The customer's fourth message about the same unresolved issue should be escalated to a Team Lead for review, regardless of the category. The target response time is within 4 hours.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-021",
+      "variant": "C0",
+      "answer": "No, the customer does not need to go to their bank first. Duplicate charges are refunded immediately upon confirmation.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-022",
+      "variant": "C0",
+      "answer": "Verify identity using two of: registered email, registered phone number, last order ID, or billing zip code.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-023",
+      "variant": "C0",
+      "answer": "No, you cannot share another customer's order or account information without that customer's own verification.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-024",
+      "variant": "C0",
+      "answer": "The ticket can close itself after two follow-up attempts, with a 72-hour auto-close applying only after that.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-025",
+      "variant": "C0",
+      "answer": "An order must be boxed within 4 hours of being picked.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-026",
+      "variant": "C0",
+      "answer": "The order is automatically placed 'On Hold' and the customer is notified that additional verification is required.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-027",
+      "variant": "C0",
+      "answer": "If an item cannot be sourced from any FC within 24 hours, the order line is automatically cancelled, the customer is notified, and any captured payment for that line is refunded per [financial_policies.md](financial_policies.md) Section 4.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-028",
+      "variant": "C0",
+      "answer": "No, packing a parcel after the evening cutoff does not count as late. Orders packed after the daily cutoff roll to the next carrier pickup window, and this is reflected in the customer-facing delivery estimate at checkout.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-029",
+      "variant": "C0",
+      "answer": "The carrier will attempt up to 2 additional deliveries on the following business days.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-030",
+      "variant": "C0",
+      "answer": "No, the buyer does not need to return the wrong item before the replacement is sent. A prepaid return label is issued for the incorrect item, and the replacement ships immediately.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-031",
+      "variant": "C0",
+      "answer": "The item does not match what was shipped back (fraud signal), so it is flagged to Trust & Safety and the refund is held pending investigation.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-032",
+      "variant": "C0",
+      "answer": "Regional-language support is available 7:00 AM–11:00 PM local time in each supported market.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-035",
+      "variant": "C0",
+      "answer": "If an order remains 'On Hold' beyond the 7-day authorization expiry window, the OMS automatically re-authorizes the payment method before capture; a failed re-authorization cancels the order line.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-036",
+      "variant": "C0",
+      "answer": "The delivery carrier collects payment on eKart's behalf and remits it via the carrier's standard settlement cycle, which typically takes T+3 business days after delivery confirmation.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-037",
+      "variant": "C0",
+      "answer": "No, a refund is booked as a contra-revenue entry (Sales Returns and Allowances) rather than a new expense.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-038",
+      "variant": "C0",
+      "answer": "Sellers with a chargeback rate exceeding 1% of monthly transaction volume are moved to a 30-day payout cycle and subject to a compliance review.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-039",
+      "variant": "C0",
+      "answer": "A refund above $1,000 requires a second Finance approver before disbursement.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-040",
+      "variant": "C0",
+      "answer": "eKart must respond to verified data subject requests within 30 days under CCPA/CPRA, with a possible 30-day extension for complex requests.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-041",
+      "variant": "C0",
+      "answer": "No, the data cannot be deleted because Legal has issued a litigation hold on it. Records are exempt from standard retention/deletion schedules until the hold is lifted.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-042",
+      "variant": "C0",
+      "answer": "Sellers with a pattern of missed shipping timelines (more than 10% of orders in a rolling 30-day window) trigger a seller performance review and possible suspension.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-043",
+      "variant": "C0",
+      "answer": "An unresolved complaint escalates to the Grievance Officer after 30 days.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-046",
+      "variant": "C0",
+      "answer": "For a $20 order, the standard shipping fee is $4.99.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-047",
+      "variant": "C0",
+      "answer": "You need to spend $35 or more to get Standard delivery for free.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-048",
+      "variant": "C0",
+      "answer": "No, you pay shipping only once. An order split into several packages is charged only once.",
+      "faithfulness": 0.3333333333333333,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-049",
+      "variant": "C0",
+      "answer": "You must place the order before 12:00 noon local time to qualify for same-day delivery.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-050",
+      "variant": "C0",
+      "answer": "No, a wardrobe cannot be delivered the same day. Same-Day Delivery is not available for Furniture & Large Items.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-051",
+      "variant": "C0",
+      "answer": "No, standard deliveries are not made on Sundays.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-052",
+      "variant": "C0",
+      "answer": "Yes, there is an extra cost of $6.99 for remote areas.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-053",
+      "variant": "C0",
+      "answer": "No, eKart does not ship across borders and can only deliver to an address in the same country as the eKart storefront where the order was placed.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-054",
+      "variant": "C0",
+      "answer": "Yes, but there is a $3.99 fee to redirect the order to a different address in the same city.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-055",
+      "variant": "C0",
+      "answer": "Yes, you need a 6-digit delivery code to receive your new laptop that costs $900.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-056",
+      "variant": "C0",
+      "answer": "No, eKart cannot leave packages that need a delivery code with a neighbour or in a safe place.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-057",
+      "variant": "C0",
+      "answer": "A package is held for 7 calendar days at a locker.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-058",
+      "variant": "C0",
+      "answer": "Changing the delivery address a second time after the order has shipped is not allowed. The customer can only redirect the order once to another address in the same city for a $3.99 fee.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-059",
+      "variant": "C0",
+      "answer": "Yes, you will receive $5 eKart Store Credit for the late delivery.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-060",
+      "variant": "C0",
+      "answer": "Express delivery is not offered for aerosols, perfumes, and items with loose lithium batteries as they can only be shipped by road.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-061",
+      "variant": "C0",
+      "answer": "Pre-ordered items are dispatched on the release date.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-066",
+      "variant": "C0",
+      "answer": "If your order was late, you may be eligible for eKart Store Credit. For Express or Same-Day deliveries arriving after the promised date, you receive the shipping fee back as eKart Store Credit. For Standard deliveries arriving more than 3 business days after the promised date, you receive $5 eKart Store Credit. The credit is added automatically within 2 business days of delivery.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-068",
+      "variant": "C0",
+      "answer": "Funds from the customer's card are typically taken after the order is processed and the payment is captured. For COD orders, refunds are issued as eKart Store Credit by default, and bank transfer refunds take 7–10 business days to process. For other payment methods, refunds are processed within 3–5 business days after the returned item is received and inspected, with additional time depending on the issuing bank.",
+      "faithfulness": 0.6666666666666666,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-073",
+      "variant": "C0",
+      "answer": "Finance needs two approvers for refunds above $750.",
+      "faithfulness": 0.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-001",
+      "variant": "C",
+      "answer": "You have 30 days to return the trainers.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-002",
+      "variant": "C",
+      "answer": "You have 30 calendar days from the delivery date to return the item.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-003",
+      "variant": "C",
+      "answer": "No, you cannot get a refund for the e-book as it is non-returnable once accessed.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-004",
+      "variant": "C",
+      "answer": "The return window starts on the date the carrier marks the shipment as 'Delivered,' not the order date.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-005",
+      "variant": "C",
+      "answer": "Yes, the lipstick is returnable as it is a wrong item received.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-006",
+      "variant": "C",
+      "answer": "If you paid cash at the door (Cash on Delivery), your refund will be issued as eKart Store Credit by default. You can request a bank transfer refund by providing valid bank account details through the returns portal, which takes 7–10 business days to process.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-007",
+      "variant": "C",
+      "answer": "Bank transfer refunds for cash on delivery (COD) orders take 7–10 business days to process.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-008",
+      "variant": "C",
+      "answer": "For a change-of-mind return on Furniture & Large Items, the customer is shown the estimated return shipping cost before confirming, and the customer is responsible for return shipping unless the item arrived damaged or defective.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-009",
+      "variant": "C",
+      "answer": "The inspection of a returned item takes up to 2 business days.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-010",
+      "variant": "C",
+      "answer": "Once an order has shipped, it cannot be cancelled. You must wait for delivery and then initiate a standard return.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-011",
+      "variant": "C",
+      "answer": "Yes, customer support leads and above may authorize a one-time policy exception for extenuating circumstances such as being received damaged, defective, or materially different from the listing, or documented illness.",
+      "faithfulness": 0.6666666666666666,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-012",
+      "variant": "C",
+      "answer": "Yes, for change-of-mind returns on Furniture & Large Items, the customer is shown the estimated return shipping cost before confirming, implying that the driver may be able to assist with the return label.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-015",
+      "variant": "C",
+      "answer": "The latest you can first reply is within < 4 hours.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-016",
+      "variant": "C",
+      "answer": "Customer support agents handle public comments through standardized channels, with response SLAs defined in the customer support SOP. Escalations are managed according to the tier structure and authority limits outlined in the document.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-017",
+      "variant": "C",
+      "answer": "The Trust & Safety queue",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-018",
+      "variant": "C",
+      "answer": "$750",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-019",
+      "variant": "C",
+      "answer": "Only Tier 3 (Team Leads / Trust & Safety) agents are allowed to shut down a customer's account.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-020",
+      "variant": "C",
+      "answer": "The customer's fourth message about the same unresolved issue should be escalated to a Team Lead for review, regardless of the category. The target response time is within 4 hours.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-021",
+      "variant": "C",
+      "answer": "No, the customer does not need to go to their bank first. Duplicate charges are refunded immediately upon confirmation.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-022",
+      "variant": "C",
+      "answer": "Verify identity using two of: registered email, registered phone number, last order ID, or billing zip code.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-023",
+      "variant": "C",
+      "answer": "No, you cannot share another customer's order or account information without that customer's own verification.",
+      "faithfulness": 0.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-024",
+      "variant": "C",
+      "answer": "The ticket can close itself after two follow-up attempts, with a 72-hour auto-close applying only after that.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-025",
+      "variant": "C",
+      "answer": "An order must be boxed within 4 hours of being picked.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-026",
+      "variant": "C",
+      "answer": "The order is automatically placed 'On Hold' and the customer is notified that additional verification is required.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-027",
+      "variant": "C",
+      "answer": "If an item cannot be sourced from any FC within 24 hours, the order line is automatically cancelled, the customer is notified, and any captured payment for that line is refunded per [financial_policies.md](financial_policies.md) Section 4.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-028",
+      "variant": "C",
+      "answer": "No, packing a parcel after the evening cutoff does not count as late. Orders packed after the daily cutoff roll to the next carrier pickup window, and this is reflected in the customer-facing delivery estimate at checkout.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-029",
+      "variant": "C",
+      "answer": "The carrier will attempt up to 2 additional deliveries on the following business days.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-030",
+      "variant": "C",
+      "answer": "No, the buyer does not need to return the wrong item before the replacement is sent. A prepaid return label is issued for the incorrect item, and the replacement ships immediately.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-031",
+      "variant": "C",
+      "answer": "The item does not match what was shipped back (fraud signal), so it is flagged to Trust & Safety and the refund is held pending investigation.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-032",
+      "variant": "C",
+      "answer": "Regional-language support is available 7:00 AM–11:00 PM local time in each supported market.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-035",
+      "variant": "C",
+      "answer": "If an order remains 'On Hold' beyond the 7-day authorization expiry window, the OMS automatically re-authorizes the payment method before capture; a failed re-authorization cancels the order line.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-036",
+      "variant": "C",
+      "answer": "The delivery carrier collects payment on eKart's behalf and remits it via the carrier's standard settlement cycle, which typically takes T+3 business days after delivery confirmation.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-037",
+      "variant": "C",
+      "answer": "No, a refund is booked as a contra-revenue entry (Sales Returns and Allowances) rather than a new expense.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-038",
+      "variant": "C",
+      "answer": "Sellers with a chargeback rate exceeding 1% of monthly transaction volume are moved to a 30-day payout cycle and subject to a compliance review.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-039",
+      "variant": "C",
+      "answer": "A refund above $1,000 requires a second Finance approver before disbursement.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-040",
+      "variant": "C",
+      "answer": "eKart must respond to verified data subject requests within 30 days under CCPA/CPRA, with a possible 30-day extension for complex requests.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-041",
+      "variant": "C",
+      "answer": "No, the data cannot be deleted because Legal has issued a litigation hold on it. Records are exempt from standard retention/deletion schedules until the hold is lifted.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-042",
+      "variant": "C",
+      "answer": "Sellers with a pattern of missed shipping timelines (more than 10% of orders in a rolling 30-day window) trigger a seller performance review and possible suspension.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-043",
+      "variant": "C",
+      "answer": "An unresolved complaint escalates to the Grievance Officer after 30 days.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-046",
+      "variant": "C",
+      "answer": "For a $20 order, the standard delivery is free.",
+      "faithfulness": 0.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-047",
+      "variant": "C",
+      "answer": "You need to spend $35 or more to get Standard delivery for free.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-048",
+      "variant": "C",
+      "answer": "No, you pay shipping once.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-049",
+      "variant": "C",
+      "answer": "You must place the order before 12:00 noon local time to qualify for same-day delivery.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-050",
+      "variant": "C",
+      "answer": "No, a wardrobe cannot be delivered the same day. Same-Day Delivery is not available for Furniture & Large Items.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-051",
+      "variant": "C",
+      "answer": "No, standard deliveries are not made on Sundays.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-052",
+      "variant": "C",
+      "answer": "Yes, there is an extra cost of $6.99 for remote areas.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-053",
+      "variant": "C",
+      "answer": "No, eKart does not ship across borders and can only deliver to an address in the same country as the eKart storefront where the order was placed.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-054",
+      "variant": "C",
+      "answer": "Yes, but there is a $3.99 fee to redirect the order to a different address in the same city.",
+      "faithfulness": 0.5,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-055",
+      "variant": "C",
+      "answer": "Yes, you need a 6-digit delivery code to receive your new laptop that costs $900.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-056",
+      "variant": "C",
+      "answer": "No, eKart cannot leave packages that need a delivery code with a neighbour or in a safe place.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-057",
+      "variant": "C",
+      "answer": "A package is held for 7 calendar days at a locker.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-058",
+      "variant": "C",
+      "answer": "Changing the delivery address a second time after the order has shipped is not allowed. The customer can only redirect the order once to another address in the same city for a $3.99 fee.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-059",
+      "variant": "C",
+      "answer": "Yes, you will receive $5 eKart Store Credit for the late delivery.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-060",
+      "variant": "C",
+      "answer": "Express delivery is not offered for aerosols, perfumes, and items with loose lithium batteries as they can only be shipped by road.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-061",
+      "variant": "C",
+      "answer": "Pre-ordered items are dispatched on the release date.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-066",
+      "variant": "C",
+      "answer": "If your order was late, you may be eligible for eKart Store Credit. For Express or Same-Day deliveries arriving after the promised date, you receive the shipping fee back as eKart Store Credit. For Standard deliveries arriving more than 3 business days after the promised date, you receive $5 eKart Store Credit. The credit is added automatically within 2 business days of delivery.",
+      "faithfulness": 1.0,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-068",
+      "variant": "C",
+      "answer": "Funds from the customer's card are typically taken after the order is processed and the payment is captured. For COD orders, refunds are issued as eKart Store Credit by default, and bank transfer refunds take 7–10 business days to process. For other payment methods, refunds are processed within 3–5 business days after the returned item is received and inspected, with additional time depending on the issuing bank.",
+      "faithfulness": 0.6666666666666666,
+      "error_message": ""
+    },
+    {
+      "question_id": "test-073",
+      "variant": "C",
+      "answer": "Finance needs two approvers for refunds above $750.",
+      "faithfulness": 0.0,
+      "error_message": ""
+    }
+  ]
+}

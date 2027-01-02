@@ -35,4 +35,6 @@ def build_step_graph(steps: list[PlanStep]) -> CompiledStateGraph:
         if not has_dependents:
             builder.add_edge(step_id, END)
 
-    return builder.compile()
+    # Only the top-level graph is saved; otherwise this nested graph would inherit the checkpointer and save every
+    # step of every branch too.
+    return builder.compile(checkpointer=False)

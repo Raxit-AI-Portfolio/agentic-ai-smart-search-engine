@@ -1,6 +1,8 @@
 import operator
 from typing import Annotated, Literal
 
+from langchain_core.messages import AnyMessage
+from langgraph.graph.message import add_messages
 from pydantic import BaseModel, Field, computed_field
 
 from agentic_core.state.models.plan_models import Branch, CatalogEntry, StepResult
@@ -9,15 +11,22 @@ Role = Literal["customer", "worker", "manager"]
 ViewMode = Literal["direct", "stepper", "stepper_debug"]
 
 
+class RunContext(BaseModel):
+    """Values for one graph run that are never saved in a checkpoint."""
+
+    # The caller's JWT as "Bearer <token>", forwarded as-is to the API MCP server so customer-api/
+    # operations-api enforce access themselves rather than the graph re-authenticating.
+    authorization_header: str
+
+
 class State(BaseModel):
+    # The conversation so far, kept across turns by the checkpointer; on input, the last item is the current question.
+    messages: Annotated[list[AnyMessage], add_messages] = Field(default_factory=list)
     query: str
     # role must be derived from authorization_header (see
     # agentic_core/services/auth_service.py's build_initial_state), not set
     # independently — otherwise nothing guarantees the two agree.
     role: Role
-    # The caller's JWT, forwarded as-is to the API MCP server so customer-api/
-    # operations-api enforce access themselves rather than the graph re-authenticating.
-    authorization_header: str
     # Manager-only request-time toggle for the extra debug detail in
     # view_mode below. Meaningless for customer/worker — view_mode ignores it
     # for those roles rather than trusting the caller to only set it when

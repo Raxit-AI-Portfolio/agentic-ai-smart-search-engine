@@ -96,7 +96,9 @@ def _execute(prompt: str) -> None:
                 )
 
     try:
-        final = run_query(prompt, auth.token, st.session_state["debug_enabled"], _on_update)
+        final = run_query(
+            prompt, auth.token, st.session_state["thread_id"], st.session_state["debug_enabled"], _on_update
+        )
         final_state = State(**final)
         st.session_state["messages"].append({"role": "assistant", "content": final_state.answer})
         st.session_state["last_step_results"] = final_state.step_results

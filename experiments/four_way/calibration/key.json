@@ -1,0 +1,212 @@
+[
+  {
+    "sample_number": 1,
+    "question_id": "dev-013",
+    "variant": "D",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate correctly states not to issue a refund and provides appropriate guidance that aligns with the reference answer's key facts."
+  },
+  {
+    "sample_number": 2,
+    "question_id": "dev-002",
+    "variant": "C",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate incorrectly states that clearance items may be non-returnable and tells the user to contact support instead of giving the specific return policy for damaged items."
+  },
+  {
+    "sample_number": 3,
+    "question_id": "dev-024",
+    "variant": "D",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer misses the key fact that the seller has 5 business days to respond."
+  },
+  {
+    "sample_number": 4,
+    "question_id": "dev-005",
+    "variant": "C",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer incorrectly introduces extra reasons for a partial refund, such as a restocking fee or store credit, which are not present in the reference answer."
+  },
+  {
+    "sample_number": 5,
+    "question_id": "dev-001",
+    "variant": "C0",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate incorrectly states a 30-day return window instead of the 15 days specified in the reference answer."
+  },
+  {
+    "sample_number": 6,
+    "question_id": "dev-018",
+    "variant": "D",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer incorrectly states funds are deducted when the transaction is settled instead of when the order moves to Processing."
+  },
+  {
+    "sample_number": 7,
+    "question_id": "dev-006",
+    "variant": "C0",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate incorrectly suggests that the order can still be cancelled even though it has been past the one-hour limit for personalized items."
+  },
+  {
+    "sample_number": 8,
+    "question_id": "dev-004",
+    "variant": "C0",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate correctly identifies that store credit is the quickest option and includes the correct processing time."
+  },
+  {
+    "sample_number": 9,
+    "question_id": "dev-022",
+    "variant": "D",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer is vague and fails to mention the specific 7-year retention period required for tax and audit obligations as stated in the reference answer."
+  },
+  {
+    "sample_number": 10,
+    "question_id": "dev-012",
+    "variant": "C",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate correctly identifies that the issue goes to Tier 3 and that Legal is notified."
+  },
+  {
+    "sample_number": 11,
+    "question_id": "dev-013",
+    "variant": "C0",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate answer accurately captures all the key facts and instructions from the reference answer without any contradictions."
+  },
+  {
+    "sample_number": 12,
+    "question_id": "dev-020",
+    "variant": "D",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer incorrectly states that the bank absorbs the fee instead of eKart or the seller."
+  },
+  {
+    "sample_number": 13,
+    "question_id": "dev-022",
+    "variant": "C",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate correctly states that purchase history cannot be fully erased because it must be kept for 7 years for tax and audit obligations."
+  },
+  {
+    "sample_number": 14,
+    "question_id": "dev-014",
+    "variant": "C",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer misses the requirement that a carrier trace must open and remain unresolved for 3 business days before the parcel is treated as lost."
+  },
+  {
+    "sample_number": 15,
+    "question_id": "dev-020",
+    "variant": "C0",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer misses the crucial distinction that the penalty is deducted from the seller's payout for seller-fulfilled orders where the seller is at fault."
+  },
+  {
+    "sample_number": 16,
+    "question_id": "dev-005",
+    "variant": "C0",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate answer includes all the key facts from the reference answer regarding missing packaging, tags, accessories, and partial bundle returns, even though it adds extra details."
+  },
+  {
+    "sample_number": 17,
+    "question_id": "dev-014",
+    "variant": "D",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer incorrectly states the parcel is marked as lost after 5 days without mentioning the carrier trace process and 3 business days, and misses the option for a free reshipment."
+  },
+  {
+    "sample_number": 18,
+    "question_id": "dev-007",
+    "variant": "C",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate correctly identifies that eKart customer support can provide assistance when a seller fails to accept a return."
+  },
+  {
+    "sample_number": 19,
+    "question_id": "dev-004",
+    "variant": "C",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate correctly identifies that store credit is the quickest option and includes the correct processing timeframe of 1 business day."
+  },
+  {
+    "sample_number": 20,
+    "question_id": "dev-024",
+    "variant": "C0",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate answer includes all the key facts from the reference answer and provides additional consistent details."
+  },
+  {
+    "sample_number": 21,
+    "question_id": "dev-016",
+    "variant": "D",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer is missing the key fact that the review must happen within 2 hours."
+  },
+  {
+    "sample_number": 22,
+    "question_id": "dev-012",
+    "variant": "C0",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate correctly identified that the call should be handed to Tier 3 with Legal notified."
+  },
+  {
+    "sample_number": 23,
+    "question_id": "dev-023",
+    "variant": "C0",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate's answer correctly captures all key facts of the reference answer, including forwarding it unanswered to Legal within 24 hours and not responding to the requester."
+  },
+  {
+    "sample_number": 24,
+    "question_id": "dev-015",
+    "variant": "C",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate answer accurately captures all the key facts from the reference answer without introducing any contradictions."
+  },
+  {
+    "sample_number": 25,
+    "question_id": "dev-012",
+    "variant": "D",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate correctly identifies Tier 3 as the escalation path and includes notifying Legal."
+  },
+  {
+    "sample_number": 26,
+    "question_id": "dev-022",
+    "variant": "C0",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate answer accurately captures the key fact that purchase history cannot be fully erased because order and transaction records must be retained for 7 years for tax and audit obligations."
+  },
+  {
+    "sample_number": 27,
+    "question_id": "dev-015",
+    "variant": "D",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer misses the key facts about warehouse staff intercepting the box at the pack station, returning items to stock, and logging it as an Intercepted Cancellation."
+  },
+  {
+    "sample_number": 28,
+    "question_id": "dev-015",
+    "variant": "C0",
+    "judge_is_correct": true,
+    "judge_reason": "The candidate accurately captures all key facts from the reference answer including warehouse staff intercepting the package at the pack station, returning items to stock, and logging it as an Intercepted Cancellation."
+  },
+  {
+    "sample_number": 29,
+    "question_id": "dev-014",
+    "variant": "C0",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer misses the crucial fact that a carrier trace must open and remain unresolved for 3 business days after the initial 5 days without movement."
+  },
+  {
+    "sample_number": 30,
+    "question_id": "dev-005",
+    "variant": "D",
+    "judge_is_correct": false,
+    "judge_reason": "The candidate answer introduces a restocking fee explanation instead of the actual reasons stated in the policy, such as missing packaging, use, or partial bundle returns."
+  }
+]

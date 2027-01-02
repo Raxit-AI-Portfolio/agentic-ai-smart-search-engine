@@ -49,7 +49,7 @@ async def get_payment_method(
     current_user: CurrentUser = Depends(get_current_user),
     pool: asyncpg.Pool = Depends(get_pool),
 ) -> PaymentMethodOut:
-    """ONE payment method, given its known payment_method_id."""
+    """ONE payment method, given its known payment_method_id. Returns payment_type (Credit Card or Debit Card) and card_last_four."""
     row = await pool.fetchrow(
         "SELECT * FROM ss.customer_payment WHERE payment_method_id = $1", payment_method_id
     )

@@ -130,8 +130,8 @@ CREATE TABLE dbo.special_price (
 -- functions returns against the caller's own JWT customer_id claim.
 -- ============================================================
 
--- Internal helper, not part of the requested SP list: special-price-aware
--- order total, reused by get_invoice_date_and_total and the 3 order views.
+-- Helper, not part of the requested SP list: special-price-aware order total,
+-- used by the pending_orders and rejected_or_refunded_orders views.
 CREATE FUNCTION ss.order_amount(p_order_id INTEGER)
 RETURNS NUMERIC
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
@@ -144,11 +144,10 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     WHERE op.order_id = p_order_id;
 $$;
 COMMENT ON FUNCTION ss.order_amount(INTEGER) IS
-    'INTERNAL ONLY — not granted to any role, do not call directly. Special-price-aware total for one order, used inside other functions/views.';
+    'Special-price-aware total (before tax) for ONE order, given its known order_id. Manager only.';
 -- Postgres grants EXECUTE to PUBLIC on every new function by default, so
--- without this, "not granted to any role" above would be false — every login
--- role (including customer/worker) could call it despite never being an
--- explicit grantee. The blanket `REVOKE ... FROM PUBLIC` further down (after
+-- without this every login role (including customer/worker) could call it.
+-- The blanket `REVOKE ... FROM PUBLIC` further down (after
 -- the roles/grants section header) covers the rest of the ss schema; this one
 -- is redundant with it but kept for clarity right next to the function it
 -- protects.
@@ -419,7 +418,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     JOIN dbo.orders o ON o.order_id = i.order_id;
 $$;
 COMMENT ON FUNCTION ss.get_invoices() IS
-    'ALL invoices for ALL orders (no filter, no args) — worker/manager only.';
+    'ALL invoices for ALL orders (no args), with customer_id, invoice_date, order_amount, tax_amount. Individual invoice rows; for revenue by customer or month use revenue_by_customer_monthly. worker/manager only.';
 
 CREATE FUNCTION ss.get_invoice(p_invoice_id INTEGER)
 RETURNS TABLE (invoice_id INTEGER, order_id INTEGER, customer_id INTEGER, payment_id INTEGER, invoice_date TIMESTAMP, order_amount NUMERIC, tax_amount NUMERIC)
@@ -440,7 +439,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     WHERE i.invoice_id = p_invoice_id;
 $$;
 COMMENT ON FUNCTION ss.get_invoice_date_and_total(INTEGER) IS
-    'Just the date and total_amount (order_amount + tax_amount, revenue) for ONE invoice, given its known invoice_id — worker/manager only. This is the resource to sum for revenue questions, not order_amount (internal-only).';
+    'Date and total_amount (order_amount + tax_amount) for ONE invoice, given its known invoice_id. Not for totals across invoices; use get_invoices() for that. worker/manager only.';
 
 CREATE FUNCTION ss.get_invoice_by_customer(p_customer_id INTEGER, p_invoice_id INTEGER)
 RETURNS TABLE (invoice_id INTEGER, order_id INTEGER, payment_id INTEGER, invoice_date TIMESTAMP, order_amount NUMERIC, tax_amount NUMERIC)
@@ -472,7 +471,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     WHERE invoice_date::date = p_date;
 $$;
 COMMENT ON FUNCTION ss.get_invoices_by_date(DATE) IS
-    'Invoices issued on exactly ONE calendar day (not a range) — takes a single p_date, not a start/end pair. Manager only. To total revenue over a month, this must be called once per day in the range (or via a broader manual query) — there is no start/end-date revenue function.';
+    'Invoices issued on exactly ONE calendar day (single p_date, not a range). Manager only. For monthly revenue use revenue_by_customer_monthly; for other ranges use get_invoices() and filter invoice_date.';
 
 -- --- Delivery --------------------------------------------------------------
 
@@ -563,6 +562,18 @@ CREATE VIEW ss.rejected_or_refunded_orders AS
 COMMENT ON VIEW ss.rejected_or_refunded_orders IS
     'ALL orders with status Cancelled, Refunded, or Returned, across ALL customers, each with its order_amount total — no filter, no args, manager only.';
 
+-- Month filter, tax and grouping are fixed here because generated SQL got
+-- them wrong too often.
+CREATE VIEW ss.revenue_by_customer_monthly AS
+    SELECT o.customer_id,
+           date_trunc('month', i.invoice_date)::date AS revenue_month,
+           SUM(i.order_amount + i.tax_amount) AS total_revenue
+    FROM dbo.invoice i
+    JOIN dbo.orders o ON o.order_id = i.order_id
+    GROUP BY o.customer_id, date_trunc('month', i.invoice_date);
+COMMENT ON VIEW ss.revenue_by_customer_monthly IS
+    'Total revenue (tax included) per customer per month, already summed; revenue_month is the first day of the month. Use for any revenue question by customer or month: filter revenue_month in one step. manager only.';
+
 -- ============================================================
 -- Roles & grants
 -- c = customer, w = worker, m = manager, matching the request's cwm shorthand.
@@ -648,8 +659,9 @@ GRANT EXECUTE ON FUNCTION
 
 -- m only
 GRANT EXECUTE ON FUNCTION ss.get_invoices_by_date(DATE) TO manager;
-GRANT SELECT ON ss.completed_orders, ss.pending_orders, ss.rejected_or_refunded_orders TO manager;
+GRANT SELECT ON ss.completed_orders, ss.pending_orders, ss.rejected_or_refunded_orders,
+    ss.revenue_by_customer_monthly TO manager;
 
--- NOTE: ss.order_amount is an internal helper (not in the original SP/View
--- list) and is intentionally NOT granted to customer/worker/manager; it only
--- runs as SECURITY DEFINER from inside the views/functions above.
+-- Postgres checks a function called inside a view against the querying role,
+-- not the view owner, so the two views using ss.order_amount need this grant.
+GRANT EXECUTE ON FUNCTION ss.order_amount(INTEGER) TO manager;

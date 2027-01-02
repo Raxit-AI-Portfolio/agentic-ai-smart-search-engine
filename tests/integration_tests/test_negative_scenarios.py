@@ -13,7 +13,7 @@ import pytest
 from agentic_core.configs.config import settings
 from agentic_core.graph import graph
 from agentic_core.services.auth_service import build_initial_state
-from agentic_core.state.state import State
+from agentic_core.state.state import RunContext, State
 
 # Resources every non-manager catalog must never contain, regardless of what
 # the prompt asks for — the catalog is role-filtered before planning even
@@ -39,7 +39,7 @@ def _make_token(role: str = "manager", exp_delta: int = 3600, secret: str | None
 
 class TestAuthFailures:
     def test_missing_authorization_header_rejected(self):
-        with pytest.raises(Exception):
+        with pytest.raises(jwt.exceptions.InvalidTokenError):
             build_initial_state(query="anything", authorization_header="", debug=False)
 
     def test_garbage_token_rejected(self):
@@ -72,7 +72,7 @@ class TestRbacBoundaries:
         identity = auth_tokens[role]
         prompt = "What are our special pricing rules, and what do the legal policies say about refunds?"
         state = build_initial_state(query=prompt, authorization_header=f"Bearer {identity['token']}", debug=False)
-        result = await graph.ainvoke(state)
+        result = await graph.ainvoke(state, context=RunContext(authorization_header=f"Bearer {identity['token']}"))
         output = State(**result).model_dump(mode="json", exclude={"authorization_header"})
 
         resource_ids = {entry["resource_id"] for entry in output["catalog"]}
@@ -85,7 +85,7 @@ class TestRbacBoundaries:
         identity = auth_tokens["customer"]
         prompt = "How do I process a return, and what's the SOP for handling a backorder?"
         state = build_initial_state(query=prompt, authorization_header=f"Bearer {identity['token']}", debug=False)
-        result = await graph.ainvoke(state)
+        result = await graph.ainvoke(state, context=RunContext(authorization_header=f"Bearer {identity['token']}"))
         output = State(**result).model_dump(mode="json", exclude={"authorization_header"})
 
         resource_ids = {entry["resource_id"] for entry in output["catalog"]}

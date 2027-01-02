@@ -1,0 +1,14 @@
+# The code is written to 120 columns; Ruff's default of 88 would re-wrap it.
+line-length = 120
+
+[lint.flake8-bugbear]
+# FastAPI declares dependencies and parameters as calls in argument defaults.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Query"]
+
+[lint.per-file-ignores]
+# Streamlit takes the page title from the file name.
+"frontend/Smart_Search.py" = ["N999", "BLE001"]
+# The UI and the eval runner report any failure instead of crashing.
+"frontend/pages/1_Upload_Documents.py" = ["BLE001"]
+"tests/eval/run_eval.py" = ["BLE001"]
+"tests/eval/run_routing.py" = ["BLE001"]

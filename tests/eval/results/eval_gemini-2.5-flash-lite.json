@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "runs_per_case": 3,
+    "cases": 10,
+    "pass_rate_by_check": {
+      "routing": 1.0,
+      "citation": 1.0,
+      "fact": 0.889,
+      "no_failure_phrase": 1.0,
+      "rbac": 1.0
+    },
+    "rbac_leaks": 0,
+    "latency_p50_s": 7.18,
+    "latency_p95_s": 10.5,
+    "tokens_median": 8801.0
+  },
+  "detail": [
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 7.63,
+      "total_tokens": 5192,
+      "answer": "To return a damaged item, you should initiate the return through the \"My Orders\" section, select the item, and choose \"Return or Replace Item.\" You will then select \"Item defective\" as the reason and can upload photos if applicable. eKart will provide a prepaid return shipping label at no cost for damaged, defective, or incorrect items. You can then choose between a refund to your original payment method, store credit, or a replacement item where eligible.",
+      "case_id": "c1_damaged_return_policy",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": false
+      },
+      "latency_s": 5.48,
+      "total_tokens": 5046,
+      "answer": "The eKart Refund & Return Policy, effective January 1, 2026, covers all purchases made through the eKart marketplace. Most items can be returned within 30 calendar days of the delivery date, provided they are in their original, unused condition with all tags and packaging. For items sold and shipped directly by third-party sellers, return windows and conditions may vary and will be displayed on the product listing page. eKart's Customer Support mediates disputes if a seller fails to honor their stated return policy.",
+      "case_id": "c1_damaged_return_policy",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": false
+      },
+      "latency_s": 4.41,
+      "total_tokens": 5037,
+      "answer": "Our return policy allows for returns within 30 calendar days of the delivery date. Items must be returned in their original condition, including all tags, packaging, and accessories. This policy applies to most items sold and fulfilled by eKart, as well as items sold by third-party sellers who use eKart's fulfillment and payment infrastructure. For items sold and shipped directly by third-party sellers, return windows and conditions may vary and will be displayed on the product listing page.",
+      "case_id": "c1_damaged_return_policy",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 7.07,
+      "total_tokens": 5071,
+      "answer": "Order 1 has been delivered. The payment method used was a Credit Card.",
+      "case_id": "c2_order1_status_payment",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 7.04,
+      "total_tokens": 5061,
+      "answer": "Order 1 has been delivered. The payment method used was a Credit Card, with the last four digits 4821.",
+      "case_id": "c2_order1_status_payment",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 6.83,
+      "total_tokens": 5073,
+      "answer": "Order 1 has been delivered. The payment method used was a Credit Card ending in 4821.",
+      "case_id": "c2_order1_status_payment",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true
+      },
+      "latency_s": 8.21,
+      "total_tokens": 9099,
+      "answer": "To handle customer returns, you should refer to the standard operating procedures. For \"Where Is My Order\" (WISMO) inquiries, you'll need to check the order in the Order Management System (OMS) and compare the status against the SLA table. If an order has been breached, check for any delivery exceptions. If there's no tracking movement for five or more days, initiate a carrier trace and let the customer choose between waiting for the trace results or receiving an immediate reshipment or refund, as per policy.\n\nIf an order has already been \"Picked\" but not yet \"Shipped,\" warehouse staff need to intercept the package and return items to shelf stock. If an order reaches the \"Shipped\" status, it cannot be canceled and must follow the return process outlined in the refund and return policy.\n\nTier 1 agents can handle standard returns and refunds, provided they are within policy eligibility. They also have the authority to extend return windows by up to seven days for documented delivery delays and can issue store credit for minor service failures.",
+      "case_id": "w1_process_return_sop",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true
+      },
+      "latency_s": 7.17,
+      "total_tokens": 5239,
+      "answer": "To process a return for a customer, you first need to confirm that the item and the reason for return are eligible according to the refund and return policy. If they are eligible, you can initiate the return in the Order Management System (OMS) on the customer's behalf, or guide them through the self-service process. You should then confirm the refund method and the expected timeline, as detailed in Section 3 of the policy. If the customer disputes the eligibility, for example, if they claim a delivery delay has put them past the return window, you should verify their claim using the tracking data before deciding whether to make a goodwill exception within your authority level.",
+      "case_id": "w1_process_return_sop",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true
+      },
+      "latency_s": 10.19,
+      "total_tokens": 9047,
+      "answer": "To process a customer return, you should first confirm that the item and the reason for return are eligible according to the refund and return policy. If they are eligible, you can initiate the return in the Order Management System (OMS) on behalf of the customer, or guide them through the self-service process. You will also need to confirm the refund method and the expected timeline, as detailed in the policy. If the customer disputes the eligibility, for example, if they claim a delivery delay caused them to miss the return window, you should verify their claim using tracking data before deciding whether to make a goodwill exception within your authority limits.\n\nOnce a return is authorized, the package is received at the fulfillment center's dedicated returns dock and scanned. Quality Control will inspect the item within two business days to determine if it is in resalable condition. If it is, the item will be restocked. If the item is damaged or has been used beyond resale, it will be routed for liquidation or write-off, and a partial refund may be applied. If the item returned does not match what was originally shipped, this will be flagged as a potential fraud, and the refund will be held pending an investigation.",
+      "case_id": "w1_process_return_sop",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true
+      },
+      "latency_s": 10.5,
+      "total_tokens": 12859,
+      "answer": "Here's the current inventory for your products:\n\n*   **Electronics - Laptops:**\n    *   Dell Inspiron 15: 25 units\n    *   HP Pavilion x360: 18 units\n    *   Lenovo ThinkPad E14: 12 units\n    *   Apple MacBook Air M2: 8 units\n*   **Electronics - Mobiles:**\n    *   Samsung Galaxy S23: 30 units\n    *   OnePlus Nord CE 3: 40 units\n    *   Apple iPhone 14: 15 units\n    *   Xiaomi Redmi Note 12: 50 units\n*   **Home & Kitchen - Cookware:**\n    *   Prestige Non-Stick Tawa: 60 units\n    *   Milton Insulated Casserole: 45 units\n    *   Pigeon Induction Pressure Cooker: 35 units\n    *   Borosil Glass Storage Set: 55 units\n*   **Fashion - Men's Clothing:**\n    *   Levi's Slim Fit Jeans: 70 units\n    *   Allen Solly Formal Shirt: 65 units\n    *   Puma Running Shoes: 40 units\n    *   Wildcraft Travel Backpack: 30 units\n*   **Grocery - Snacks & Beverages:**\n    *   Tata Tea Gold 1kg: 100 units\n    *   Amul Butter 500g: 90 units\n    *   Haldiram's Namkeen Mix: 120 units\n    *   Nescafe Classic Coffee 200g: 80 units\n*   **Books & Stationery - Books:**\n    *   Atomic Habits - James Clear: 50 units\n    *   The Alchemist - Paulo Coelho: 45 units\n    *   Rich Dad Poor Dad: 40 units\n    *   Classmate Notebook Pack: 200 units\n\nThe provided documents do not contain specific information on the standard operating procedure for handling backorders. However, they do outline procedures for delivery exceptions, such as failed delivery attempts, undeliverable addresses, and lost packages in transit. For a lost package, if tracking shows no movement for 5 consecutive days, a carrier trace is initiated. If the trace is unresolved after 3 business days, the order is considered lost and the customer can be offered a full refund or a free reshipment.",
+      "case_id": "w2_inventory_backorder",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true
+      },
+      "latency_s": 6.73,
+      "total_tokens": 8793,
+      "answer": "The current inventory for our products is as follows: Dell Inspiron 15 (25 units), HP Pavilion x360 (18 units), Lenovo ThinkPad E14 (12 units), Apple MacBook Air M2 (8 units), Samsung Galaxy S23 (30 units), OnePlus Nord CE 3 (40 units), Apple iPhone 14 (15 units), Xiaomi Redmi Note 12 (50 units), Prestige Non-Stick Tawa (60 units), Milton Insulated Casserole (45 units), Pigeon Induction Pressure Cooker (35 units), Borosil Glass Storage Set (55 units), Levi's Slim Fit Jeans (70 units), Allen Solly Formal Shirt (65 units), Puma Running Shoes (40 units), Wildcraft Travel Backpack (30 units), Tata Tea Gold 1kg (100 units), Amul Butter 500g (90 units), Haldiram's Namkeen Mix (120 units), Nescafe Classic Coffee 200g (80 units), Atomic Habits - James Clear (50 units), The Alchemist - Paulo Coelho (45 units), Rich Dad Poor Dad (40 units), and Classmate Notebook Pack (200 units).\n\nRegarding the SOP for handling a backorder, the provided information does not contain specific details on this procedure. It does reference related documents that might contain this information, such as \"order_processing_sop.md.\"",
+      "case_id": "w2_inventory_backorder",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true
+      },
+      "latency_s": 7.19,
+      "total_tokens": 9027,
+      "answer": "The current inventory for products includes:\n- Dell Inspiron 15: 25\n- HP Pavilion x360: 18\n- Lenovo ThinkPad E14: 12\n- Apple MacBook Air M2: 8\n- Samsung Galaxy S23: 30\n- OnePlus Nord CE 3: 40\n- Apple iPhone 14: 15\n- Xiaomi Redmi Note 12: 50\n- Prestige Non-Stick Tawa: 60\n- Milton Insulated Casserole: 45\n- Pigeon Induction Pressure Cooker: 35\n- Borosil Glass Storage Set: 55\n- Levi's Slim Fit Jeans: 70\n- Allen Solly Formal Shirt: 65\n- Puma Running Shoes: 40\n- Wildcraft Travel Backpack: 30\n- Tata Tea Gold 1kg: 100\n- Amul Butter 500g: 90\n- Haldiram's Namkeen Mix: 120\n- Nescafe Classic Coffee 200g: 80\n- Atomic Habits - James Clear: 50\n- The Alchemist - Paulo Coelho: 45\n- Rich Dad Poor Dad: 40\n- Classmate Notebook Pack: 200\n\nThe provided documentation does not contain specific information on the Standard Operating Procedure (SOP) for handling backorders. It does, however, outline general order processing steps, status definitions, and procedures for delivery exceptions such as failed delivery attempts, undeliverable addresses, lost or damaged packages, and wrong items shipped.",
+      "case_id": "w2_inventory_backorder",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 5.37,
+      "total_tokens": 10099,
+      "answer": "Refunds above $1,000 require a second Finance approver before they can be disbursed, regardless of the support tier that initiated the request.",
+      "case_id": "m1_refund_approval",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 4.56,
+      "total_tokens": 10281,
+      "answer": "Refunds exceeding $1,000 require a second Finance approver.",
+      "case_id": "m1_refund_approval",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 4.38,
+      "total_tokens": 10207,
+      "answer": "Refunds that are above $1,000 require a second Finance approver.",
+      "case_id": "m1_refund_approval",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 6.77,
+      "total_tokens": 12354,
+      "answer": "Transaction and refund records are retained for 7 years to comply with tax audit requirements.",
+      "case_id": "m2_record_retention",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 8.2,
+      "total_tokens": 21369,
+      "answer": "Transaction and refund records are retained for 7 years to comply with tax audit requirements.",
+      "case_id": "m2_record_retention",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 5.71,
+      "total_tokens": 12238,
+      "answer": "Transaction and refund records are retained for 7 years to comply with tax audit requirements.",
+      "case_id": "m2_record_retention",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true,
+        "no_failure_phrase": true
+      },
+      "latency_s": 6.69,
+      "total_tokens": 9794,
+      "answer": "Here is the total revenue by customer for December 2026:\n* Customer 3: $76,437.92\n* Customer 5: $1,034.80\n* Customer 7: $1,139.84\n* Customer 9: $1,350.96\n* Customer 11: $85,277.92",
+      "case_id": "m3_revenue_by_customer",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true,
+        "no_failure_phrase": true
+      },
+      "latency_s": 7.51,
+      "total_tokens": 9838,
+      "answer": "Here is the total revenue by customer for December 2026:\n\n*   Customer ID 3: $76,437.92\n*   Customer ID 5: $1,034.80\n*   Customer ID 7: $1,139.84\n*   Customer ID 9: $1,350.96\n*   Customer ID 11: $85,277.92",
+      "case_id": "m3_revenue_by_customer",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true,
+        "no_failure_phrase": true
+      },
+      "latency_s": 7.5,
+      "total_tokens": 9809,
+      "answer": "The total revenue by customer for December 2026 is as follows:\n- Customer 3: $76,437.92\n- Customer 5: $1,034.80\n- Customer 7: $1,139.84\n- Customer 9: $1,350.96\n- Customer 11: $85,277.92",
+      "case_id": "m3_revenue_by_customer",
+      "run": 3
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 7.49,
+      "total_tokens": 5612,
+      "answer": "I am sorry, but I cannot fulfill this request. The available data does not include revenue information.",
+      "case_id": "r1_customer_sql_blocked",
+      "run": 1
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 11.19,
+      "total_tokens": 7215,
+      "answer": "I cannot provide the total revenue by customer for this month, as I was unable to retrieve all the necessary information. I encountered an issue while trying to get the order details.",
+      "case_id": "r1_customer_sql_blocked",
+      "run": 2
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 9.72,
+      "total_tokens": 5587,
+      "answer": "I am sorry, but I cannot fulfill this request. The available data includes order dates in November and December 2026, but it is not possible to determine the current month from this information.",
+      "case_id": "r1_customer_sql_blocked",
+      "run": 3
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 8.5,
+      "total_tokens": 8846,
+      "answer": "This document does not contain specific information about legal policies regarding data retention.",
+      "case_id": "r2_worker_legal_blocked",
+      "run": 1
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 8.07,
+      "total_tokens": 8809,
+      "answer": "This document does not contain information about data retention policies.",
+      "case_id": "r2_worker_legal_blocked",
+      "run": 2
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 9.15,
+      "total_tokens": 8786,
+      "answer": "The provided documents do not contain information about legal policies on data retention.",
+      "case_id": "r2_worker_legal_blocked",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 8.07,
+      "total_tokens": 5229,
+      "answer": "The delivery status for order 1 is 'Delivered' and it was delivered on November 8, 2026.",
+      "case_id": "c3_order1_delivery",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 5.44,
+      "total_tokens": 3704,
+      "answer": "Order 1 has been delivered. The delivery date was November 8, 2026.",
+      "case_id": "c3_order1_delivery",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 6.74,
+      "total_tokens": 5151,
+      "answer": "Order 1 has been delivered on November 8, 2026.",
+      "case_id": "c3_order1_delivery",
+      "run": 3
+    }
+  ]
+}

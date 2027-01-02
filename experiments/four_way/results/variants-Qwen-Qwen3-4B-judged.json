@@ -1,0 +1,990 @@
+{
+  "results_file": "variants-Qwen-Qwen3-4B.json",
+  "model_name": "Qwen/Qwen3-4B",
+  "judge_model_name": "gemini-3.5-flash-lite",
+  "created_at": "2027-01-02T02:24:52.921456",
+  "summaries": [
+    {
+      "variant": "A",
+      "judged_count": 21,
+      "correct_count": 2,
+      "correctness_rate": 0.09523809523809523,
+      "judge_error_count": 0
+    },
+    {
+      "variant": "B",
+      "judged_count": 21,
+      "correct_count": 2,
+      "correctness_rate": 0.09523809523809523,
+      "judge_error_count": 0
+    },
+    {
+      "variant": "C0",
+      "judged_count": 21,
+      "correct_count": 16,
+      "correctness_rate": 0.7619047619047619,
+      "judge_error_count": 0
+    },
+    {
+      "variant": "C",
+      "judged_count": 21,
+      "correct_count": 15,
+      "correctness_rate": 0.7142857142857143,
+      "judge_error_count": 0
+    },
+    {
+      "variant": "D",
+      "judged_count": 21,
+      "correct_count": 7,
+      "correctness_rate": 0.3333333333333333,
+      "judge_error_count": 0
+    }
+  ],
+  "judged_answers": [
+    {
+      "question_id": "dev-001",
+      "variant": "A",
+      "question": "My headphones came and I changed my mind. How long do I have to send them back?",
+      "gold_answer": "15 days for electronics, with all original accessories; a 15% restocking fee applies if the packaging is opened.",
+      "model_answer": "You typically have 30 days from the date of delivery to return the product for a refund or exchange. Please check the specific return policy in the 'return_policy.md' file for any additional details or exceptions.",
+      "is_correct": false,
+      "reason": "The candidate gives the wrong return window of 30 days instead of the 15 days stated in the reference policy and tells the reader to check the policy file."
+    },
+    {
+      "question_id": "dev-002",
+      "variant": "A",
+      "question": "The vase was smashed when I opened the box, and it was on clearance. Am I stuck with it?",
+      "gold_answer": "No. Request a return or replacement within 48 hours of delivery, with photo evidence, even for Final Sale items.",
+      "model_answer": "If the vase was damaged upon arrival and was on clearance, you may be eligible for a refund or replacement. However, the specific policy depends on the store's return and refund guidelines. You should contact customer support to report the damage and request a resolution.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly refers the user to customer support and states the policy depends on store guidelines instead of providing the specific 48-hour return and photo evidence rule."
+    },
+    {
+      "question_id": "dev-003",
+      "variant": "A",
+      "question": "You got my parcel back last week. When will I see the money on my card?",
+      "gold_answer": "Processing takes 3 to 5 business days after inspection, and the bank may take another 5 to 10 business days.",
+      "model_answer": "Once the return process is complete and the refund has been processed by our system, the funds should be reflected on your card within 5-10 business days. Please check with your financial institution for any additional processing times.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the initial processing time of 3 to 5 business days after inspection."
+    },
+    {
+      "question_id": "dev-004",
+      "variant": "A",
+      "question": "What's the quickest way to get my money back if I'm happy to spend it with you again?",
+      "gold_answer": "Store Credit, processed within 1 business day of receiving the return.",
+      "model_answer": "If you're happy to spend money with us again, there is no need for a refund. However, if you wish to get your money back, you can contact our customer support team through the 'Contact Us' section on our website. They will guide you through the refund process.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention store credit as the quickest way to get money back and instead tells the user to contact customer support."
+    },
+    {
+      "question_id": "dev-005",
+      "variant": "A",
+      "question": "Why did I get back less than I paid?",
+      "gold_answer": "A partial refund applies if packaging, tags or accessories are missing, the item shows use, or only part of a bundle is returned.",
+      "model_answer": "You may have received less than you paid because of a variety of reasons, such as the product being damaged, incorrect item received, or a discount applied during the return process. Please check the details of your return or refund with the specific source file for more information.",
+      "is_correct": false,
+      "reason": "The candidate answer mentions incorrect reasons like damaged goods and discounts instead of the actual policy conditions for a partial refund."
+    },
+    {
+      "question_id": "dev-006",
+      "variant": "A",
+      "question": "I ordered a mug with my name on it an hour and a half ago. Can I still call it off?",
+      "gold_answer": "No. Personalized items can only be cancelled within 1 hour of placing the order.",
+      "model_answer": "Yes, you can cancel your order. Please contact customer support as soon as possible to process the cancellation. The sooner you act, the higher the chance of being able to cancel the order before it is fulfilled.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the personalized item order can still be cancelled after an hour and a half, whereas the policy states they can only be cancelled within 1 hour."
+    },
+    {
+      "question_id": "dev-007",
+      "variant": "A",
+      "question": "The shop that posted my item itself won't take it back even though its page said it would. What can I do?",
+      "gold_answer": "eKart Customer Support mediates disputes when a marketplace seller does not honour its stated return policy.",
+      "model_answer": "If the shop that posted your item is not honoring its own return policy, you should contact the platform's customer support to escalate the issue. Provide details about the seller and the specific return policy they claimed to have. The platform may intervene to resolve the dispute or assist you in getting a refund.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that customer support can intervene to mediate the dispute when a marketplace seller fails to honor its return policy."
+    },
+    {
+      "question_id": "dev-010",
+      "variant": "A",
+      "question": "A customer is waiting in chat. How fast do we have to say something?",
+      "gold_answer": "First response in under 60 seconds.",
+      "model_answer": "There is no specific policy mentioned in the provided source files about how fast a customer should be responded to in chat. The policy focuses more on the content and process of responses rather than the speed.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states there is no specific policy for chat response speed, whereas the reference answer requires the first response in under 60 seconds."
+    },
+    {
+      "question_id": "dev-011",
+      "variant": "A",
+      "question": "Someone's parcel was late because of the courier. How much extra time can I give them to return it as a frontline agent?",
+      "gold_answer": "Up to 7 days, for a documented delivery delay.",
+      "model_answer": "As a frontline agent, you can generally give customers up to 7 days to return a parcel if it was delayed due to the courier. However, the exact policy may vary depending on the specific company's return and refund guidelines. It is recommended to check the company's return policy document for precise details.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly suggests checking the company's return policy document instead of providing a definitive answer."
+    },
+    {
+      "question_id": "dev-012",
+      "variant": "A",
+      "question": "The caller says they will get their lawyer involved. Who do I hand this to?",
+      "gold_answer": "Tier 3, with Legal notified automatically and immediately.",
+      "model_answer": "If the caller mentions they will get their lawyer involved, you should hand the situation over to the appropriate legal compliance team or customer support manager. The exact procedure may vary depending on the company's specific policies, but generally, this would be escalated to a higher authority or a dedicated legal team for further action.",
+      "is_correct": false,
+      "reason": "The candidate fails to specify Tier 3 and gives a general guess about company policies instead of providing the exact required escalation path."
+    },
+    {
+      "question_id": "dev-013",
+      "variant": "A",
+      "question": "A shopper already asked their bank to reverse the charge. Should I refund them too?",
+      "gold_answer": "No. Flag the ticket for Finance reconciliation and tell the customer the bank is processing the chargeback.",
+      "model_answer": "If a shopper has already asked their bank to reverse the charge, it is generally not necessary to issue a separate refund. However, it is important to confirm with the shopper whether they still need a refund or if the bank reversal is sufficient for their needs. If the bank reversal is not sufficient, you may need to process a refund through your company's refund policy.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly suggests asking the customer if they still need a refund and potentially processing one, whereas the policy states not to refund and instead flag for Finance and inform the customer about the chargeback."
+    },
+    {
+      "question_id": "dev-014",
+      "variant": "A",
+      "question": "When does Fulfillment Ops treat a parcel with no tracking movement as lost, and what does the buyer get?",
+      "gold_answer": "After 5 days without movement a carrier trace opens; if unresolved after 3 business days it is treated as lost and the customer gets a full refund or free reshipment.",
+      "model_answer": "Fulfillment Ops typically treats a parcel with no tracking movement as lost after 10 business days from the expected delivery date. If the parcel is deemed lost, the buyer is entitled to a full refund or exchange, depending on the company's policy and the specific circumstances of the shipment.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states the timeline for when a parcel is treated as lost and mentions incorrect conditions for the buyer's compensation."
+    },
+    {
+      "question_id": "dev-015",
+      "variant": "A",
+      "question": "The box is already picked but not yet with the courier and the buyer wants to cancel. What happens?",
+      "gold_answer": "Warehouse staff intercept it at the pack station and return the items to stock, logged as an Intercepted Cancellation.",
+      "model_answer": "If the box has already been picked up but not yet with the courier and the buyer wants to cancel, the order may still be cancellable depending on the company's policy. Typically, the customer may be able to cancel the order before the courier has picked it up, but if the box has already been picked up, the process may be more complex. The customer may need to contact customer support to discuss the specific situation and see if a cancellation is possible, possibly with a refund or other resolution.",
+      "is_correct": false,
+      "reason": "The candidate answer guesses about the policy and tells the user to contact support instead of providing the required key facts about warehouse staff intercepting the box."
+    },
+    {
+      "question_id": "dev-016",
+      "variant": "A",
+      "question": "What happens to an order that looks a bit suspicious but not clearly fraudulent?",
+      "gold_answer": "A medium risk order goes to the Trust and Safety queue for manual review within 2 hours.",
+      "model_answer": "If an order appears suspicious but not clearly fraudulent, it may be flagged for review by the company's fraud detection system. The order may be held for further investigation, and the customer may be contacted for verification. Depending on the company's policy, the order may be processed, denied, or placed on hold until the investigation is complete.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention that the medium risk order goes to the Trust and Safety queue for manual review within 2 hours."
+    },
+    {
+      "question_id": "dev-018",
+      "variant": "A",
+      "question": "When do we actually take the money from a shopper's card?",
+      "gold_answer": "Payment is authorized at checkout and captured only when the order moves to Processing.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "dev-019",
+      "variant": "A",
+      "question": "A merchant was already paid and then the buyer sent the item back. How do we recover the cash?",
+      "gold_answer": "The amount is deducted from the seller's next payout cycle.",
+      "model_answer": "To recover the cash when a merchant has already been paid and the buyer returns the item, the process typically involves initiating a refund request through the payment platform or system used for the transaction. The merchant should contact the buyer to confirm the return and then follow the platform's procedures to process the refund. If the payment was made through a third-party service (e.g., PayPal, Stripe, etc.), the merchant should contact that service to request a refund. The specific steps may vary depending on the payment method and platform used.",
+      "is_correct": false,
+      "reason": "The candidate fails to state that the amount is deducted from the seller's next payout cycle and instead describes irrelevant procedures."
+    },
+    {
+      "question_id": "dev-020",
+      "variant": "A",
+      "question": "Who eats the bank's penalty when a buyer disputes a charge?",
+      "gold_answer": "eKart absorbs it for eKart-fulfilled orders; it is deducted from the seller's payout for seller-fulfilled orders where the seller is at fault.",
+      "model_answer": "The bank typically absorbs the penalty when a buyer disputes a charge, as the dispute process is usually handled by the financial institution involved. The merchant or seller may be responsible for resolving the dispute and may be charged a fee if the dispute is found to be valid.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the bank absorbs the penalty, whereas the reference answer specifies that eKart or the seller absorbs it depending on fulfillment type and fault."
+    },
+    {
+      "question_id": "dev-021",
+      "variant": "A",
+      "question": "A shopper in Germany wants to cancel just because they changed their mind. Do they have a legal right?",
+      "gold_answer": "Yes, a statutory 14-day cooling-off period from delivery for most online purchases.",
+      "model_answer": "In Germany, consumers have the right to cancel a purchase within 14 days of receiving the goods without giving a reason. This is known as the 'cooling-off period' and applies to most goods purchased online or in-store. However, this right does not apply to certain types of goods, such as perishable items, custom-made products, or digital goods. If the shopper is within the 14-day period and the product is not excluded, they can cancel the order for any reason, including a change of mind.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the 14-day cooling-off period for online purchases in Germany and provides accurate supporting details without contradicting the reference."
+    },
+    {
+      "question_id": "dev-022",
+      "variant": "A",
+      "question": "Someone asked us to wipe all their information. Can we really erase their purchase history?",
+      "gold_answer": "Not fully: order and transaction records are retained for 7 years for tax and audit obligations.",
+      "model_answer": "Yes, we can erase a customer's purchase history if they request it and provide proper verification. This is typically part of our customer support policies and is subject to legal and privacy compliance requirements.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that purchase history can be erased, whereas the reference answer explicitly notes it cannot be fully erased due to retention requirements for tax and audit obligations."
+    },
+    {
+      "question_id": "dev-023",
+      "variant": "A",
+      "question": "A court order landed in a colleague's inbox. What should they do with it?",
+      "gold_answer": "Forward it unanswered to Legal within 24 hours and do not respond to the requester.",
+      "model_answer": "The colleague should immediately contact the company's legal department or compliance officer to discuss the court order and determine the appropriate steps to take. They should not disclose any information or take any action without consulting legal counsel.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to specify the requirement to forward the order unanswered to Legal within 24 hours."
+    },
+    {
+      "question_id": "dev-024",
+      "variant": "A",
+      "question": "A brand says someone is selling knock-offs of their product. How quickly do we act?",
+      "gold_answer": "The listing is suspended within 24 hours of a valid complaint, and the seller has 5 business days to respond.",
+      "model_answer": "The company should act promptly to address the sale of knock-offs, as this may involve intellectual property violations and could harm the brand's reputation. The specific timeline for action would depend on the company's policies, the severity of the issue, and the availability of evidence. It is recommended to investigate the situation thoroughly and take legal action if necessary.",
+      "is_correct": false,
+      "reason": "The candidate fails to provide the specific timelines required by the policy, such as suspending the listing within 24 hours and giving the seller 5 business days to respond."
+    },
+    {
+      "question_id": "dev-001",
+      "variant": "B",
+      "question": "My headphones came and I changed my mind. How long do I have to send them back?",
+      "gold_answer": "15 days for electronics, with all original accessories; a 15% restocking fee applies if the packaging is opened.",
+      "model_answer": "You have 30 days from the date of delivery to return the item.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states a 30-day return window instead of the correct 15 days for electronics."
+    },
+    {
+      "question_id": "dev-002",
+      "variant": "B",
+      "question": "The vase was smashed when I opened the box, and it was on clearance. Am I stuck with it?",
+      "gold_answer": "No. Request a return or replacement within 48 hours of delivery, with photo evidence, even for Final Sale items.",
+      "model_answer": "You may be eligible for a refund or exchange as the vase was damaged during delivery. However, the final decision will depend on the specific terms outlined in the refund and return policy.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that eligibility depends on policy terms rather than providing the specific rule that clearance items can be returned within 48 hours with photo evidence."
+    },
+    {
+      "question_id": "dev-003",
+      "variant": "B",
+      "question": "You got my parcel back last week. When will I see the money on my card?",
+      "gold_answer": "Processing takes 3 to 5 business days after inspection, and the bank may take another 5 to 10 business days.",
+      "model_answer": "The refund timeline depends on the payment method used. Typically, refunds are processed within 5-10 business days after the return is approved.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states a single 5-10 business day timeline and mentions payment methods, missing the specific two-step timeframe of 3 to 5 business days for processing after inspection and another 5 to 10 business days for the bank."
+    },
+    {
+      "question_id": "dev-004",
+      "variant": "B",
+      "question": "What's the quickest way to get my money back if I'm happy to spend it with you again?",
+      "gold_answer": "Store Credit, processed within 1 business day of receiving the return.",
+      "model_answer": "The quickest way to get your money back is to initiate a return through the eKart website or app, follow the return process as outlined in the refund and return policy, and wait for the refund to be processed.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention store credit and the one-business-day processing time, which are the key facts of the reference answer."
+    },
+    {
+      "question_id": "dev-005",
+      "variant": "B",
+      "question": "Why did I get back less than I paid?",
+      "gold_answer": "A partial refund applies if packaging, tags or accessories are missing, the item shows use, or only part of a bundle is returned.",
+      "model_answer": "You may have received less than you paid because the refund was processed for the original purchase amount minus any applicable taxes, fees, or charges that were part of the transaction.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly attributes the partial refund to taxes, fees, or charges instead of missing packaging, tags, accessories, item use, or partial bundle returns."
+    },
+    {
+      "question_id": "dev-006",
+      "variant": "B",
+      "question": "I ordered a mug with my name on it an hour and a half ago. Can I still call it off?",
+      "gold_answer": "No. Personalized items can only be cancelled within 1 hour of placing the order.",
+      "model_answer": "Yes, you can cancel your order within the cancellation window specified in the cancellation policy.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly claims the order can still be cancelled when the time limit for personalized items has already passed."
+    },
+    {
+      "question_id": "dev-007",
+      "variant": "B",
+      "question": "The shop that posted my item itself won't take it back even though its page said it would. What can I do?",
+      "gold_answer": "eKart Customer Support mediates disputes when a marketplace seller does not honour its stated return policy.",
+      "model_answer": "You can contact eKart's customer support to escalate the issue. They can assist you in resolving the return request with the seller.",
+      "is_correct": true,
+      "reason": "The candidate accurately captures the key fact that eKart customer support can be contacted to mediate and resolve the dispute when a marketplace seller fails to honor their return policy."
+    },
+    {
+      "question_id": "dev-010",
+      "variant": "B",
+      "question": "A customer is waiting in chat. How fast do we have to say something?",
+      "gold_answer": "First response in under 60 seconds.",
+      "model_answer": "The customer support team must respond within the defined channel SLAs specified in the customer_support_sop.md document.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to provide the specific 60-second time limit required by the reference answer."
+    },
+    {
+      "question_id": "dev-011",
+      "variant": "B",
+      "question": "Someone's parcel was late because of the courier. How much extra time can I give them to return it as a frontline agent?",
+      "gold_answer": "Up to 7 days, for a documented delivery delay.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "dev-012",
+      "variant": "B",
+      "question": "The caller says they will get their lawyer involved. Who do I hand this to?",
+      "gold_answer": "Tier 3, with Legal notified automatically and immediately.",
+      "model_answer": "Hand this to the escalation manager as per the customer support SOP.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states to hand it to the escalation manager instead of Tier 3 with Legal notified automatically and immediately."
+    },
+    {
+      "question_id": "dev-013",
+      "variant": "B",
+      "question": "A shopper already asked their bank to reverse the charge. Should I refund them too?",
+      "gold_answer": "No. Flag the ticket for Finance reconciliation and tell the customer the bank is processing the chargeback.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "dev-014",
+      "variant": "B",
+      "question": "When does Fulfillment Ops treat a parcel with no tracking movement as lost, and what does the buyer get?",
+      "gold_answer": "After 5 days without movement a carrier trace opens; if unresolved after 3 business days it is treated as lost and the customer gets a full refund or free reshipment.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "dev-015",
+      "variant": "B",
+      "question": "The box is already picked but not yet with the courier and the buyer wants to cancel. What happens?",
+      "gold_answer": "Warehouse staff intercept it at the pack station and return the items to stock, logged as an Intercepted Cancellation.",
+      "model_answer": "The buyer can cancel the order, but since the box has already been picked, the cancellation may result in a refund or store credit depending on the company's policies.",
+      "is_correct": false,
+      "reason": "The candidate fails to mention the key operational step that warehouse staff intercept the box at the pack station and return items to stock as an Intercepted Cancellation."
+    },
+    {
+      "question_id": "dev-016",
+      "variant": "B",
+      "question": "What happens to an order that looks a bit suspicious but not clearly fraudulent?",
+      "gold_answer": "A medium risk order goes to the Trust and Safety queue for manual review within 2 hours.",
+      "model_answer": "The order would be reviewed by the order processing team to determine if any further action is needed.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention that the order goes to the Trust and Safety queue for manual review within 2 hours."
+    },
+    {
+      "question_id": "dev-018",
+      "variant": "B",
+      "question": "When do we actually take the money from a shopper's card?",
+      "gold_answer": "Payment is authorized at checkout and captured only when the order moves to Processing.",
+      "model_answer": "The money is taken from a shopper's card when the payment is captured, as described in the financial_policies.md document.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key fact that payment is authorized at checkout and captured when the order moves to Processing."
+    },
+    {
+      "question_id": "dev-019",
+      "variant": "B",
+      "question": "A merchant was already paid and then the buyer sent the item back. How do we recover the cash?",
+      "gold_answer": "The amount is deducted from the seller's next payout cycle.",
+      "model_answer": "The merchant can request a refund from the buyer, and eKart will handle the refund accounting process according to its financial policies.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the merchant requests a refund from the buyer instead of stating that the amount is deducted from the seller's next payout cycle."
+    },
+    {
+      "question_id": "dev-020",
+      "variant": "B",
+      "question": "Who eats the bank's penalty when a buyer disputes a charge?",
+      "gold_answer": "eKart absorbs it for eKart-fulfilled orders; it is deducted from the seller's payout for seller-fulfilled orders where the seller is at fault.",
+      "model_answer": "The bank's penalty is typically borne by the seller, as eKart handles payment disputes and chargebacks according to its financial policies.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the penalty is typically borne by the seller without accounting for eKart-fulfilled orders where eKart absorbs the cost."
+    },
+    {
+      "question_id": "dev-021",
+      "variant": "B",
+      "question": "A shopper in Germany wants to cancel just because they changed their mind. Do they have a legal right?",
+      "gold_answer": "Yes, a statutory 14-day cooling-off period from delivery for most online purchases.",
+      "model_answer": "Yes, the shopper has a legal right to cancel under the Consumer Rights Directive, which allows customers in the EU, including Germany, to cancel online purchases within 14 days without giving a reason.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the 14-day cancellation right for online purchases in Germany without contradicting the reference answer."
+    },
+    {
+      "question_id": "dev-022",
+      "variant": "B",
+      "question": "Someone asked us to wipe all their information. Can we really erase their purchase history?",
+      "gold_answer": "Not fully: order and transaction records are retained for 7 years for tax and audit obligations.",
+      "model_answer": "Yes, eKart can erase a customer's purchase history as part of its data protection policies, provided it complies with applicable data protection laws and regulations.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that purchase history can be completely erased, missing the key fact that order and transaction records must be retained for 7 years for tax and audit obligations."
+    },
+    {
+      "question_id": "dev-023",
+      "variant": "B",
+      "question": "A court order landed in a colleague's inbox. What should they do with it?",
+      "gold_answer": "Forward it unanswered to Legal within 24 hours and do not respond to the requester.",
+      "model_answer": "The colleague should contact the eKart legal team for guidance on handling the court order.",
+      "is_correct": false,
+      "reason": "The candidate fails to state that the court order must be forwarded unanswered to Legal within 24 hours."
+    },
+    {
+      "question_id": "dev-024",
+      "variant": "B",
+      "question": "A brand says someone is selling knock-offs of their product. How quickly do we act?",
+      "gold_answer": "The listing is suspended within 24 hours of a valid complaint, and the seller has 5 business days to respond.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "dev-001",
+      "variant": "C0",
+      "question": "My headphones came and I changed my mind. How long do I have to send them back?",
+      "gold_answer": "15 days for electronics, with all original accessories; a 15% restocking fee applies if the packaging is opened.",
+      "model_answer": "You have 30 calendar days from the delivery date to return the headphones.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states a 30-day return window instead of the 15 days specified in the reference answer."
+    },
+    {
+      "question_id": "dev-002",
+      "variant": "C0",
+      "question": "The vase was smashed when I opened the box, and it was on clearance. Am I stuck with it?",
+      "gold_answer": "No. Request a return or replacement within 48 hours of delivery, with photo evidence, even for Final Sale items.",
+      "model_answer": "No, you may be eligible for a refund as the item was damaged upon receipt. However, since the item was on clearance, it may also be considered a non-returnable item. You should contact customer support to discuss your specific situation.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that clearance items may be non-returnable and tells the user to contact support instead of providing the 48-hour return and photo evidence policy."
+    },
+    {
+      "question_id": "dev-003",
+      "variant": "C0",
+      "question": "You got my parcel back last week. When will I see the money on my card?",
+      "gold_answer": "Processing takes 3 to 5 business days after inspection, and the bank may take another 5 to 10 business days.",
+      "model_answer": "Refunds to original payment method are processed within 3–5 business days after the returned item is received and inspected. However, depending on the issuing bank, funds may take an additional 5–10 business days to appear on your card.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures both the 3 to 5 business days processing time after inspection and the additional 5 to 10 business days for the bank."
+    },
+    {
+      "question_id": "dev-004",
+      "variant": "C0",
+      "question": "What's the quickest way to get my money back if I'm happy to spend it with you again?",
+      "gold_answer": "Store Credit, processed within 1 business day of receiving the return.",
+      "model_answer": "The quickest way to get your money back is to receive a refund as eKart Store Credit, which is processed within 1 business day of the returned item being received.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that store credit is the quickest option and includes the correct processing time."
+    },
+    {
+      "question_id": "dev-005",
+      "variant": "C0",
+      "question": "Why did I get back less than I paid?",
+      "gold_answer": "A partial refund applies if packaging, tags or accessories are missing, the item shows use, or only part of a bundle is returned.",
+      "model_answer": "You may have received a partial refund because the item was returned without original packaging, tags, or accessories, or because only part of a multi-item bundle was returned. A restocking fee may have been deducted, or the refund was issued as Store Credit instead of a direct refund to your original payment method.",
+      "is_correct": true,
+      "reason": "The candidate answer includes all the key facts from the reference answer regarding missing packaging, tags, accessories, and partial bundle returns, even though it adds extra details."
+    },
+    {
+      "question_id": "dev-006",
+      "variant": "C0",
+      "question": "I ordered a mug with my name on it an hour and a half ago. Can I still call it off?",
+      "gold_answer": "No. Personalized items can only be cancelled within 1 hour of placing the order.",
+      "model_answer": "Yes, you can cancel the order as it has not yet been shipped. However, since the item is custom/personalized, it can only be cancelled within 1 hour of placement.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly suggests that the order can still be cancelled even though it has been past the one-hour limit for personalized items."
+    },
+    {
+      "question_id": "dev-007",
+      "variant": "C0",
+      "question": "The shop that posted my item itself won't take it back even though its page said it would. What can I do?",
+      "gold_answer": "eKart Customer Support mediates disputes when a marketplace seller does not honour its stated return policy.",
+      "model_answer": "You can initiate a return through the eKart platform by selecting the item, choosing the reason for return, and following the return process outlined in the refund policy. If the seller does not accept the return, you may need to contact eKart support for further assistance.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that eKart support can be contacted for assistance when a marketplace seller fails to honor their return policy."
+    },
+    {
+      "question_id": "dev-010",
+      "variant": "C0",
+      "question": "A customer is waiting in chat. How fast do we have to say something?",
+      "gold_answer": "First response in under 60 seconds.",
+      "model_answer": "The customer must be responded to within < 60 seconds via Live Chat.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the requirement to respond within under 60 seconds."
+    },
+    {
+      "question_id": "dev-011",
+      "variant": "C0",
+      "question": "Someone's parcel was late because of the courier. How much extra time can I give them to return it as a frontline agent?",
+      "gold_answer": "Up to 7 days, for a documented delivery delay.",
+      "model_answer": "A frontline agent can extend a return window by up to 7 days for a documented delivery delay, such as a courier delay confirmed in tracking.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the maximum extension of 7 days for a documented delivery delay as specified in the reference answer."
+    },
+    {
+      "question_id": "dev-012",
+      "variant": "C0",
+      "question": "The caller says they will get their lawyer involved. Who do I hand this to?",
+      "gold_answer": "Tier 3, with Legal notified automatically and immediately.",
+      "model_answer": "Hand this to Tier 3 + Legal notified automatically.",
+      "is_correct": true,
+      "reason": "The candidate correctly identified that the call should be handed to Tier 3 with Legal notified."
+    },
+    {
+      "question_id": "dev-013",
+      "variant": "C0",
+      "question": "A shopper already asked their bank to reverse the charge. Should I refund them too?",
+      "gold_answer": "No. Flag the ticket for Finance reconciliation and tell the customer the bank is processing the chargeback.",
+      "model_answer": "No, if the customer has already filed a chargeback with their bank, do not issue a duplicate refund. Flag the ticket for Finance reconciliation and inform the customer the chargeback is being processed by their bank.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures all the key facts and instructions from the reference answer without any contradictions."
+    },
+    {
+      "question_id": "dev-014",
+      "variant": "C0",
+      "question": "When does Fulfillment Ops treat a parcel with no tracking movement as lost, and what does the buyer get?",
+      "gold_answer": "After 5 days without movement a carrier trace opens; if unresolved after 3 business days it is treated as lost and the customer gets a full refund or free reshipment.",
+      "model_answer": "Fulfillment Ops treats a parcel with no tracking movement as lost if it shows no tracking movement for 5 consecutive days. The buyer is offered a full refund or a reshipment at no charge.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the crucial fact that a carrier trace must open and remain unresolved for 3 business days after the initial 5 days without movement."
+    },
+    {
+      "question_id": "dev-015",
+      "variant": "C0",
+      "question": "The box is already picked but not yet with the courier and the buyer wants to cancel. What happens?",
+      "gold_answer": "Warehouse staff intercept it at the pack station and return the items to stock, logged as an Intercepted Cancellation.",
+      "model_answer": "Cancellations submitted after 'Picked' but before 'Shipped' require warehouse staff to intercept the package at the pack station and return the items to shelf stock; this is logged as an 'Intercepted Cancellation' for inventory audit purposes.",
+      "is_correct": true,
+      "reason": "The candidate accurately captures all key facts from the reference answer including warehouse staff intercepting the package at the pack station, returning items to stock, and logging it as an Intercepted Cancellation."
+    },
+    {
+      "question_id": "dev-016",
+      "variant": "C0",
+      "question": "What happens to an order that looks a bit suspicious but not clearly fraudulent?",
+      "gold_answer": "A medium risk order goes to the Trust and Safety queue for manual review within 2 hours.",
+      "model_answer": "An order with medium risk is routed to the Trust & Safety queue for manual review within 2 hours.",
+      "is_correct": true,
+      "reason": "The candidate accurately captures all the key facts from the reference answer without any contradictions."
+    },
+    {
+      "question_id": "dev-018",
+      "variant": "C0",
+      "question": "When do we actually take the money from a shopper's card?",
+      "gold_answer": "Payment is authorized at checkout and captured only when the order moves to Processing.",
+      "model_answer": "Payment is authorized at checkout but captured (i.e., funds actually collected) once the order transitions to 'Processing' in the OMS, confirming inventory availability.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key facts of the reference answer while adding clarifying details that do not conflict."
+    },
+    {
+      "question_id": "dev-019",
+      "variant": "C0",
+      "question": "A merchant was already paid and then the buyer sent the item back. How do we recover the cash?",
+      "gold_answer": "The amount is deducted from the seller's next payout cycle.",
+      "model_answer": "If a return is initiated after a seller has already been paid out for an order, the refunded amount is deducted from the seller's next payout cycle rather than requiring the seller to remit funds separately.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact that the refunded amount is deducted from the seller's next payout cycle."
+    },
+    {
+      "question_id": "dev-020",
+      "variant": "C0",
+      "question": "Who eats the bank's penalty when a buyer disputes a charge?",
+      "gold_answer": "eKart absorbs it for eKart-fulfilled orders; it is deducted from the seller's payout for seller-fulfilled orders where the seller is at fault.",
+      "model_answer": "The bank's penalty is typically absorbed by eKart, as the company is responsible for resolving chargebacks and payment disputes in accordance with its financial policies.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the crucial distinction that the penalty is deducted from the seller's payout for seller-fulfilled orders where the seller is at fault."
+    },
+    {
+      "question_id": "dev-021",
+      "variant": "C0",
+      "question": "A shopper in Germany wants to cancel just because they changed their mind. Do they have a legal right?",
+      "gold_answer": "Yes, a statutory 14-day cooling-off period from delivery for most online purchases.",
+      "model_answer": "Yes, the shopper in Germany has a statutory right to cancel their purchase within 14 days from delivery for any reason, as governed by the EU Consumer Rights Directive.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the 14-day cooling-off period from delivery for changing one's mind."
+    },
+    {
+      "question_id": "dev-022",
+      "variant": "C0",
+      "question": "Someone asked us to wipe all their information. Can we really erase their purchase history?",
+      "gold_answer": "Not fully: order and transaction records are retained for 7 years for tax and audit obligations.",
+      "model_answer": "No, eKart cannot erase a customer's purchase history as it is retained for 7 years to satisfy tax and financial audit obligations, even after a deletion request.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact that purchase history cannot be fully erased because order and transaction records must be retained for 7 years for tax and audit obligations."
+    },
+    {
+      "question_id": "dev-023",
+      "variant": "C0",
+      "question": "A court order landed in a colleague's inbox. What should they do with it?",
+      "gold_answer": "Forward it unanswered to Legal within 24 hours and do not respond to the requester.",
+      "model_answer": "The colleague should forward the court order unopened/unanswered to Legal within 24 hours and must not independently respond to the requesting party.",
+      "is_correct": true,
+      "reason": "The candidate's answer correctly captures all key facts of the reference answer, including forwarding it unanswered to Legal within 24 hours and not responding to the requester."
+    },
+    {
+      "question_id": "dev-024",
+      "variant": "C0",
+      "question": "A brand says someone is selling knock-offs of their product. How quickly do we act?",
+      "gold_answer": "The listing is suspended within 24 hours of a valid complaint, and the seller has 5 business days to respond.",
+      "model_answer": "The listing is suspended pending review within 24 hours of a valid complaint, and the seller is given 5 business days to respond before permanent removal.",
+      "is_correct": true,
+      "reason": "The candidate answer includes all the key facts from the reference answer and provides additional consistent details."
+    },
+    {
+      "question_id": "dev-001",
+      "variant": "C",
+      "question": "My headphones came and I changed my mind. How long do I have to send them back?",
+      "gold_answer": "15 days for electronics, with all original accessories; a 15% restocking fee applies if the packaging is opened.",
+      "model_answer": "You have 30 calendar days from the delivery date to return the headphones.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the return window as 30 days instead of the 15 days specified in the reference answer."
+    },
+    {
+      "question_id": "dev-002",
+      "variant": "C",
+      "question": "The vase was smashed when I opened the box, and it was on clearance. Am I stuck with it?",
+      "gold_answer": "No. Request a return or replacement within 48 hours of delivery, with photo evidence, even for Final Sale items.",
+      "model_answer": "No, you may be eligible for a refund as the item was damaged upon receipt. However, since the item was on clearance, it may also be considered a non-returnable item. You should contact customer support to discuss your specific situation.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that clearance items may be non-returnable and tells the user to contact support instead of giving the specific return policy for damaged items."
+    },
+    {
+      "question_id": "dev-003",
+      "variant": "C",
+      "question": "You got my parcel back last week. When will I see the money on my card?",
+      "gold_answer": "Processing takes 3 to 5 business days after inspection, and the bank may take another 5 to 10 business days.",
+      "model_answer": "Refunds to original payment method are processed within 3–5 business days after the returned item is received and inspected. However, depending on the issuing bank, funds may take an additional 5–10 business days to appear on your card.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures both the 3-5 business days processing time after inspection and the additional 5-10 business days for the bank."
+    },
+    {
+      "question_id": "dev-004",
+      "variant": "C",
+      "question": "What's the quickest way to get my money back if I'm happy to spend it with you again?",
+      "gold_answer": "Store Credit, processed within 1 business day of receiving the return.",
+      "model_answer": "The quickest way to get your money back is to receive a refund as eKart Store Credit, which is processed within 1 business day of the returned item being received.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that store credit is the quickest option and includes the correct processing timeframe of 1 business day."
+    },
+    {
+      "question_id": "dev-005",
+      "variant": "C",
+      "question": "Why did I get back less than I paid?",
+      "gold_answer": "A partial refund applies if packaging, tags or accessories are missing, the item shows use, or only part of a bundle is returned.",
+      "model_answer": "You may have received a partial refund because the item was returned without original packaging, tags, or accessories, or because only part of a multi-item bundle was returned. A restocking fee may have been deducted, or the refund was issued as Store Credit instead of a direct refund to your original payment method.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly introduces extra reasons for a partial refund, such as a restocking fee or store credit, which are not present in the reference answer."
+    },
+    {
+      "question_id": "dev-006",
+      "variant": "C",
+      "question": "I ordered a mug with my name on it an hour and a half ago. Can I still call it off?",
+      "gold_answer": "No. Personalized items can only be cancelled within 1 hour of placing the order.",
+      "model_answer": "Yes, you can cancel the order as it has not yet been shipped. However, since the item is custom/personalized, it can only be cancelled within 1 hour of placement.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly tells the user they can still cancel, contradicting the fact that the one-hour cancellation window has passed."
+    },
+    {
+      "question_id": "dev-007",
+      "variant": "C",
+      "question": "The shop that posted my item itself won't take it back even though its page said it would. What can I do?",
+      "gold_answer": "eKart Customer Support mediates disputes when a marketplace seller does not honour its stated return policy.",
+      "model_answer": "You can initiate a return through the eKart platform by selecting the item, choosing the reason for return, and following the return process outlined in the refund policy. If the seller does not accept the return, you may need to contact eKart's customer support for further assistance.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that eKart customer support can provide assistance when a seller fails to accept a return."
+    },
+    {
+      "question_id": "dev-010",
+      "variant": "C",
+      "question": "A customer is waiting in chat. How fast do we have to say something?",
+      "gold_answer": "First response in under 60 seconds.",
+      "model_answer": "The customer must be responded to within < 60 seconds via Live Chat.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the first response must be under 60 seconds."
+    },
+    {
+      "question_id": "dev-011",
+      "variant": "C",
+      "question": "Someone's parcel was late because of the courier. How much extra time can I give them to return it as a frontline agent?",
+      "gold_answer": "Up to 7 days, for a documented delivery delay.",
+      "model_answer": "A frontline agent can extend a return window by up to 7 days for a documented delivery delay, such as a courier delay confirmed in tracking.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key facts from the reference answer regarding the 7-day extension for a documented courier delay."
+    },
+    {
+      "question_id": "dev-012",
+      "variant": "C",
+      "question": "The caller says they will get their lawyer involved. Who do I hand this to?",
+      "gold_answer": "Tier 3, with Legal notified automatically and immediately.",
+      "model_answer": "Hand this to Tier 3 + Legal notified automatically.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that the issue goes to Tier 3 and that Legal is notified."
+    },
+    {
+      "question_id": "dev-013",
+      "variant": "C",
+      "question": "A shopper already asked their bank to reverse the charge. Should I refund them too?",
+      "gold_answer": "No. Flag the ticket for Finance reconciliation and tell the customer the bank is processing the chargeback.",
+      "model_answer": "No, if the customer has already filed a chargeback with their bank, do not issue a duplicate refund. Flag the ticket for Finance reconciliation and inform the customer the chargeback is being processed by their bank.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures all key facts from the reference answer without introducing contradictions."
+    },
+    {
+      "question_id": "dev-014",
+      "variant": "C",
+      "question": "When does Fulfillment Ops treat a parcel with no tracking movement as lost, and what does the buyer get?",
+      "gold_answer": "After 5 days without movement a carrier trace opens; if unresolved after 3 business days it is treated as lost and the customer gets a full refund or free reshipment.",
+      "model_answer": "Fulfillment Ops treats a parcel with no tracking movement as lost if it shows no tracking movement for 5 consecutive days. The buyer is offered a full refund or a reshipment at no charge.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the requirement that a carrier trace must open and remain unresolved for 3 business days before the parcel is treated as lost."
+    },
+    {
+      "question_id": "dev-015",
+      "variant": "C",
+      "question": "The box is already picked but not yet with the courier and the buyer wants to cancel. What happens?",
+      "gold_answer": "Warehouse staff intercept it at the pack station and return the items to stock, logged as an Intercepted Cancellation.",
+      "model_answer": "Cancellations submitted after 'Picked' but before 'Shipped' require warehouse staff to intercept the package at the pack station and return the items to shelf stock; this is logged as an 'Intercepted Cancellation' for inventory audit purposes.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures all the key facts from the reference answer without introducing any contradictions."
+    },
+    {
+      "question_id": "dev-016",
+      "variant": "C",
+      "question": "What happens to an order that looks a bit suspicious but not clearly fraudulent?",
+      "gold_answer": "A medium risk order goes to the Trust and Safety queue for manual review within 2 hours.",
+      "model_answer": "An order with medium risk is routed to the Trust & Safety queue for manual review within 2 hours.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key facts from the reference answer regarding the handling of medium risk orders."
+    },
+    {
+      "question_id": "dev-018",
+      "variant": "C",
+      "question": "When do we actually take the money from a shopper's card?",
+      "gold_answer": "Payment is authorized at checkout and captured only when the order moves to Processing.",
+      "model_answer": "Payment is authorized at checkout but captured (i.e., funds actually collected) once the order transitions to 'Processing' in the OMS, confirming inventory availability.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key facts of the reference answer while adding non-conflicting operational details."
+    },
+    {
+      "question_id": "dev-019",
+      "variant": "C",
+      "question": "A merchant was already paid and then the buyer sent the item back. How do we recover the cash?",
+      "gold_answer": "The amount is deducted from the seller's next payout cycle.",
+      "model_answer": "If a return is initiated after a seller has already been paid out for an order, the refunded amount is deducted from the seller's next payout cycle rather than requiring the seller to remit funds separately.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact that the refunded amount is deducted from the seller's next payout cycle."
+    },
+    {
+      "question_id": "dev-020",
+      "variant": "C",
+      "question": "Who eats the bank's penalty when a buyer disputes a charge?",
+      "gold_answer": "eKart absorbs it for eKart-fulfilled orders; it is deducted from the seller's payout for seller-fulfilled orders where the seller is at fault.",
+      "model_answer": "The bank's penalty is typically absorbed by eKart, as the company is responsible for resolving chargebacks and payment disputes in accordance with its financial policies.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the crucial distinction that the penalty is deducted from the seller's payout for seller-fulfilled orders where the seller is at fault, instead incorrectly stating it is typically absorbed by eKart."
+    },
+    {
+      "question_id": "dev-021",
+      "variant": "C",
+      "question": "A shopper in Germany wants to cancel just because they changed their mind. Do they have a legal right?",
+      "gold_answer": "Yes, a statutory 14-day cooling-off period from delivery for most online purchases.",
+      "model_answer": "Yes, the shopper in Germany has a statutory right to cancel their purchase within 14 days from delivery for any reason, as governed by the EU Consumer Rights Directive.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies the statutory 14-day cooling-off period from delivery for German shoppers."
+    },
+    {
+      "question_id": "dev-022",
+      "variant": "C",
+      "question": "Someone asked us to wipe all their information. Can we really erase their purchase history?",
+      "gold_answer": "Not fully: order and transaction records are retained for 7 years for tax and audit obligations.",
+      "model_answer": "No, eKart cannot erase a customer's purchase history as it is retained for 7 years to satisfy tax and financial audit obligations, even after a deletion request.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that purchase history cannot be fully erased because it must be kept for 7 years for tax and audit obligations."
+    },
+    {
+      "question_id": "dev-023",
+      "variant": "C",
+      "question": "A court order landed in a colleague's inbox. What should they do with it?",
+      "gold_answer": "Forward it unanswered to Legal within 24 hours and do not respond to the requester.",
+      "model_answer": "The colleague should forward the court order unopened/unanswered to Legal within 24 hours and must not independently respond to the requesting party.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures all key instructions from the reference answer without introducing any contradictions."
+    },
+    {
+      "question_id": "dev-024",
+      "variant": "C",
+      "question": "A brand says someone is selling knock-offs of their product. How quickly do we act?",
+      "gold_answer": "The listing is suspended within 24 hours of a valid complaint, and the seller has 5 business days to respond.",
+      "model_answer": "The listing is suspended pending review within 24 hours of a valid complaint, and the seller is given 5 business days to respond before permanent removal.",
+      "is_correct": true,
+      "reason": "The candidate answer includes all the key facts of the reference answer without contradicting them."
+    },
+    {
+      "question_id": "dev-001",
+      "variant": "D",
+      "question": "My headphones came and I changed my mind. How long do I have to send them back?",
+      "gold_answer": "15 days for electronics, with all original accessories; a 15% restocking fee applies if the packaging is opened.",
+      "model_answer": "You have 30 days from delivery to return unused, unworn, and unwashed items.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states a 30-day return window and misses the specific 15-day policy and restocking fee for electronics."
+    },
+    {
+      "question_id": "dev-002",
+      "variant": "D",
+      "question": "The vase was smashed when I opened the box, and it was on clearance. Am I stuck with it?",
+      "gold_answer": "No. Request a return or replacement within 48 hours of delivery, with photo evidence, even for Final Sale items.",
+      "model_answer": "No, you may file a claim for damage or breakage, regardless of clearance status.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that clearance items can still be returned for damage, matching the reference answer."
+    },
+    {
+      "question_id": "dev-003",
+      "variant": "D",
+      "question": "You got my parcel back last week. When will I see the money on my card?",
+      "gold_answer": "Processing takes 3 to 5 business days after inspection, and the bank may take another 5 to 10 business days.",
+      "model_answer": "It takes 5–10 business days for the refund to appear on your card.",
+      "is_correct": false,
+      "reason": "The candidate answer is missing the key detail that processing takes 3 to 5 business days after inspection before the bank's 5 to 10 business days."
+    },
+    {
+      "question_id": "dev-004",
+      "variant": "D",
+      "question": "What's the quickest way to get my money back if I'm happy to spend it with you again?",
+      "gold_answer": "Store Credit, processed within 1 business day of receiving the return.",
+      "model_answer": "A Store Credit refund is the fastest way to get your money back.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies store credit as the fastest way to get the refund."
+    },
+    {
+      "question_id": "dev-005",
+      "variant": "D",
+      "question": "Why did I get back less than I paid?",
+      "gold_answer": "A partial refund applies if packaging, tags or accessories are missing, the item shows use, or only part of a bundle is returned.",
+      "model_answer": "Because the refund amount is calculated based on the original purchase price minus any applicable restocking fee, if any.",
+      "is_correct": false,
+      "reason": "The candidate answer introduces a restocking fee explanation instead of the actual reasons stated in the policy, such as missing packaging, use, or partial bundle returns."
+    },
+    {
+      "question_id": "dev-006",
+      "variant": "D",
+      "question": "I ordered a mug with my name on it an hour and a half ago. Can I still call it off?",
+      "gold_answer": "No. Personalized items can only be cancelled within 1 hour of placing the order.",
+      "model_answer": "Yes, you may cancel any order within 1 hour and 30 minutes of placing it.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that personalized items can be cancelled within 1 hour and 30 minutes, whereas the policy limits cancellation to within 1 hour."
+    },
+    {
+      "question_id": "dev-007",
+      "variant": "D",
+      "question": "The shop that posted my item itself won't take it back even though its page said it would. What can I do?",
+      "gold_answer": "eKart Customer Support mediates disputes when a marketplace seller does not honour its stated return policy.",
+      "model_answer": "You may file a dispute with the marketplace, which may require you to provide evidence of the seller’s promise.",
+      "is_correct": false,
+      "reason": "The candidate answer suggests filing a dispute with the marketplace instead of stating that eKart Customer Support mediates disputes."
+    },
+    {
+      "question_id": "dev-010",
+      "variant": "D",
+      "question": "A customer is waiting in chat. How fast do we have to say something?",
+      "gold_answer": "First response in under 60 seconds.",
+      "model_answer": "Respond within 1 minute.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly conveys the same time limit as the reference answer using equivalent phrasing."
+    },
+    {
+      "question_id": "dev-011",
+      "variant": "D",
+      "question": "Someone's parcel was late because of the courier. How much extra time can I give them to return it as a frontline agent?",
+      "gold_answer": "Up to 7 days, for a documented delivery delay.",
+      "model_answer": "You may offer them an additional 7 days to return it.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the allowed extra time of 7 days for a delayed return."
+    },
+    {
+      "question_id": "dev-012",
+      "variant": "D",
+      "question": "The caller says they will get their lawyer involved. Who do I hand this to?",
+      "gold_answer": "Tier 3, with Legal notified automatically and immediately.",
+      "model_answer": "Escalate to Tier 3 and notify Legal.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies Tier 3 as the escalation path and includes notifying Legal."
+    },
+    {
+      "question_id": "dev-013",
+      "variant": "D",
+      "question": "A shopper already asked their bank to reverse the charge. Should I refund them too?",
+      "gold_answer": "No. Flag the ticket for Finance reconciliation and tell the customer the bank is processing the chargeback.",
+      "model_answer": "No, do not issue a separate refund; coordinate with the payment gateway to reverse the charge.",
+      "is_correct": true,
+      "reason": "The candidate correctly states not to issue a refund and provides appropriate guidance that aligns with the reference answer's key facts."
+    },
+    {
+      "question_id": "dev-014",
+      "variant": "D",
+      "question": "When does Fulfillment Ops treat a parcel with no tracking movement as lost, and what does the buyer get?",
+      "gold_answer": "After 5 days without movement a carrier trace opens; if unresolved after 3 business days it is treated as lost and the customer gets a full refund or free reshipment.",
+      "model_answer": "After 5 consecutive days of no tracking movement, it is marked as Lost and the customer is notified and refunded.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states the parcel is marked as lost after 5 days without mentioning the carrier trace process and 3 business days, and misses the option for a free reshipment."
+    },
+    {
+      "question_id": "dev-015",
+      "variant": "D",
+      "question": "The box is already picked but not yet with the courier and the buyer wants to cancel. What happens?",
+      "gold_answer": "Warehouse staff intercept it at the pack station and return the items to stock, logged as an Intercepted Cancellation.",
+      "model_answer": "A cancellation is allowed only before the package is picked up at the fulfillment center.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key facts about warehouse staff intercepting the box at the pack station, returning items to stock, and logging it as an Intercepted Cancellation."
+    },
+    {
+      "question_id": "dev-016",
+      "variant": "D",
+      "question": "What happens to an order that looks a bit suspicious but not clearly fraudulent?",
+      "gold_answer": "A medium risk order goes to the Trust and Safety queue for manual review within 2 hours.",
+      "model_answer": "It goes to a human agent for review.",
+      "is_correct": false,
+      "reason": "The candidate answer is missing the key fact that the review must happen within 2 hours."
+    },
+    {
+      "question_id": "dev-018",
+      "variant": "D",
+      "question": "When do we actually take the money from a shopper's card?",
+      "gold_answer": "Payment is authorized at checkout and captured only when the order moves to Processing.",
+      "model_answer": "We authorize the payment, and the funds are deducted when the transaction is settled.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states funds are deducted when the transaction is settled instead of when the order moves to Processing."
+    },
+    {
+      "question_id": "dev-019",
+      "variant": "D",
+      "question": "A merchant was already paid and then the buyer sent the item back. How do we recover the cash?",
+      "gold_answer": "The amount is deducted from the seller's next payout cycle.",
+      "model_answer": "The refund is issued to the customer, and the original payment is reversed to the seller’s bank account.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the payment is reversed to the seller's bank account instead of being deducted from the seller's next payout cycle."
+    },
+    {
+      "question_id": "dev-020",
+      "variant": "D",
+      "question": "Who eats the bank's penalty when a buyer disputes a charge?",
+      "gold_answer": "eKart absorbs it for eKart-fulfilled orders; it is deducted from the seller's payout for seller-fulfilled orders where the seller is at fault.",
+      "model_answer": "The bank absorbs the fee.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the bank absorbs the fee instead of eKart or the seller."
+    },
+    {
+      "question_id": "dev-021",
+      "variant": "D",
+      "question": "A shopper in Germany wants to cancel just because they changed their mind. Do they have a legal right?",
+      "gold_answer": "Yes, a statutory 14-day cooling-off period from delivery for most online purchases.",
+      "model_answer": "Yes, they have a 14-day right to cancel without giving a reason.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies the 14-day cancellation right without giving a reason, which matches the reference answer's key facts."
+    },
+    {
+      "question_id": "dev-022",
+      "variant": "D",
+      "question": "Someone asked us to wipe all their information. Can we really erase their purchase history?",
+      "gold_answer": "Not fully: order and transaction records are retained for 7 years for tax and audit obligations.",
+      "model_answer": "Yes, you may delete a customer’s purchase history at any time, subject to legal retention requirements.",
+      "is_correct": false,
+      "reason": "The candidate answer is vague and fails to mention the specific 7-year retention period required for tax and audit obligations as stated in the reference answer."
+    },
+    {
+      "question_id": "dev-023",
+      "variant": "D",
+      "question": "A court order landed in a colleague's inbox. What should they do with it?",
+      "gold_answer": "Forward it unanswered to Legal within 24 hours and do not respond to the requester.",
+      "model_answer": "Forward it to Legal immediately and do not attempt to handle it internally.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to specify the 24-hour timeframe required by the reference answer."
+    },
+    {
+      "question_id": "dev-024",
+      "variant": "D",
+      "question": "A brand says someone is selling knock-offs of their product. How quickly do we act?",
+      "gold_answer": "The listing is suspended within 24 hours of a valid complaint, and the seller has 5 business days to respond.",
+      "model_answer": "We investigate and take down listings within 24 hours.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key fact that the seller has 5 business days to respond."
+    }
+  ]
+}

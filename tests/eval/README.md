@@ -51,5 +51,5 @@ python -m tests.eval.export_langsmith --since-minutes 30
 
 - Run the export right after the eval. Integration-test runs in the same window blend into the export; the eval runs are the last 30 by `start_time`.
 - Token counts in `eval_summary.json` come from a LangChain usage callback. Cost comes from LangSmith only.
-- The LLM is set by `PLANNING_MODEL` in `.env` (default `gemini-2.5-flash`). Reported results used `gemini-2.5-flash-lite`.
-- Results vary run to run (live LLM). Reported run: 10 cases x 3, routing 100%, citation 100%, 0 RBAC leaks, fact match 80%, p50 7.3s, p95 27.4s, median 7,869 tokens.
+- The LLM is set by `AGENT_MODEL` in `.env` (default `gemini-2.5-flash-lite`). Reported results used `gemini-2.5-flash-lite`.
+- Results vary run to run (live LLM). Latest reported run (31 December 2026): 10 cases x 3, routing 100%, citation 100%, 0 RBAC leaks, fact match 88.9%, p50 7.2s, p95 10.5s. Details and the earlier baseline: [model scorecard](../../artifacts/model-scorecard.md).

@@ -1,12 +1,14 @@
 import re
 from functools import lru_cache
+from typing import cast
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.language_models import LanguageModelInput
+from langchain_core.runnables import Runnable
 from pydantic import BaseModel, Field
 
-from agentic_core.configs.config import settings
-from agentic_core.services.mcp_client import call_tool
 from agentic_core.prompts.sql_prompts import SQL_SYSTEM_PROMPT, build_sql_prompt, build_sql_retry_prompt
+from agentic_core.services.llm_factory import create_chat_model
+from agentic_core.services.mcp_client import call_tool
 from agentic_core.state.models.state_models import SqlResult
 
 
@@ -31,11 +33,10 @@ class _GeneratedQuery(BaseModel):
 
 
 @lru_cache
-def _sql_generator():
-    llm = ChatGoogleGenerativeAI(
-        model=settings.planning_model, google_api_key=settings.google_api_key, timeout=60, max_retries=2
-    )
-    return llm.with_structured_output(_GeneratedQuery)
+def _sql_generator() -> Runnable[LanguageModelInput, _GeneratedQuery]:
+    """Return the cached model that writes SQL and its parameters."""
+    llm = create_chat_model()
+    return cast("Runnable[LanguageModelInput, _GeneratedQuery]", llm.with_structured_output(_GeneratedQuery))
 
 
 MAX_SQL_RETRIES = 1
@@ -58,12 +59,27 @@ def _array_param_names(resource_description: str) -> set[str]:
     return names
 
 
+def _check_generated_sql(query: str, object_name: str) -> None:
+    """Raise ValueError unless the query is a SELECT that uses only the planned ss object."""
+    lowered_query = query.strip().lower()
+    if not lowered_query.startswith("select"):
+        raise ValueError("Only a SELECT statement is allowed.")
+    if set(re.findall(r"\bss\.(\w+)", lowered_query)) != {object_name.lower()}:
+        raise ValueError(f"The query must use ss.{object_name} and no other ss object.")
+    if re.search(r"\b(pg_\w+|dbo\.|information_schema)", lowered_query):
+        raise ValueError("System functions, system catalogs and the dbo schema are not allowed.")
+
+
 async def run_text_to_sql(resource: str, description: str, inputs: dict, resource_description: str = "") -> SqlResult:
     """Dispatches to _run_single_text_to_sql, except when an input is a list
     for a parameter the signature declares as scalar (not "[]") — that's a
     fan-out ref from an upstream multi-row step (e.g. p_invoice_id per
     invoice), and the target function only accepts one value per call, so
     each list element gets its own call and the rows are merged."""
+    # A function with no arguments cannot take upstream values; passing them on
+    # makes the generator invent placeholders or repeat the call once per value.
+    if re.search(r"call as \w+\(\)", resource_description):
+        inputs = {}
     array_params = _array_param_names(resource_description)
     fanout_key = next((name for name, value in inputs.items() if isinstance(value, list) and name not in array_params), None)
     if fanout_key is None:
@@ -106,8 +122,9 @@ async def _run_single_text_to_sql(
     attempt = 0
     while True:
         try:
+            _check_generated_sql(generated.sql, object_name)
             rows = await execute_query(database, generated.sql, generated.params)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - any execution error is fed back to the LLM for retry
             if attempt >= MAX_SQL_RETRIES:
                 return SqlResult(query=generated.sql, error=str(exc), retries=attempt)
             messages += [("ai", generated.sql), ("human", build_sql_retry_prompt(error=str(exc)))]

@@ -1,10 +1,12 @@
 from functools import lru_cache
+from typing import cast
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.language_models import LanguageModelInput
+from langchain_core.runnables import Runnable
 from pydantic import BaseModel, Field
 
-from agentic_core.configs.config import settings
 from agentic_core.prompts.evaluation_prompts import EVALUATION_SYSTEM_PROMPT, build_evaluation_prompt
+from agentic_core.services.llm_factory import create_chat_model
 from agentic_core.state.models.plan_models import Approach, Branch, StepResult
 
 
@@ -17,11 +19,10 @@ class _Verdict(BaseModel):
 
 
 @lru_cache
-def _judge() -> ChatGoogleGenerativeAI:
-    llm = ChatGoogleGenerativeAI(
-        model=settings.planning_model, google_api_key=settings.google_api_key, timeout=60, max_retries=2
-    )
-    return llm.with_structured_output(_Verdict)
+def _judge() -> Runnable[LanguageModelInput, _Verdict]:
+    """Return the cached model that judges whether results answer a sub-query."""
+    llm = create_chat_model()
+    return cast("Runnable[LanguageModelInput, _Verdict]", llm.with_structured_output(_Verdict))
 
 
 def _is_unusable(result: StepResult) -> bool:

@@ -1,8 +1,8 @@
 from integration.caching_worker.db import customer_pool, operations_pool
 from integration.customer.api.main import app as customer_app
 from integration.operation.api.main import app as operations_app
-from integration.shared.permissions import extract_permissions
 from integration.shared.cache.service import set_cache
+from integration.shared.permissions import extract_permissions
 
 
 async def load_all() -> None:

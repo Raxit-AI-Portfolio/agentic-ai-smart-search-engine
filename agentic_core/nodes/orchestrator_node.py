@@ -39,7 +39,9 @@ def _build_dispatch_graph(branch_ids: list[str]) -> CompiledStateGraph:
         builder.add_node(branch_id, partial(_run_branch, branch_id=branch_id))
         builder.add_edge(START, branch_id)
         builder.add_edge(branch_id, END)
-    return builder.compile()
+    # Only the top-level graph is saved; otherwise this nested graph would inherit the checkpointer and save every
+    # step of every branch too.
+    return builder.compile(checkpointer=False)
 
 
 async def orchestrator_node(state: State, config: RunnableConfig) -> dict:

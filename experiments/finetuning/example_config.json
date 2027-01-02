@@ -1,0 +1,8 @@
+{
+  "run_name": "example-run",
+  "base_model_name": "Qwen/Qwen3-4B",
+  "base_model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "dataset_path": "experiments/finetuning/example_dataset.jsonl",
+  "output_dir": "/content/drive/MyDrive/finetuning",
+  "chat_template_arguments": {"enable_thinking": false}
+}

@@ -31,14 +31,14 @@ INSERT INTO dbo.product (category, sub_category, product_name, quantity, price) 
     ('Books & Stationery', 'Books',              'Rich Dad Poor Dad',               40,   349.00),
     ('Books & Stationery', 'Books',              'Classmate Notebook Pack',        200,   249.00);
 
--- All dates below are relative to v_today (= CURRENT_DATE at seed time) so
--- this data stays "recent" no matter when the script runs, instead of
--- drifting into the past. v_today - 18 days anchors the most recent event
--- (order 18 / delivery of order 16); every other date keeps its original
--- offset from that anchor.
+-- All dates below are relative to v_today, the last day of the month in which
+-- the script runs. Orders 14-18 are 19-27 days before it, so they always fall
+-- inside the seeding month and "this month" questions always have data (the
+-- m3 eval case depends on it). When seeded early in a month, those few dates
+-- lie up to about two weeks in the future.
 DO $$
 DECLARE
-    v_today date := CURRENT_DATE;
+    v_today date := (date_trunc('month', CURRENT_DATE) + INTERVAL '1 month - 1 day')::date;
 BEGIN
 
 -- customer_id references CustomerDb.dbo.profile (1-12, from customerdb_seed.sql).

@@ -1,7 +1,11 @@
 import httpx
 from mcp.server.fastmcp import FastMCP
 
-from agentic_core.mcp_servers.api_server.backend import call_api, describe_objects, list_permissions
+from agentic_core.mcp_servers.api_server.backend import (
+    call_api,
+    describe_objects,
+    list_permissions,
+)
 
 mcp = FastMCP("api-server", host="127.0.0.1", port=8012)
 

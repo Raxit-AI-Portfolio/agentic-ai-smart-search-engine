@@ -87,7 +87,9 @@ async def refine_approach(state: State) -> dict:
     updated_branch = branch.model_copy(
         update={"approaches": [updated_next_approach if a.rank == next_approach.rank else a for a in branch.approaches]}
     )
-    trace_msg = f"branch {branch.branch_id}: refining approach {next_approach.rank} after rank {current_approach.rank} failure"
+    trace_msg = (
+        f"branch {branch.branch_id}: refining approach {next_approach.rank} after rank {current_approach.rank} failure"
+    )
     return {"branches": {branch.branch_id: updated_branch}, "attempt_index": next_index, "trace": [trace_msg]}
 
 
@@ -109,7 +111,9 @@ def _build_branch_graph() -> CompiledStateGraph:
     builder.add_conditional_edges("evaluate_approach", route_after_evaluate, ["refine_approach", END])
     builder.add_edge("refine_approach", "execute_approach")
 
-    return builder.compile()
+    # Only the top-level graph is saved; otherwise this nested graph would inherit the checkpointer and save every
+    # step of every branch too.
+    return builder.compile(checkpointer=False)
 
 
 branch_graph = _build_branch_graph()

@@ -7,11 +7,14 @@ the single final ainvoke result.
 
 import asyncio
 import threading
-from typing import Callable
+from collections.abc import Callable
 
-from agentic_core.graph import graph
+from langgraph.types import Overwrite
+
+from agentic_core.graph import chat_graph
 from agentic_core.services.auth_service import build_initial_state
 from agentic_core.state.models.plan_models import StepResult
+from agentic_core.state.state import RunContext, State
 
 OnUpdate = Callable[[dict], None]
 
@@ -37,12 +40,30 @@ def _get_loop() -> asyncio.AbstractEventLoop:
     return _loop
 
 
-async def _consume(query: str, token: str, debug: bool, on_update: OnUpdate) -> dict:
+def build_turn_input(state: State) -> dict:
+    """Return the graph input for one turn, clearing what the last turn left in the checkpoint."""
+    return {
+        # Appended to the saved conversation by the field's reducer.
+        "messages": state.messages,
+        "query": state.query,
+        "role": state.role,
+        "debug": state.debug,
+        "guardrail_passed": False,
+        "catalog": [],
+        "answer": "",
+        # Overwrite replaces the saved value; a plain value would be merged with it by the field's reducer.
+        "trace": Overwrite([]),
+        "step_results": Overwrite({}),
+        "branches": Overwrite({}),
+    }
+
+
+async def _consume(query: str, token: str, thread_id: str, debug: bool, on_update: OnUpdate) -> dict:
+    """Run one chat turn, call on_update after every step, and return the collected results."""
     state = build_initial_state(query=query, authorization_header=f"Bearer {token}", debug=debug)
     accumulated: dict = {
         "query": query,
         "role": state.role,
-        "authorization_header": state.authorization_header,
         "debug": debug,
         "step_results": {},
         "branches": {},
@@ -51,7 +72,14 @@ async def _consume(query: str, token: str, debug: bool, on_update: OnUpdate) -> 
         "guardrail_passed": False,
     }
 
-    async for _namespace, chunk in graph.astream(state, {}, stream_mode="updates", subgraphs=True):
+    context = RunContext(authorization_header=f"Bearer {token}")
+    async for _namespace, chunk in chat_graph.astream(
+        build_turn_input(state),
+        {"configurable": {"thread_id": thread_id}},
+        context=context,
+        stream_mode="updates",
+        subgraphs=True,
+    ):
         if not isinstance(chunk, dict):
             continue
         for update in chunk.values():
@@ -77,11 +105,11 @@ async def _consume(query: str, token: str, debug: bool, on_update: OnUpdate) -> 
     return accumulated
 
 
-def run_query(query: str, token: str, debug: bool, on_update: OnUpdate) -> dict:
+def run_query(query: str, token: str, thread_id: str, debug: bool, on_update: OnUpdate) -> dict:
     """Synchronous entrypoint for Streamlit's script-per-run model: blocks
     until the graph finishes, calling on_update after every step so the
     caller can redraw the stepper incrementally within the same script run."""
     with _loop_lock:
         loop = _get_loop()
         asyncio.set_event_loop(loop)
-        return loop.run_until_complete(_consume(query, token, debug, on_update))
+        return loop.run_until_complete(_consume(query, token, thread_id, debug, on_update))

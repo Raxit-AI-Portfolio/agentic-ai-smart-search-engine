@@ -3,8 +3,7 @@ import re
 
 from agentic_core.graph import graph
 from agentic_core.services.auth_service import build_initial_state
-from agentic_core.state.state import State
-
+from agentic_core.state.state import RunContext, State
 from tests.integration_tests.conftest import RESULTS_DIR
 
 
@@ -19,7 +18,7 @@ async def run_scenario(*, username: str, role: str, debug: bool, prompt: str, to
     JSON output to a result file for manual review, and returns the output
     dict so the caller can make its own (partial) assertions on it."""
     state = build_initial_state(query=prompt, authorization_header=f"Bearer {token}", debug=debug)
-    result = await graph.ainvoke(state)
+    result = await graph.ainvoke(state, context=RunContext(authorization_header=f"Bearer {token}"))
 
     final_state = State(**result)
     output = final_state.model_dump(mode="json", exclude={"authorization_header"})

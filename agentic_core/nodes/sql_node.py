@@ -1,5 +1,10 @@
 from agentic_core.services import sql_service
-from agentic_core.services.execution_service import missing_refs, missing_refs_error, resolve_step_inputs, step_result_key
+from agentic_core.services.execution_service import (
+    missing_refs,
+    missing_refs_error,
+    resolve_step_inputs,
+    step_result_key,
+)
 from agentic_core.state.models.plan_models import PlanStep, StepResult, StepTable
 from agentic_core.state.state import State
 

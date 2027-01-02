@@ -12,6 +12,7 @@ from rag_ingestion.qdrant_store import delete_by_source, ensure_collection, get_
 
 
 def needs_ingest(path: Path, manifest: dict) -> bool:
+    """Return True when the document is new or its text changed since the last ingest."""
     entry = manifest.get(path.name)
     if entry is None:
         return True
@@ -24,6 +25,7 @@ def ingest_document(
     client: QdrantClient | None = None,
     notes: str | None = None,
 ) -> int:
+    """Chunk, embed and index one document, replacing its old chunks, and return the chunk count."""
     client = client or get_client()
     ensure_collection(client)
 
@@ -55,6 +57,7 @@ def ingest_document(
 
 
 def list_documents() -> list[dict]:
+    """Return the name, allowed roles, notes and description of every indexed document."""
     manifest = load_manifest()
     return [
         {
@@ -68,6 +71,7 @@ def list_documents() -> list[dict]:
 
 
 def delete_document(filename: str, client: QdrantClient | None = None) -> bool:
+    """Remove a document from the index, manifest and disk; return False when it does not exist."""
     client = client or get_client()
     doc_path = Path(settings.documents_dir) / filename
     manifest = load_manifest()

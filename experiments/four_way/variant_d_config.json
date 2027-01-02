@@ -1,0 +1,9 @@
+{
+  "run_name": "policy-qa-v1",
+  "base_model_name": "Qwen/Qwen3-4B",
+  "base_model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "dataset_path": "experiments/four_way/training_data/train.jsonl",
+  "validation_path": "experiments/four_way/training_data/validation.jsonl",
+  "output_dir": "/content/drive/MyDrive/finetuning",
+  "chat_template_arguments": {"enable_thinking": false}
+}

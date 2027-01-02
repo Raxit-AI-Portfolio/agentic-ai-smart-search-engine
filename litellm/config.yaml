@@ -1,0 +1,30 @@
+# model_name is the value that AGENT_MODEL in .env selects.
+model_list:
+  - model_name: gemini-2.5-flash-lite
+    litellm_params:
+      model: gemini/gemini-2.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+
+  - model_name: gemini-3.5-flash-lite
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+
+  - model_name: gpt-6-luna
+    litellm_params:
+      model: openai/gpt-6-luna
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: qwen2.5:3b
+    litellm_params:
+      # ollama_chat, not ollama: LiteLLM recommends it for better responses.
+      model: ollama_chat/qwen2.5:3b
+      # Ollama runs on the laptop, outside the proxy container.
+      api_base: http://host.docker.internal:11434
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+# Fallbacks stay off so that one model never answers for another in the benchmark.
+# router_settings:
+#   fallbacks: [{"gemini-2.5-flash-lite":["gpt-6-luna"]}]

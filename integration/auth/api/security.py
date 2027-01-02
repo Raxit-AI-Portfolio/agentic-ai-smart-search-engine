@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import jwt
@@ -11,7 +11,7 @@ from integration.shared.cache.service import delete_cache, get_cache, set_cache
 
 
 async def create_access_token(username: str, email: str, role: str, customer_id: int | None) -> str:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     jti = str(uuid4())
     payload = {
         "sub": username,

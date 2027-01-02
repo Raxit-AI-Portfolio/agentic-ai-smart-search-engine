@@ -7,20 +7,18 @@ tests/integration_tests (see tests/test_execution.md). Run from repo root:
 import argparse
 import asyncio
 import json
+import os
 import statistics
 import time
 from pathlib import Path
 
 import httpx
-
-from agentic_core.configs import config  # noqa: F401  (loads .env into os.environ)
 from langchain_core.callbacks import get_usage_metadata_callback
 
+from agentic_core.configs import config  # noqa: F401  (loads .env into os.environ)
 from agentic_core.graph import graph
 from agentic_core.services.auth_service import build_initial_state
-from agentic_core.state.state import State
-
-import os
+from agentic_core.state.state import RunContext, State
 
 HERE = Path(__file__).parent
 DEMO_USERS = {
@@ -69,7 +67,11 @@ async def run_case(case: dict, token: str) -> dict:
     state = build_initial_state(query=case["query"], authorization_header=f"Bearer {token}", debug=False)
     start = time.perf_counter()
     with get_usage_metadata_callback() as usage_cb:
-        result = await graph.ainvoke(state, config={"callbacks": [usage_cb]})
+        result = await graph.ainvoke(
+            state,
+            config={"callbacks": [usage_cb]},
+            context=RunContext(authorization_header=f"Bearer {token}"),
+        )
     latency = time.perf_counter() - start
 
     output = State(**result).model_dump(mode="json", exclude={"authorization_header"})

@@ -1,0 +1,2430 @@
+{
+  "results_file": "variants-Qwen-Qwen3-4B-test.json",
+  "model_name": "Qwen/Qwen3-4B",
+  "judge_model_name": "gemini-3.5-flash-lite",
+  "created_at": "2027-01-02T17:04:37.553206",
+  "summaries": [
+    {
+      "variant": "A",
+      "judged_count": 53,
+      "correct_count": 3,
+      "correctness_rate": 0.05660377358490566,
+      "judge_error_count": 0
+    },
+    {
+      "variant": "B",
+      "judged_count": 53,
+      "correct_count": 4,
+      "correctness_rate": 0.07547169811320754,
+      "judge_error_count": 0
+    },
+    {
+      "variant": "C0",
+      "judged_count": 53,
+      "correct_count": 43,
+      "correctness_rate": 0.8113207547169812,
+      "judge_error_count": 0
+    },
+    {
+      "variant": "C",
+      "judged_count": 53,
+      "correct_count": 42,
+      "correctness_rate": 0.7924528301886793,
+      "judge_error_count": 0
+    },
+    {
+      "variant": "D",
+      "judged_count": 53,
+      "correct_count": 12,
+      "correctness_rate": 0.22641509433962265,
+      "judge_error_count": 0
+    }
+  ],
+  "judged_answers": [
+    {
+      "question_id": "test-001",
+      "variant": "A",
+      "question": "I bought a pair of trainers. How many days do I have to return them?",
+      "gold_answer": "30 days.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-002",
+      "variant": "A",
+      "question": "I ordered a paperback and don't want it any more. How many days do I have to return it?",
+      "gold_answer": "14 days.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-003",
+      "variant": "A",
+      "question": "I already downloaded the e-book. Can I get my money back?",
+      "gold_answer": "No. Digital media is non-returnable once accessed.",
+      "model_answer": "If you have already downloaded the e-book, it is likely that the company does not offer refunds for downloaded digital content. Please check the specific return policy of the company or contact their customer support for more details.",
+      "is_correct": false,
+      "reason": "The candidate answer speculates about the policy and tells the user to check with support instead of giving the definitive negative answer provided in the reference."
+    },
+    {
+      "question_id": "test-004",
+      "variant": "A",
+      "question": "Does my return window start when I ordered or when it showed up?",
+      "gold_answer": "It starts on the date the carrier marks the shipment as Delivered, not the order date.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-005",
+      "variant": "A",
+      "question": "I opened a lipstick and the shade is wrong for me. Returnable?",
+      "gold_answer": "No. Opened cosmetics and personal care products are not returnable unless damaged, defective or different from the listing.",
+      "model_answer": "If the lipstick shade is incorrect and you are not satisfied with the product, you may be eligible for a return or exchange. Please check the company's return policy for specific details on eligibility, time frames, and required documentation. You can contact customer support for assistance.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the opened lipstick may be returnable and sends the user to support and the policy, whereas the reference answer explicitly states that opened cosmetics are not returnable unless damaged, defective, or different."
+    },
+    {
+      "question_id": "test-006",
+      "variant": "A",
+      "question": "I paid cash at the door. How do I get refunded?",
+      "gold_answer": "As eKart Store Credit by default, or by bank transfer if you provide bank details in the returns portal.",
+      "model_answer": "If you paid cash at the door and wish to get a refund, you should contact the event organizer or venue directly. Refunds for cash payments are typically handled on a case-by-case basis and may require you to provide proof of payment and a valid reason for the refund. Please reach out to the venue's customer support for specific instructions.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly instructs the user to contact the event organizer or venue, missing the correct policy of receiving refunds as eKart Store Credit or bank transfer."
+    },
+    {
+      "question_id": "test-007",
+      "variant": "A",
+      "question": "How long does a bank transfer refund take for a cash order?",
+      "gold_answer": "7 to 10 business days.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-008",
+      "variant": "A",
+      "question": "I want to return a sofa only because I don't like it. Who pays to send it back?",
+      "gold_answer": "You pay, unless it arrived damaged or defective.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-009",
+      "variant": "A",
+      "question": "After you receive my return, how long does checking it take?",
+      "gold_answer": "The fulfillment center inspects it within 2 business days.",
+      "model_answer": "After we receive your return, our team typically takes 5-7 business days to process and check the item. Once verified, your refund will be issued to the original payment method within 5-10 business days, depending on the processor.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that checking the return takes 5-7 business days instead of the 2 business days specified in the reference answer."
+    },
+    {
+      "question_id": "test-010",
+      "variant": "A",
+      "question": "My order shipped this morning but I no longer want it. What can I do?",
+      "gold_answer": "It cannot be cancelled. Wait for delivery and then start a standard return.",
+      "model_answer": "If your order has already shipped, you may need to contact customer support to discuss your return or refund options. Unfortunately, once an item has been shipped, it may be more difficult to return it, and the process may depend on the specific policies of the company and the type of item you purchased. You should reach out to the company's customer support team for assistance.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly tells the user to contact customer support instead of stating that the order cannot be cancelled and they must wait for delivery to start a standard return."
+    },
+    {
+      "question_id": "test-011",
+      "variant": "A",
+      "question": "I was in hospital and missed the return date. Is there any chance?",
+      "gold_answer": "Possibly. A Support Lead or above may grant a one-time exception for documented illness.",
+      "model_answer": "If you missed the return date due to being in the hospital, you may be eligible for an extension or exception, depending on the company's policy. It is recommended to contact customer support to explain your situation and request an exception.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly refers the user to customer support rather than stating that a Support Lead or above may grant a one-time exception for documented illness."
+    },
+    {
+      "question_id": "test-015",
+      "variant": "A",
+      "question": "A customer emailed us. What is the latest we can first reply?",
+      "gold_answer": "Within 4 hours.",
+      "model_answer": "The latest we can first reply to a customer email is within 24 hours of receiving the email.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states the time limit is 24 hours instead of the 4 hours specified in the reference answer."
+    },
+    {
+      "question_id": "test-016",
+      "variant": "A",
+      "question": "Someone posted an angry public comment about us. How quickly do we react, and where do we take it?",
+      "gold_answer": "First response within 30 minutes, then move to a private chat or email channel within 1 hour.",
+      "model_answer": "The company typically responds to public comments within 24-48 hours, depending on the severity and nature of the comment. The response is tailored to address the concern directly and maintain a professional tone. If the comment is negative or potentially damaging, it is escalated to the appropriate team for further review and action. The company also monitors public comments through social media and customer service platforms to ensure timely and appropriate responses.",
+      "is_correct": false,
+      "reason": "The candidate's response time of 24-48 hours and failure to mention moving to a private channel within 1 hour completely contradict the reference policy."
+    },
+    {
+      "question_id": "test-017",
+      "variant": "A",
+      "question": "Which queue does a phishing report go to if it arrives on social media?",
+      "gold_answer": "The Trust & Safety queue.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-018",
+      "variant": "A",
+      "question": "What is the largest refund I can approve as a senior agent?",
+      "gold_answer": "Up to $750.",
+      "model_answer": "As a senior agent, the largest refund you can approve is up to the company's policy limit, which is typically set by the finance department and may vary based on the type of transaction and company guidelines. For specific details, please consult the finance or compliance team.",
+      "is_correct": false,
+      "reason": "The candidate answer provides a vague guess instead of the specific dollar limit of $750."
+    },
+    {
+      "question_id": "test-019",
+      "variant": "A",
+      "question": "Who is allowed to shut down a customer's account?",
+      "gold_answer": "Only Tier 3.",
+      "model_answer": "Only authorized personnel, such as account managers or customer support representatives with proper authorization, are allowed to shut down a customer's account. The specific process and requirements for account shutdown are typically outlined in the company's customer support policies and procedures.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that account managers or customer support representatives with proper authorization can shut down an account, whereas the reference answer specifies that only Tier 3 is allowed to do so."
+    },
+    {
+      "question_id": "test-020",
+      "variant": "A",
+      "question": "This is the customer's fourth message about the same broken issue. What now?",
+      "gold_answer": "A Team Lead reviews it within 4 hours.",
+      "model_answer": "If this is the customer's fourth message about the same broken issue, it is likely that the issue has not been resolved and the customer is escalating the problem. The company should investigate the issue thoroughly, provide a clear resolution, and ensure that the problem is fixed to prevent further customer inquiries. If the issue is still unresolved, the company should escalate it to a higher level of support or management for further action.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention the key fact that a Team Lead must review it within 4 hours."
+    },
+    {
+      "question_id": "test-021",
+      "variant": "A",
+      "question": "I can see the customer was charged twice. Do they need to go to their bank first?",
+      "gold_answer": "No. Refund the duplicate charge immediately once confirmed.",
+      "model_answer": "If a customer was charged twice, they should contact their bank to dispute the second charge. The bank can help investigate and potentially reverse the duplicate payment.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly advises the customer to contact their bank, whereas the policy states to refund the duplicate charge immediately without involving the bank."
+    },
+    {
+      "question_id": "test-022",
+      "variant": "A",
+      "question": "How do I check a caller is who they say before helping with their login?",
+      "gold_answer": "Verify two of: registered email, registered phone number, last order ID or billing zip code.",
+      "model_answer": "To verify a caller's identity before assisting with their login, follow these steps: 1. Ask for the caller's full name and contact information. 2. Confirm their identity by checking against official records or contacting them through a verified method (e.g., email, phone). 3. Ensure they provide a valid reason for needing assistance with their login. 4. If possible, ask for a security question or password to further verify their identity. 5. Only proceed with assistance if all verification steps are successfully completed.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention the specific required verification methods such as registered email, phone number, order ID, or billing zip code, and instead lists generic steps."
+    },
+    {
+      "question_id": "test-023",
+      "variant": "A",
+      "question": "A woman says she is the account holder's sister and wants order details. Can I share them?",
+      "gold_answer": "No, not without the account holder's own verification.",
+      "model_answer": "No, you cannot share order details with someone who is not the account holder. Order details should only be shared with the account holder or authorized representatives. Please verify the identity of the person before sharing any information.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that order details can be shared with authorized representatives without specifying that the account holder's verification is required, and includes a contradiction by telling the agent to verify the person's identity before sharing information."
+    },
+    {
+      "question_id": "test-024",
+      "variant": "A",
+      "question": "The customer on email has gone quiet. When can the ticket close itself?",
+      "gold_answer": "After two follow-up attempts, then the 72-hour auto-close applies.",
+      "model_answer": "The ticket will close itself after 14 days if there is no response from the customer.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states a 14-day period instead of the required two follow-up attempts followed by a 72-hour auto-close."
+    },
+    {
+      "question_id": "test-025",
+      "variant": "A",
+      "question": "How soon after picking must an order be boxed?",
+      "gold_answer": "Within 4 hours of being picked.",
+      "model_answer": "The order must be boxed within 2 hours after picking.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the order must be boxed within 2 hours, whereas the reference answer requires it to be within 4 hours."
+    },
+    {
+      "question_id": "test-026",
+      "variant": "A",
+      "question": "The system marked an order as high risk. What happens to it?",
+      "gold_answer": "It is placed On Hold and the customer is told that more verification is required.",
+      "model_answer": "If an order is marked as high risk, it typically means that the system has detected potential issues with the order, such as suspicious activity, incomplete information, or a high likelihood of fraud. The exact action taken depends on the company's specific policies, but common steps may include: requesting additional verification from the customer, holding the order for review by a human agent, or automatically rejecting the order. The customer may be notified of the issue and given instructions on how to resolve it.",
+      "is_correct": false,
+      "reason": "The candidate answer gives a generalized list of possibilities rather than stating the specific company policy that the order is placed On Hold and the customer is told more verification is required."
+    },
+    {
+      "question_id": "test-027",
+      "variant": "A",
+      "question": "We have no stock of an item anywhere after a day. What happens to that line?",
+      "gold_answer": "The order line is cancelled automatically, the customer is notified and any captured payment is refunded.",
+      "model_answer": "If there is no stock of an item anywhere after a day, the line is typically removed from the inventory system, and the order is either canceled or marked as unavailable. The exact process may depend on the specific company policy and inventory management system in place.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly guesses about what is typical and fails to state the key facts of automatic cancellation, customer notification, and payment refund."
+    },
+    {
+      "question_id": "test-028",
+      "variant": "A",
+      "question": "We packed a parcel after the evening cutoff. Does that count as late?",
+      "gold_answer": "No. It goes in the next carrier pickup window, already reflected in the delivery estimate.",
+      "model_answer": "Whether packing a parcel after the evening cutoff counts as late depends on the specific cutoff time defined by the company's order fulfillment policy. If the evening cutoff is clearly defined in the company's policy, then packing after that time would typically be considered late. However, without specific information about the cutoff time, it is not possible to definitively determine this. Please consult the order fulfillment policy for the exact cutoff time.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that packing after the cutoff is late and tells the user to consult the policy, whereas the reference answer states it does not count as late because it goes in the next pickup window."
+    },
+    {
+      "question_id": "test-029",
+      "variant": "A",
+      "question": "The courier came and nobody was home. How many more tries will there be?",
+      "gold_answer": "Up to 2 more attempts.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-030",
+      "variant": "A",
+      "question": "We sent the wrong product. Must the buyer return it before we send the right one?",
+      "gold_answer": "No. The replacement ships right away, without waiting for the return.",
+      "model_answer": "Yes, the buyer must return the wrong product before the correct one can be sent. This ensures that the correct item is delivered to the customer and helps maintain accurate inventory and order fulfillment processes.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the buyer must return the wrong product first, whereas the reference answer states that the replacement ships right away without waiting."
+    },
+    {
+      "question_id": "test-031",
+      "variant": "A",
+      "question": "The returned box holds a different item from what we sent. What do I do?",
+      "gold_answer": "Flag it to Trust & Safety and hold the refund pending investigation.",
+      "model_answer": "If the returned box contains a different item than what was sent, you should contact customer support immediately to report the discrepancy. They will guide you on the next steps, which may include investigating the issue, issuing a refund, or arranging for a replacement item to be sent.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly tells the user to contact customer support instead of flagging the issue to Trust & Safety and holding the refund."
+    },
+    {
+      "question_id": "test-035",
+      "variant": "A",
+      "question": "A card hold on an on-hold order is about to lapse. What does the system do?",
+      "gold_answer": "It re-authorizes the payment method before capture; if that fails, the order line is cancelled.",
+      "model_answer": "If a card hold on an on-hold order is about to lapse, the system will typically release the hold once the order is fully processed and the payment is confirmed. However, if the order is not completed before the hold expires, the hold may be released automatically, and the customer may need to reauthorize payment if the order is still valid.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly describes the system behavior regarding card holds, missing the key actions of re-authorizing before capture and cancelling the order line if it fails."
+    },
+    {
+      "question_id": "test-036",
+      "variant": "A",
+      "question": "How long after delivery do couriers pass cash-on-delivery money to us?",
+      "gold_answer": "Typically 3 business days after delivery confirmation.",
+      "model_answer": "Couriers typically pass cash-on-delivery money to the company within 24 to 48 hours after the delivery. The exact timing may vary depending on the courier service and the specific terms outlined in the delivery agreement.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states a timeframe of 24 to 48 hours, whereas the reference answer specifies 3 business days."
+    },
+    {
+      "question_id": "test-037",
+      "variant": "A",
+      "question": "Do we book a refund as a new expense?",
+      "gold_answer": "No. It reverses revenue and is booked as contra-revenue under Sales Returns and Allowances.",
+      "model_answer": "Yes, a refund is typically booked as a new expense when it is issued for a return or cancellation.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that a refund is booked as a new expense, whereas the policy specifies it reverses revenue and is booked as contra-revenue."
+    },
+    {
+      "question_id": "test-038",
+      "variant": "A",
+      "question": "A seller has too many chargebacks. What changes for their payments?",
+      "gold_answer": "Above 1% of monthly transaction volume, they move to a 30-day payout cycle.",
+      "model_answer": "If a seller has too many chargebacks, the payment processing system may impose restrictions on their account, such as limiting the number of transactions, increasing fees, or requiring additional verification steps. The seller may also face penalties or be suspended if the chargeback rate exceeds the acceptable threshold set by the payment processor or card issuer.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention the specific policy that sellers move to a 30-day payout cycle when chargebacks exceed 1% of monthly transaction volume."
+    },
+    {
+      "question_id": "test-039",
+      "variant": "A",
+      "question": "At what size does a refund need a second finance signature?",
+      "gold_answer": "Above $1,000.",
+      "model_answer": "A refund requires a second finance signature when the amount exceeds $500.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the threshold is $500, whereas the reference answer specifies it is above $1,000."
+    },
+    {
+      "question_id": "test-040",
+      "variant": "A",
+      "question": "How long do we have to answer a California resident asking for their data?",
+      "gold_answer": "45 days under CCPA/CPRA.",
+      "model_answer": "Under California law, businesses must respond to a resident's request for their personal data within 30 days of receiving the request. This is governed by the California Consumer Privacy Act (CCPA).",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the response time is 30 days instead of the 45 days specified in the reference answer."
+    },
+    {
+      "question_id": "test-041",
+      "variant": "A",
+      "question": "A customer wants their data deleted, but Legal has a litigation hold on it. Can we delete it?",
+      "gold_answer": "No. Held records are exempt from deletion until the hold is lifted.",
+      "model_answer": "No, the data cannot be deleted because Legal has a litigation hold on it. Deleting the data would violate legal compliance and could have serious consequences for the company.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that the data cannot be deleted due to the litigation hold, matching the reference answer without introducing any contradictions."
+    },
+    {
+      "question_id": "test-042",
+      "variant": "A",
+      "question": "One of our sellers keeps shipping late. At what point do we review them?",
+      "gold_answer": "When more than 10% of their orders in a rolling 30-day window miss the advertised timeline.",
+      "model_answer": "The company typically reviews sellers who are consistently shipping late after they have accumulated three or more late shipments within a 30-day period. This allows for a clear assessment of the seller's performance before taking any action.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states a threshold of three or more late shipments instead of the correct policy of more than 10% of orders in a rolling 30-day window."
+    },
+    {
+      "question_id": "test-043",
+      "variant": "A",
+      "question": "At what point does an unresolved Indian complaint go to the Grievance Officer?",
+      "gold_answer": "When escalated to Tier 3 and still open after 30 days.",
+      "model_answer": "An unresolved Indian complaint typically goes to the Grievance Officer after it has been escalated through the initial customer support channels and remains unresolved for a specified period, which is usually outlined in the company's customer support policy. The exact point at which this escalation occurs may vary depending on the company's internal procedures and the nature of the complaint.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention the specific criteria of Tier 3 escalation and the 30-day timeframe provided in the reference answer."
+    },
+    {
+      "question_id": "test-046",
+      "variant": "A",
+      "question": "What do I pay for normal delivery on a $20 order?",
+      "gold_answer": "$4.99.",
+      "model_answer": "The cost for normal delivery on a $20 order is $3.50.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states the normal delivery fee as $3.50 instead of the correct reference amount of $4.99."
+    },
+    {
+      "question_id": "test-047",
+      "variant": "A",
+      "question": "How much do I need to spend to get delivery for free?",
+      "gold_answer": "$35 or more, on Standard delivery.",
+      "model_answer": "To get free delivery, you need to spend at least $35 on your order.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the spending threshold of $35 or more required for free delivery."
+    },
+    {
+      "question_id": "test-048",
+      "variant": "A",
+      "question": "My order is coming in three boxes. Do I pay shipping three times?",
+      "gold_answer": "No. A split order is charged only once.",
+      "model_answer": "No, you do not pay shipping three times. The shipping cost is typically charged once per order, regardless of the number of boxes or items included. If you have multiple items or boxes in a single order, the shipping fee is usually calculated based on the total order, not individual items or boxes.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the customer does not pay shipping three times and explains that the shipping cost is charged once per order."
+    },
+    {
+      "question_id": "test-049",
+      "variant": "A",
+      "question": "By what time do I have to order to get it today?",
+      "gold_answer": "Before 12:00 noon local time, in selected metro areas.",
+      "model_answer": "To get your order today, you must place it by 11:59 PM Pacific Time (PT) on the same day. Orders placed after this time may not be processed in time to arrive today.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states the deadline as 11:59 PM PT instead of the correct 12:00 noon local time."
+    },
+    {
+      "question_id": "test-050",
+      "variant": "A",
+      "question": "Can a wardrobe be delivered the same day?",
+      "gold_answer": "No. Same-Day is not available for Furniture and Large Items.",
+      "model_answer": "Whether a wardrobe can be delivered the same day depends on the availability of the item, the location of the customer, and the shipping method selected. Please contact customer support for specific details regarding same-day delivery options.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly suggests that same-day delivery might be possible and directs the user to contact customer support, whereas the reference answer states that same-day delivery is not available for furniture and large items."
+    },
+    {
+      "question_id": "test-051",
+      "variant": "A",
+      "question": "Will my standard parcel come on a Sunday?",
+      "gold_answer": "No. Standard parcels are delivered Monday to Saturday.",
+      "model_answer": "The company typically delivers standard parcels on weekdays, and deliveries on Sundays are not standard. Please check with the specific carrier for Sunday delivery options.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to clearly state that standard parcels are delivered Monday to Saturday and instead suggests checking with the carrier."
+    },
+    {
+      "question_id": "test-052",
+      "variant": "A",
+      "question": "I live far out in the countryside. Is there an extra cost?",
+      "gold_answer": "Yes, a $6.99 remote-area surcharge, even when Standard delivery is free.",
+      "model_answer": "There is no extra cost for living in the countryside. Our shipping rates are based on the destination address and do not vary based on location within a country.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states there is no extra cost, whereas the reference answer specifies a $6.99 remote-area surcharge."
+    },
+    {
+      "question_id": "test-053",
+      "variant": "A",
+      "question": "Can you send my order to my cousin in another country?",
+      "gold_answer": "No. eKart does not ship across borders.",
+      "model_answer": "We can ship your order to a different address, including a cousin in another country. Please provide the shipping address for your cousin, and we will process the update.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that international shipping is allowed, which directly contradicts the policy."
+    },
+    {
+      "question_id": "test-054",
+      "variant": "A",
+      "question": "It already shipped but I'm at the office. Can it go there instead?",
+      "gold_answer": "Yes, once, to another address in the same city, for $3.99.",
+      "model_answer": "If the package has already been shipped, it may not be possible to change the delivery address to your office. However, you can contact customer support to discuss your specific situation and see if there are any options available, such as requesting a change of delivery location or arranging for a pickup.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that it may not be possible and tells the user to contact support, whereas the policy allows it once to another address in the same city for a fee."
+    },
+    {
+      "question_id": "test-055",
+      "variant": "A",
+      "question": "Do I need a code to get my new laptop that cost $900?",
+      "gold_answer": "Yes. Orders above $500 need a 6-digit delivery code.",
+      "model_answer": "No, you do not need a code to get your new laptop that cost $900. The code is typically used for returns, refunds, or specific promotions, not for receiving a product.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that no code is needed for a $900 laptop, whereas the policy requires a 6-digit delivery code for orders above $500."
+    },
+    {
+      "question_id": "test-056",
+      "variant": "A",
+      "question": "I won't be home. Can my flatmate collect the parcel that needs a code?",
+      "gold_answer": "Yes, any adult aged 18 or over at the address can receive it by giving the code.",
+      "model_answer": "If your flatmate is collecting the parcel that requires a code, they would need to have access to the code or be provided with it by you. Please check with the delivery service or the company's website to see if they allow a flatmate to collect the parcel on your behalf. If they do, you may need to provide the code to your flatmate before the delivery.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly suggests checking with the delivery service to see if a flatmate is allowed to collect the parcel, whereas the policy states that any adult aged 18 or over at the address can receive it by giving the code."
+    },
+    {
+      "question_id": "test-057",
+      "variant": "A",
+      "question": "How long will the locker keep my parcel?",
+      "gold_answer": "7 calendar days.",
+      "model_answer": "The locker will keep your parcel for 14 days from the date of delivery. If you do not collect your parcel within this period, it will be returned to the supplier.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the locker will keep the parcel for 14 days instead of the 7 calendar days specified in the reference answer."
+    },
+    {
+      "question_id": "test-058",
+      "variant": "A",
+      "question": "I need to move my sofa delivery a second time. What does that cost?",
+      "gold_answer": "$10.",
+      "model_answer": "The cost to move your sofa delivery a second time may vary depending on the company's policy and the specific circumstances of the second move. Please contact customer support for detailed information on potential fees or additional charges that may apply for a second delivery.",
+      "is_correct": false,
+      "reason": "The candidate fails to provide the correct cost of $10 and instead tells the user to contact customer support."
+    },
+    {
+      "question_id": "test-059",
+      "variant": "A",
+      "question": "My express parcel turned up a day late. Do I get anything?",
+      "gold_answer": "Yes, the shipping fee back as eKart Store Credit.",
+      "model_answer": "If your express parcel arrived a day late, whether you receive compensation depends on the specific policies of the shipping company or retailer. Some companies may offer a refund, replacement, or discount for late deliveries, while others may not. You should contact the company's customer support to inquire about their policy on late deliveries and see if you are eligible for any compensation.",
+      "is_correct": false,
+      "reason": "The candidate answer tells the user to contact customer support and gives a generic response instead of stating that the shipping fee is refunded as eKart Store Credit."
+    },
+    {
+      "question_id": "test-060",
+      "variant": "A",
+      "question": "Why can't I choose express for a bottle of perfume?",
+      "gold_answer": "Perfumes, aerosols and loose lithium batteries travel by road only.",
+      "model_answer": "The reason you cannot choose express shipping for a bottle of perfume may be due to the product's fragility or the supplier's specific shipping policies. Some products, especially those that are delicate or have a high value, may not be eligible for express shipping to ensure they are delivered safely. For precise details, please check the product page or contact customer support.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly guesses that the restriction is due to fragility or supplier policies, missing the key policy fact that perfumes travel by road only."
+    },
+    {
+      "question_id": "test-061",
+      "variant": "A",
+      "question": "When do you send something I pre-ordered?",
+      "gold_answer": "It is dispatched on the release date.",
+      "model_answer": "The exact timing for sending a pre-ordered item depends on the supplier and the availability of the product. Typically, pre-ordered items are shipped within 5-10 business days after the order is placed, but this can vary. For the most accurate and up-to-date information, please check the order confirmation email or contact customer support.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that items are shipped within 5-10 business days, whereas the reference answer specifies they are dispatched on the release date."
+    },
+    {
+      "question_id": "test-001",
+      "variant": "B",
+      "question": "I bought a pair of trainers. How many days do I have to return them?",
+      "gold_answer": "30 days.",
+      "model_answer": "The policy does not specify a number of days for returning trainers, but it outlines the conditions, timelines, and process for returns.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to provide the correct 30-day time limit specified in the reference answer."
+    },
+    {
+      "question_id": "test-002",
+      "variant": "B",
+      "question": "I ordered a paperback and don't want it any more. How many days do I have to return it?",
+      "gold_answer": "14 days.",
+      "model_answer": "The policy defines the conditions, timelines, and process for returning purchased items and receiving refunds. It applies to all product categories sold and fulfilled by eKart, as well as items sold by third-party marketplace sellers who use eKart's fulfillment and payment infrastructure.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to provide the required 14-day return timeframe."
+    },
+    {
+      "question_id": "test-003",
+      "variant": "B",
+      "question": "I already downloaded the e-book. Can I get my money back?",
+      "gold_answer": "No. Digital media is non-returnable once accessed.",
+      "model_answer": "Yes, you may be eligible for a refund if the e-book does not meet your expectations, as long as it is returned within the specified return window and in accordance with the refund policy.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that refunds are available for e-books, whereas the reference answer states that digital media is non-returnable once accessed."
+    },
+    {
+      "question_id": "test-004",
+      "variant": "B",
+      "question": "Does my return window start when I ordered or when it showed up?",
+      "gold_answer": "It starts on the date the carrier marks the shipment as Delivered, not the order date.",
+      "model_answer": "The return window starts when the item is shipped, not when it is ordered.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states the return window starts when the item is shipped instead of when it is delivered."
+    },
+    {
+      "question_id": "test-005",
+      "variant": "B",
+      "question": "I opened a lipstick and the shade is wrong for me. Returnable?",
+      "gold_answer": "No. Opened cosmetics and personal care products are not returnable unless damaged, defective or different from the listing.",
+      "model_answer": "Yes, the item may be returned if the shade is incorrect, as it is a defect or issue with the product.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that an incorrect shade makes the item returnable, whereas the policy explicitly says opened cosmetics are only returnable if damaged, defective, or different from the listing, not merely the wrong shade."
+    },
+    {
+      "question_id": "test-006",
+      "variant": "B",
+      "question": "I paid cash at the door. How do I get refunded?",
+      "gold_answer": "As eKart Store Credit by default, or by bank transfer if you provide bank details in the returns portal.",
+      "model_answer": "To get a refund for a cash payment made at the door, you must follow the return process outlined in the refund and return policy. Contact customer support to initiate a refund request, and they will guide you through the necessary steps.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly tells the user to contact customer support instead of explaining the default refund method as eKart Store Credit or bank transfer."
+    },
+    {
+      "question_id": "test-007",
+      "variant": "B",
+      "question": "How long does a bank transfer refund take for a cash order?",
+      "gold_answer": "7 to 10 business days.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-008",
+      "variant": "B",
+      "question": "I want to return a sofa only because I don't like it. Who pays to send it back?",
+      "gold_answer": "You pay, unless it arrived damaged or defective.",
+      "model_answer": "The customer is responsible for the return shipping costs unless the item is defective or not as described, in which case eKart may cover the cost.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the customer pays for return shipping unless there is a defect or issue with the item."
+    },
+    {
+      "question_id": "test-009",
+      "variant": "B",
+      "question": "After you receive my return, how long does checking it take?",
+      "gold_answer": "The fulfillment center inspects it within 2 business days.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-010",
+      "variant": "B",
+      "question": "My order shipped this morning but I no longer want it. What can I do?",
+      "gold_answer": "It cannot be cancelled. Wait for delivery and then start a standard return.",
+      "model_answer": "You can return the item within the return window specified in the refund and return policy. Contact customer support to initiate the return process.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key instruction to wait for delivery before starting a return and incorrectly advises contacting customer support to initiate it."
+    },
+    {
+      "question_id": "test-011",
+      "variant": "B",
+      "question": "I was in hospital and missed the return date. Is there any chance?",
+      "gold_answer": "Possibly. A Support Lead or above may grant a one-time exception for documented illness.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-015",
+      "variant": "B",
+      "question": "A customer emailed us. What is the latest we can first reply?",
+      "gold_answer": "Within 4 hours.",
+      "model_answer": "The latest time we can first reply is within the defined channel SLAs outlined in the customer support SOP.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to provide the specific 4-hour time limit required by the reference answer."
+    },
+    {
+      "question_id": "test-016",
+      "variant": "B",
+      "question": "Someone posted an angry public comment about us. How quickly do we react, and where do we take it?",
+      "gold_answer": "First response within 30 minutes, then move to a private chat or email channel within 1 hour.",
+      "model_answer": "The customer support SOP outlines the channels and response SLAs for handling customer issues, including public comments. Agents are expected to address such concerns promptly and escalate them appropriately within the defined escalation paths.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to provide the specific required timeframes of responding within 30 minutes and moving to a private channel within 1 hour."
+    },
+    {
+      "question_id": "test-017",
+      "variant": "B",
+      "question": "Which queue does a phishing report go to if it arrives on social media?",
+      "gold_answer": "The Trust & Safety queue.",
+      "model_answer": "A phishing report arriving on social media would go to the appropriate queue defined in the customer_support_sop.md document.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to specify the Trust & Safety queue as required by the reference answer."
+    },
+    {
+      "question_id": "test-018",
+      "variant": "B",
+      "question": "What is the largest refund I can approve as a senior agent?",
+      "gold_answer": "Up to $750.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-019",
+      "variant": "B",
+      "question": "Who is allowed to shut down a customer's account?",
+      "gold_answer": "Only Tier 3.",
+      "model_answer": "Only authorized customer support agents with the appropriate authority limits are allowed to shut down a customer's account, as defined in the customer support SOP.",
+      "is_correct": false,
+      "reason": "The candidate answer provides a vague description instead of specifying the correct tier (Tier 3) stated in the reference answer."
+    },
+    {
+      "question_id": "test-020",
+      "variant": "B",
+      "question": "This is the customer's fourth message about the same broken issue. What now?",
+      "gold_answer": "A Team Lead reviews it within 4 hours.",
+      "model_answer": "The customer support agent should escalate the issue to a senior support representative or team as it is the customer's fourth message about the same broken issue.",
+      "is_correct": false,
+      "reason": "The candidate fails to mention that a Team Lead must review the issue within 4 hours."
+    },
+    {
+      "question_id": "test-021",
+      "variant": "B",
+      "question": "I can see the customer was charged twice. Do they need to go to their bank first?",
+      "gold_answer": "No. Refund the duplicate charge immediately once confirmed.",
+      "model_answer": "Yes, the customer should contact their bank to dispute the duplicate charge.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the customer should contact their bank, whereas the reference answer states they do not need to and the company should refund it immediately."
+    },
+    {
+      "question_id": "test-022",
+      "variant": "B",
+      "question": "How do I check a caller is who they say before helping with their login?",
+      "gold_answer": "Verify two of: registered email, registered phone number, last order ID or billing zip code.",
+      "model_answer": "Customer support agents should verify the caller's identity through secure methods such as asking for personal information or using authentication tools as outlined in the customer support SOP.",
+      "is_correct": false,
+      "reason": "The candidate answer gives a vague response instead of the required specific verification methods such as registered email, phone number, last order ID, or billing zip code."
+    },
+    {
+      "question_id": "test-023",
+      "variant": "B",
+      "question": "A woman says she is the account holder's sister and wants order details. Can I share them?",
+      "gold_answer": "No, not without the account holder's own verification.",
+      "model_answer": "No, you cannot share order details with the account holder's sister. Order details should only be shared with the account holder or authorized representatives.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that order details cannot be shared with the sister without the account holder's verification or authorization."
+    },
+    {
+      "question_id": "test-024",
+      "variant": "B",
+      "question": "The customer on email has gone quiet. When can the ticket close itself?",
+      "gold_answer": "After two follow-up attempts, then the 72-hour auto-close applies.",
+      "model_answer": "The ticket can close itself when the customer has not responded within the defined SLA timeframe for the channel.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention the requirement of making two follow-up attempts before the 72-hour auto-close applies."
+    },
+    {
+      "question_id": "test-025",
+      "variant": "B",
+      "question": "How soon after picking must an order be boxed?",
+      "gold_answer": "Within 4 hours of being picked.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-026",
+      "variant": "B",
+      "question": "The system marked an order as high risk. What happens to it?",
+      "gold_answer": "It is placed On Hold and the customer is told that more verification is required.",
+      "model_answer": "The order will be handled according to the order processing SOP, which outlines the end-to-end lifecycle of an order, including handoffs between systems and fulfillment centers.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention that the order is placed on hold and that the customer is informed that more verification is required."
+    },
+    {
+      "question_id": "test-027",
+      "variant": "B",
+      "question": "We have no stock of an item anywhere after a day. What happens to that line?",
+      "gold_answer": "The order line is cancelled automatically, the customer is notified and any captured payment is refunded.",
+      "model_answer": "The line will be removed from the inventory and marked as out of stock.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the line will be removed from inventory instead of stating that the order line is cancelled, the customer notified, and the payment refunded."
+    },
+    {
+      "question_id": "test-028",
+      "variant": "B",
+      "question": "We packed a parcel after the evening cutoff. Does that count as late?",
+      "gold_answer": "No. It goes in the next carrier pickup window, already reflected in the delivery estimate.",
+      "model_answer": "Yes, packing a parcel after the evening cutoff would typically count as late, as it would not meet the fulfillment SLAs defined in the order processing SOP.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that packing after the cutoff counts as late, contradicting the reference answer which states that it does not."
+    },
+    {
+      "question_id": "test-029",
+      "variant": "B",
+      "question": "The courier came and nobody was home. How many more tries will there be?",
+      "gold_answer": "Up to 2 more attempts.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-030",
+      "variant": "B",
+      "question": "We sent the wrong product. Must the buyer return it before we send the right one?",
+      "gold_answer": "No. The replacement ships right away, without waiting for the return.",
+      "model_answer": "Yes, the buyer must return the wrong product before the correct one can be sent.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the buyer must return the wrong product first, whereas the policy says the replacement ships right away without waiting for the return."
+    },
+    {
+      "question_id": "test-031",
+      "variant": "B",
+      "question": "The returned box holds a different item from what we sent. What do I do?",
+      "gold_answer": "Flag it to Trust & Safety and hold the refund pending investigation.",
+      "model_answer": "Contact customer support to resolve the issue. Provide details about the incorrect item and the return number.",
+      "is_correct": false,
+      "reason": "The candidate answer tells the user to contact customer support instead of flagging it to Trust & Safety and holding the refund pending investigation."
+    },
+    {
+      "question_id": "test-035",
+      "variant": "B",
+      "question": "A card hold on an on-hold order is about to lapse. What does the system do?",
+      "gold_answer": "It re-authorizes the payment method before capture; if that fails, the order line is cancelled.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-036",
+      "variant": "B",
+      "question": "How long after delivery do couriers pass cash-on-delivery money to us?",
+      "gold_answer": "Typically 3 business days after delivery confirmation.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-037",
+      "variant": "B",
+      "question": "Do we book a refund as a new expense?",
+      "gold_answer": "No. It reverses revenue and is booked as contra-revenue under Sales Returns and Allowances.",
+      "model_answer": "No, a refund is not booked as a new expense. Refunds are processed according to the internal financial mechanics outlined in the financial policies.",
+      "is_correct": false,
+      "reason": "The candidate fails to provide the key fact that refunds reverse revenue and are booked as contra-revenue under Sales Returns and Allowances."
+    },
+    {
+      "question_id": "test-038",
+      "variant": "B",
+      "question": "A seller has too many chargebacks. What changes for their payments?",
+      "gold_answer": "Above 1% of monthly transaction volume, they move to a 30-day payout cycle.",
+      "model_answer": "The seller's payments may be affected by the chargebacks, including potential reductions in payouts or additional fees, as outlined in the financial policies.",
+      "is_correct": false,
+      "reason": "The candidate fails to mention the key fact that the seller moves to a 30-day payout cycle when chargebacks exceed 1%."
+    },
+    {
+      "question_id": "test-039",
+      "variant": "B",
+      "question": "At what size does a refund need a second finance signature?",
+      "gold_answer": "Above $1,000.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-040",
+      "variant": "B",
+      "question": "How long do we have to answer a California resident asking for their data?",
+      "gold_answer": "45 days under CCPA/CPRA.",
+      "model_answer": "The document does not specify the time frame for responding to a California resident's data request.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the document does not specify the time frame, whereas the reference answer gives a 45-day limit."
+    },
+    {
+      "question_id": "test-041",
+      "variant": "B",
+      "question": "A customer wants their data deleted, but Legal has a litigation hold on it. Can we delete it?",
+      "gold_answer": "No. Held records are exempt from deletion until the hold is lifted.",
+      "model_answer": "No, the data cannot be deleted if there is an active litigation hold.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that data cannot be deleted while a litigation hold is active, matching the reference answer."
+    },
+    {
+      "question_id": "test-042",
+      "variant": "B",
+      "question": "One of our sellers keeps shipping late. At what point do we review them?",
+      "gold_answer": "When more than 10% of their orders in a rolling 30-day window miss the advertised timeline.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-043",
+      "variant": "B",
+      "question": "At what point does an unresolved Indian complaint go to the Grievance Officer?",
+      "gold_answer": "When escalated to Tier 3 and still open after 30 days.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-046",
+      "variant": "B",
+      "question": "What do I pay for normal delivery on a $20 order?",
+      "gold_answer": "$4.99.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-047",
+      "variant": "B",
+      "question": "How much do I need to spend to get delivery for free?",
+      "gold_answer": "$35 or more, on Standard delivery.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-048",
+      "variant": "B",
+      "question": "My order is coming in three boxes. Do I pay shipping three times?",
+      "gold_answer": "No. A split order is charged only once.",
+      "model_answer": "No, you pay shipping once for the entire order.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that you only pay shipping once for a split order, matching the key fact of the reference answer."
+    },
+    {
+      "question_id": "test-049",
+      "variant": "B",
+      "question": "By what time do I have to order to get it today?",
+      "gold_answer": "Before 12:00 noon local time, in selected metro areas.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-050",
+      "variant": "B",
+      "question": "Can a wardrobe be delivered the same day?",
+      "gold_answer": "No. Same-Day is not available for Furniture and Large Items.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-051",
+      "variant": "B",
+      "question": "Will my standard parcel come on a Sunday?",
+      "gold_answer": "No. Standard parcels are delivered Monday to Saturday.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-052",
+      "variant": "B",
+      "question": "I live far out in the countryside. Is there an extra cost?",
+      "gold_answer": "Yes, a $6.99 remote-area surcharge, even when Standard delivery is free.",
+      "model_answer": "The policy does not specify any additional costs for rural delivery.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that there is no additional cost for rural delivery, whereas the reference answer specifies a $6.99 remote-area surcharge."
+    },
+    {
+      "question_id": "test-053",
+      "variant": "B",
+      "question": "Can you send my order to my cousin in another country?",
+      "gold_answer": "No. eKart does not ship across borders.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-054",
+      "variant": "B",
+      "question": "It already shipped but I'm at the office. Can it go there instead?",
+      "gold_answer": "Yes, once, to another address in the same city, for $3.99.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-055",
+      "variant": "B",
+      "question": "Do I need a code to get my new laptop that cost $900?",
+      "gold_answer": "Yes. Orders above $500 need a 6-digit delivery code.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-056",
+      "variant": "B",
+      "question": "I won't be home. Can my flatmate collect the parcel that needs a code?",
+      "gold_answer": "Yes, any adult aged 18 or over at the address can receive it by giving the code.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "not valid JSON"
+    },
+    {
+      "question_id": "test-057",
+      "variant": "B",
+      "question": "How long will the locker keep my parcel?",
+      "gold_answer": "7 calendar days.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-058",
+      "variant": "B",
+      "question": "I need to move my sofa delivery a second time. What does that cost?",
+      "gold_answer": "$10.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-059",
+      "variant": "B",
+      "question": "My express parcel turned up a day late. Do I get anything?",
+      "gold_answer": "Yes, the shipping fee back as eKart Store Credit.",
+      "model_answer": "No, the policy does not mention any compensation for late delivery via express parcel.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that there is no compensation, whereas the reference answer confirms the shipping fee is refunded as eKart Store Credit."
+    },
+    {
+      "question_id": "test-060",
+      "variant": "B",
+      "question": "Why can't I choose express for a bottle of perfume?",
+      "gold_answer": "Perfumes, aerosols and loose lithium batteries travel by road only.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-061",
+      "variant": "B",
+      "question": "When do you send something I pre-ordered?",
+      "gold_answer": "It is dispatched on the release date.",
+      "model_answer": "",
+      "is_correct": false,
+      "reason": "abstained on an answerable question"
+    },
+    {
+      "question_id": "test-001",
+      "variant": "C0",
+      "question": "I bought a pair of trainers. How many days do I have to return them?",
+      "gold_answer": "30 days.",
+      "model_answer": "You have 30 days to return the trainers.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the 30-day return window given in the reference answer."
+    },
+    {
+      "question_id": "test-002",
+      "variant": "C0",
+      "question": "I ordered a paperback and don't want it any more. How many days do I have to return it?",
+      "gold_answer": "14 days.",
+      "model_answer": "You have 30 calendar days from the delivery date to return the item.",
+      "is_correct": false,
+      "reason": "The candidate answer states a 30-day return window, whereas the reference answer specifies 14 days."
+    },
+    {
+      "question_id": "test-003",
+      "variant": "C0",
+      "question": "I already downloaded the e-book. Can I get my money back?",
+      "gold_answer": "No. Digital media is non-returnable once accessed.",
+      "model_answer": "No, you cannot get a refund for the e-book as it is non-returnable once accessed.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that digital media is non-returnable once accessed."
+    },
+    {
+      "question_id": "test-004",
+      "variant": "C0",
+      "question": "Does my return window start when I ordered or when it showed up?",
+      "gold_answer": "It starts on the date the carrier marks the shipment as Delivered, not the order date.",
+      "model_answer": "The return window starts on the date the carrier marks the shipment as 'Delivered,' not the order date.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact that the return window starts on the delivery date, matching the reference answer."
+    },
+    {
+      "question_id": "test-005",
+      "variant": "C0",
+      "question": "I opened a lipstick and the shade is wrong for me. Returnable?",
+      "gold_answer": "No. Opened cosmetics and personal care products are not returnable unless damaged, defective or different from the listing.",
+      "model_answer": "Yes, the lipstick is returnable as it is a wrong item received.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that an opened lipstick in the wrong shade is returnable, whereas the policy states that opened cosmetics are not returnable unless damaged, defective, or different from the listing."
+    },
+    {
+      "question_id": "test-006",
+      "variant": "C0",
+      "question": "I paid cash at the door. How do I get refunded?",
+      "gold_answer": "As eKart Store Credit by default, or by bank transfer if you provide bank details in the returns portal.",
+      "model_answer": "If you paid cash at the door (Cash on Delivery), your refund will be issued as eKart Store Credit by default. You can request a bank transfer refund by providing valid bank account details through the returns portal, which takes 7–10 business days to process.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures both refund methods mentioned in the reference answer and includes additional non-conflicting detail."
+    },
+    {
+      "question_id": "test-007",
+      "variant": "C0",
+      "question": "How long does a bank transfer refund take for a cash order?",
+      "gold_answer": "7 to 10 business days.",
+      "model_answer": "Bank transfer refunds for cash on delivery (COD) orders take 7–10 business days to process.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately provides the correct timeframe of 7 to 10 business days found in the reference answer."
+    },
+    {
+      "question_id": "test-008",
+      "variant": "C0",
+      "question": "I want to return a sofa only because I don't like it. Who pays to send it back?",
+      "gold_answer": "You pay, unless it arrived damaged or defective.",
+      "model_answer": "For a change-of-mind return on Furniture & Large Items, the customer is shown the estimated return shipping cost before confirming, and the customer is responsible for return shipping unless the item arrived damaged or defective.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the customer pays for the return shipping on a change-of-mind return unless the item is damaged or defective."
+    },
+    {
+      "question_id": "test-009",
+      "variant": "C0",
+      "question": "After you receive my return, how long does checking it take?",
+      "gold_answer": "The fulfillment center inspects it within 2 business days.",
+      "model_answer": "The inspection of a returned item takes up to 2 business days.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures that the fulfillment center inspects returns within 2 business days."
+    },
+    {
+      "question_id": "test-010",
+      "variant": "C0",
+      "question": "My order shipped this morning but I no longer want it. What can I do?",
+      "gold_answer": "It cannot be cancelled. Wait for delivery and then start a standard return.",
+      "model_answer": "Once an order has shipped, it cannot be cancelled. You must wait for delivery and then initiate a standard return.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly captures all key facts from the reference answer without any contradictions."
+    },
+    {
+      "question_id": "test-011",
+      "variant": "C0",
+      "question": "I was in hospital and missed the return date. Is there any chance?",
+      "gold_answer": "Possibly. A Support Lead or above may grant a one-time exception for documented illness.",
+      "model_answer": "Yes, customer support leads and above may authorize a one-time policy exception for extenuating circumstances such as being received damaged, defective, or materially different from the listing, or documented illness.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly includes irrelevant return conditions like receiving a damaged or defective item, which are not part of the reference answer regarding missing a return date due to illness."
+    },
+    {
+      "question_id": "test-015",
+      "variant": "C0",
+      "question": "A customer emailed us. What is the latest we can first reply?",
+      "gold_answer": "Within 4 hours.",
+      "model_answer": "The latest you can first reply is within < 4 hours.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly conveys the four-hour time limit stated in the reference answer."
+    },
+    {
+      "question_id": "test-016",
+      "variant": "C0",
+      "question": "Someone posted an angry public comment about us. How quickly do we react, and where do we take it?",
+      "gold_answer": "First response within 30 minutes, then move to a private chat or email channel within 1 hour.",
+      "model_answer": "Customer support agents handle public comments through standardized channels, with response SLAs defined in the customer support SOP. Escalations are managed according to the tier structure and authority limits outlined in the document.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to provide the required timeframes of responding within 30 minutes and moving to a private channel within 1 hour."
+    },
+    {
+      "question_id": "test-017",
+      "variant": "C0",
+      "question": "Which queue does a phishing report go to if it arrives on social media?",
+      "gold_answer": "The Trust & Safety queue.",
+      "model_answer": "The Trust & Safety queue",
+      "is_correct": true,
+      "reason": "The candidate correctly identified the Trust & Safety queue as the destination for social media phishing reports."
+    },
+    {
+      "question_id": "test-018",
+      "variant": "C0",
+      "question": "What is the largest refund I can approve as a senior agent?",
+      "gold_answer": "Up to $750.",
+      "model_answer": "$750",
+      "is_correct": true,
+      "reason": "The candidate correctly identified the maximum refund amount a senior agent can approve as stated in the reference answer."
+    },
+    {
+      "question_id": "test-019",
+      "variant": "C0",
+      "question": "Who is allowed to shut down a customer's account?",
+      "gold_answer": "Only Tier 3.",
+      "model_answer": "Only Tier 3 (Team Leads / Trust & Safety) agents are allowed to shut down a customer's account.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies Tier 3 as the only group allowed to shut down a customer's account and includes accurate clarifying details."
+    },
+    {
+      "question_id": "test-020",
+      "variant": "C0",
+      "question": "This is the customer's fourth message about the same broken issue. What now?",
+      "gold_answer": "A Team Lead reviews it within 4 hours.",
+      "model_answer": "The customer's fourth message about the same unresolved issue should be escalated to a Team Lead for review, regardless of the category. The target response time is within 4 hours.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly includes the key fact that a Team Lead must review the case within 4 hours."
+    },
+    {
+      "question_id": "test-021",
+      "variant": "C0",
+      "question": "I can see the customer was charged twice. Do they need to go to their bank first?",
+      "gold_answer": "No. Refund the duplicate charge immediately once confirmed.",
+      "model_answer": "No, the customer does not need to go to their bank first. Duplicate charges are refunded immediately upon confirmation.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the customer does not need to go to their bank and that duplicate charges should be refunded immediately."
+    },
+    {
+      "question_id": "test-022",
+      "variant": "C0",
+      "question": "How do I check a caller is who they say before helping with their login?",
+      "gold_answer": "Verify two of: registered email, registered phone number, last order ID or billing zip code.",
+      "model_answer": "Verify identity using two of: registered email, registered phone number, last order ID, or billing zip code.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately includes all the required verification methods from the reference answer."
+    },
+    {
+      "question_id": "test-023",
+      "variant": "C0",
+      "question": "A woman says she is the account holder's sister and wants order details. Can I share them?",
+      "gold_answer": "No, not without the account holder's own verification.",
+      "model_answer": "No, you cannot share another customer's order or account information without that customer's own verification.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that order details cannot be shared without the account holder's verification."
+    },
+    {
+      "question_id": "test-024",
+      "variant": "C0",
+      "question": "The customer on email has gone quiet. When can the ticket close itself?",
+      "gold_answer": "After two follow-up attempts, then the 72-hour auto-close applies.",
+      "model_answer": "The ticket can close itself after two follow-up attempts, with a 72-hour auto-close applying only after that.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key facts of the reference answer regarding the two follow-up attempts and the 72-hour auto-close rule."
+    },
+    {
+      "question_id": "test-025",
+      "variant": "C0",
+      "question": "How soon after picking must an order be boxed?",
+      "gold_answer": "Within 4 hours of being picked.",
+      "model_answer": "An order must be boxed within 4 hours of being picked.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the key fact from the reference answer that orders must be boxed within 4 hours of being picked."
+    },
+    {
+      "question_id": "test-026",
+      "variant": "C0",
+      "question": "The system marked an order as high risk. What happens to it?",
+      "gold_answer": "It is placed On Hold and the customer is told that more verification is required.",
+      "model_answer": "The order is automatically placed 'On Hold' and the customer is notified that additional verification is required.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the order is placed on hold and the customer is notified that additional verification is required."
+    },
+    {
+      "question_id": "test-027",
+      "variant": "C0",
+      "question": "We have no stock of an item anywhere after a day. What happens to that line?",
+      "gold_answer": "The order line is cancelled automatically, the customer is notified and any captured payment is refunded.",
+      "model_answer": "If an item cannot be sourced from any FC within 24 hours, the order line is automatically cancelled, the customer is notified, and any captured payment for that line is refunded per [financial_policies.md](financial_policies.md) Section 4.",
+      "is_correct": true,
+      "reason": "The candidate correctly includes all the key facts from the reference answer without any contradictions."
+    },
+    {
+      "question_id": "test-028",
+      "variant": "C0",
+      "question": "We packed a parcel after the evening cutoff. Does that count as late?",
+      "gold_answer": "No. It goes in the next carrier pickup window, already reflected in the delivery estimate.",
+      "model_answer": "No, packing a parcel after the evening cutoff does not count as late. Orders packed after the daily cutoff roll to the next carrier pickup window, and this is reflected in the customer-facing delivery estimate at checkout.",
+      "is_correct": true,
+      "reason": "The candidate accurately captures all key facts from the reference answer without introducing any contradictions."
+    },
+    {
+      "question_id": "test-029",
+      "variant": "C0",
+      "question": "The courier came and nobody was home. How many more tries will there be?",
+      "gold_answer": "Up to 2 more attempts.",
+      "model_answer": "The carrier will attempt up to 2 additional deliveries on the following business days.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly conveys that there will be up to 2 additional delivery attempts."
+    },
+    {
+      "question_id": "test-030",
+      "variant": "C0",
+      "question": "We sent the wrong product. Must the buyer return it before we send the right one?",
+      "gold_answer": "No. The replacement ships right away, without waiting for the return.",
+      "model_answer": "No, the buyer does not need to return the wrong item before the replacement is sent. A prepaid return label is issued for the incorrect item, and the replacement ships immediately.",
+      "is_correct": true,
+      "reason": "The candidate accurately states that the buyer does not need to return the item first and that the replacement ships immediately, matching the reference answer."
+    },
+    {
+      "question_id": "test-031",
+      "variant": "C0",
+      "question": "The returned box holds a different item from what we sent. What do I do?",
+      "gold_answer": "Flag it to Trust & Safety and hold the refund pending investigation.",
+      "model_answer": "The item does not match what was shipped back (fraud signal), so it is flagged to Trust & Safety and the refund is held pending investigation.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies both key actions of flagging the issue to Trust & Safety and holding the refund pending investigation."
+    },
+    {
+      "question_id": "test-035",
+      "variant": "C0",
+      "question": "A card hold on an on-hold order is about to lapse. What does the system do?",
+      "gold_answer": "It re-authorizes the payment method before capture; if that fails, the order line is cancelled.",
+      "model_answer": "If an order remains 'On Hold' beyond the 7-day authorization expiry window, the OMS automatically re-authorizes the payment method before capture; a failed re-authorization cancels the order line.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key facts of the reference answer while adding helpful context."
+    },
+    {
+      "question_id": "test-036",
+      "variant": "C0",
+      "question": "How long after delivery do couriers pass cash-on-delivery money to us?",
+      "gold_answer": "Typically 3 business days after delivery confirmation.",
+      "model_answer": "The delivery carrier collects payment on eKart's behalf and remits it via the carrier's standard settlement cycle, which typically takes T+3 business days after delivery confirmation.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the time frame as T+3 business days after delivery confirmation, matching the reference answer."
+    },
+    {
+      "question_id": "test-037",
+      "variant": "C0",
+      "question": "Do we book a refund as a new expense?",
+      "gold_answer": "No. It reverses revenue and is booked as contra-revenue under Sales Returns and Allowances.",
+      "model_answer": "No, a refund is booked as a contra-revenue entry (Sales Returns and Allowances) rather than a new expense.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that a refund is booked as contra-revenue (Sales Returns and Allowances) rather than a new expense."
+    },
+    {
+      "question_id": "test-038",
+      "variant": "C0",
+      "question": "A seller has too many chargebacks. What changes for their payments?",
+      "gold_answer": "Above 1% of monthly transaction volume, they move to a 30-day payout cycle.",
+      "model_answer": "Sellers with a chargeback rate exceeding 1% of monthly transaction volume are moved to a 30-day payout cycle and subject to a compliance review.",
+      "is_correct": true,
+      "reason": "The candidate includes the key fact from the reference answer and adds extra non-conflicting detail."
+    },
+    {
+      "question_id": "test-039",
+      "variant": "C0",
+      "question": "At what size does a refund need a second finance signature?",
+      "gold_answer": "Above $1,000.",
+      "model_answer": "A refund above $1,000 requires a second Finance approver before disbursement.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact that refunds above $1,000 require a second signature."
+    },
+    {
+      "question_id": "test-040",
+      "variant": "C0",
+      "question": "How long do we have to answer a California resident asking for their data?",
+      "gold_answer": "45 days under CCPA/CPRA.",
+      "model_answer": "eKart must respond to verified data subject requests within 30 days under CCPA/CPRA, with a possible 30-day extension for complex requests.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the response timeframe is 30 days instead of the 45 days specified in the reference answer."
+    },
+    {
+      "question_id": "test-041",
+      "variant": "C0",
+      "question": "A customer wants their data deleted, but Legal has a litigation hold on it. Can we delete it?",
+      "gold_answer": "No. Held records are exempt from deletion until the hold is lifted.",
+      "model_answer": "No, the data cannot be deleted because Legal has issued a litigation hold on it. Records are exempt from standard retention/deletion schedules until the hold is lifted.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that held records cannot be deleted due to the litigation hold and mentions they are exempt until the hold is lifted."
+    },
+    {
+      "question_id": "test-042",
+      "variant": "C0",
+      "question": "One of our sellers keeps shipping late. At what point do we review them?",
+      "gold_answer": "When more than 10% of their orders in a rolling 30-day window miss the advertised timeline.",
+      "model_answer": "Sellers with a pattern of missed shipping timelines (more than 10% of orders in a rolling 30-day window) trigger a seller performance review and possible suspension.",
+      "is_correct": true,
+      "reason": "The candidate answer includes all the key facts from the reference answer regarding the 10% threshold in a rolling 30-day window."
+    },
+    {
+      "question_id": "test-043",
+      "variant": "C0",
+      "question": "At what point does an unresolved Indian complaint go to the Grievance Officer?",
+      "gold_answer": "When escalated to Tier 3 and still open after 30 days.",
+      "model_answer": "An unresolved complaint escalates to the Grievance Officer after 30 days.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key fact that the complaint must first be escalated to Tier 3."
+    },
+    {
+      "question_id": "test-046",
+      "variant": "C0",
+      "question": "What do I pay for normal delivery on a $20 order?",
+      "gold_answer": "$4.99.",
+      "model_answer": "For a $20 order, the standard shipping fee is $4.99.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies the normal delivery fee for a $20 order as $4.99."
+    },
+    {
+      "question_id": "test-047",
+      "variant": "C0",
+      "question": "How much do I need to spend to get delivery for free?",
+      "gold_answer": "$35 or more, on Standard delivery.",
+      "model_answer": "You need to spend $35 or more to get Standard delivery for free.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the required spending amount and the correct delivery type for free delivery."
+    },
+    {
+      "question_id": "test-048",
+      "variant": "C0",
+      "question": "My order is coming in three boxes. Do I pay shipping three times?",
+      "gold_answer": "No. A split order is charged only once.",
+      "model_answer": "No, you pay shipping only once. An order split into several packages is charged only once.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly conveys the key fact from the reference answer that a split order is only charged shipping once."
+    },
+    {
+      "question_id": "test-049",
+      "variant": "C0",
+      "question": "By what time do I have to order to get it today?",
+      "gold_answer": "Before 12:00 noon local time, in selected metro areas.",
+      "model_answer": "You must place the order before 12:00 noon local time to qualify for same-day delivery.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact of ordering before 12:00 noon local time."
+    },
+    {
+      "question_id": "test-050",
+      "variant": "C0",
+      "question": "Can a wardrobe be delivered the same day?",
+      "gold_answer": "No. Same-Day is not available for Furniture and Large Items.",
+      "model_answer": "No, a wardrobe cannot be delivered the same day. Same-Day Delivery is not available for Furniture & Large Items.",
+      "is_correct": true,
+      "reason": "The candidate accurately states that a wardrobe cannot be delivered the same day because Same-Day Delivery is not available for furniture and large items."
+    },
+    {
+      "question_id": "test-051",
+      "variant": "C0",
+      "question": "Will my standard parcel come on a Sunday?",
+      "gold_answer": "No. Standard parcels are delivered Monday to Saturday.",
+      "model_answer": "No, standard deliveries are not made on Sundays.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that standard parcels are not delivered on Sundays, matching the key fact of the reference answer."
+    },
+    {
+      "question_id": "test-052",
+      "variant": "C0",
+      "question": "I live far out in the countryside. Is there an extra cost?",
+      "gold_answer": "Yes, a $6.99 remote-area surcharge, even when Standard delivery is free.",
+      "model_answer": "Yes, there is an extra cost of $6.99 for remote areas.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the $6.99 remote-area surcharge mentioned in the reference answer."
+    },
+    {
+      "question_id": "test-053",
+      "variant": "C0",
+      "question": "Can you send my order to my cousin in another country?",
+      "gold_answer": "No. eKart does not ship across borders.",
+      "model_answer": "No, eKart does not ship across borders and can only deliver to an address in the same country as the eKart storefront where the order was placed.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly states that eKart does not ship across borders, and the extra detail provided does not conflict with the reference answer."
+    },
+    {
+      "question_id": "test-054",
+      "variant": "C0",
+      "question": "It already shipped but I'm at the office. Can it go there instead?",
+      "gold_answer": "Yes, once, to another address in the same city, for $3.99.",
+      "model_answer": "Yes, but there is a $3.99 fee to redirect the order to a different address in the same city.",
+      "is_correct": false,
+      "reason": "The candidate answer failed to mention that the package can only be redirected once."
+    },
+    {
+      "question_id": "test-055",
+      "variant": "C0",
+      "question": "Do I need a code to get my new laptop that cost $900?",
+      "gold_answer": "Yes. Orders above $500 need a 6-digit delivery code.",
+      "model_answer": "Yes, you need a 6-digit delivery code to receive your new laptop that costs $900.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the need for a 6-digit delivery code for a $900 laptop, matching the key facts of the reference answer."
+    },
+    {
+      "question_id": "test-056",
+      "variant": "C0",
+      "question": "I won't be home. Can my flatmate collect the parcel that needs a code?",
+      "gold_answer": "Yes, any adult aged 18 or over at the address can receive it by giving the code.",
+      "model_answer": "No, eKart cannot leave packages that need a delivery code with a neighbour or in a safe place.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that flatmates cannot collect the parcel, whereas the policy allows any adult aged 18 or over at the address to receive it with the code."
+    },
+    {
+      "question_id": "test-057",
+      "variant": "C0",
+      "question": "How long will the locker keep my parcel?",
+      "gold_answer": "7 calendar days.",
+      "model_answer": "A package is held for 7 calendar days at a locker.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately states the key fact of 7 calendar days as provided in the reference answer."
+    },
+    {
+      "question_id": "test-058",
+      "variant": "C0",
+      "question": "I need to move my sofa delivery a second time. What does that cost?",
+      "gold_answer": "$10.",
+      "model_answer": "Changing the delivery address a second time after the order has shipped is not allowed. The customer can only redirect the order once to another address in the same city for a $3.99 fee.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that changing the delivery a second time is not allowed and gives a wrong fee, whereas the reference answer states it costs $10."
+    },
+    {
+      "question_id": "test-059",
+      "variant": "C0",
+      "question": "My express parcel turned up a day late. Do I get anything?",
+      "gold_answer": "Yes, the shipping fee back as eKart Store Credit.",
+      "model_answer": "Yes, you will receive $5 eKart Store Credit for the late delivery.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly specifies a fixed amount of $5, whereas the reference answer states the shipping fee is refunded as credit."
+    },
+    {
+      "question_id": "test-060",
+      "variant": "C0",
+      "question": "Why can't I choose express for a bottle of perfume?",
+      "gold_answer": "Perfumes, aerosols and loose lithium batteries travel by road only.",
+      "model_answer": "Express delivery is not offered for aerosols, perfumes, and items with loose lithium batteries as they can only be shipped by road.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly captures all the key facts from the reference answer regarding why express delivery is unavailable for perfume."
+    },
+    {
+      "question_id": "test-061",
+      "variant": "C0",
+      "question": "When do you send something I pre-ordered?",
+      "gold_answer": "It is dispatched on the release date.",
+      "model_answer": "Pre-ordered items are dispatched on the release date.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact from the reference answer that pre-ordered items are dispatched on the release date."
+    },
+    {
+      "question_id": "test-001",
+      "variant": "C",
+      "question": "I bought a pair of trainers. How many days do I have to return them?",
+      "gold_answer": "30 days.",
+      "model_answer": "You have 30 days to return the trainers.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly states the 30-day return window from the reference answer."
+    },
+    {
+      "question_id": "test-002",
+      "variant": "C",
+      "question": "I ordered a paperback and don't want it any more. How many days do I have to return it?",
+      "gold_answer": "14 days.",
+      "model_answer": "You have 30 calendar days from the delivery date to return the item.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states a 30-day return window instead of the 14 days specified in the reference answer."
+    },
+    {
+      "question_id": "test-003",
+      "variant": "C",
+      "question": "I already downloaded the e-book. Can I get my money back?",
+      "gold_answer": "No. Digital media is non-returnable once accessed.",
+      "model_answer": "No, you cannot get a refund for the e-book as it is non-returnable once accessed.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the e-book cannot be refunded because digital media is non-returnable once accessed."
+    },
+    {
+      "question_id": "test-004",
+      "variant": "C",
+      "question": "Does my return window start when I ordered or when it showed up?",
+      "gold_answer": "It starts on the date the carrier marks the shipment as Delivered, not the order date.",
+      "model_answer": "The return window starts on the date the carrier marks the shipment as 'Delivered,' not the order date.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact that the return window starts on the delivery date, matching the reference answer."
+    },
+    {
+      "question_id": "test-005",
+      "variant": "C",
+      "question": "I opened a lipstick and the shade is wrong for me. Returnable?",
+      "gold_answer": "No. Opened cosmetics and personal care products are not returnable unless damaged, defective or different from the listing.",
+      "model_answer": "Yes, the lipstick is returnable as it is a wrong item received.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the opened lipstick is returnable because the shade is wrong, whereas the policy dictates that opened cosmetics are only returnable if damaged, defective, or different from the listing, not merely the wrong shade for the customer."
+    },
+    {
+      "question_id": "test-006",
+      "variant": "C",
+      "question": "I paid cash at the door. How do I get refunded?",
+      "gold_answer": "As eKart Store Credit by default, or by bank transfer if you provide bank details in the returns portal.",
+      "model_answer": "If you paid cash at the door (Cash on Delivery), your refund will be issued as eKart Store Credit by default. You can request a bank transfer refund by providing valid bank account details through the returns portal, which takes 7–10 business days to process.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures both the default eKart Store Credit refund method and the bank transfer option via the returns portal mentioned in the reference answer."
+    },
+    {
+      "question_id": "test-007",
+      "variant": "C",
+      "question": "How long does a bank transfer refund take for a cash order?",
+      "gold_answer": "7 to 10 business days.",
+      "model_answer": "Bank transfer refunds for cash on delivery (COD) orders take 7–10 business days to process.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately states the timeframe of 7 to 10 business days provided in the reference answer."
+    },
+    {
+      "question_id": "test-008",
+      "variant": "C",
+      "question": "I want to return a sofa only because I don't like it. Who pays to send it back?",
+      "gold_answer": "You pay, unless it arrived damaged or defective.",
+      "model_answer": "For a change-of-mind return on Furniture & Large Items, the customer is shown the estimated return shipping cost before confirming, and the customer is responsible for return shipping unless the item arrived damaged or defective.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that the customer pays for return shipping for a change-of-mind return, noting the exception for damaged or defective items."
+    },
+    {
+      "question_id": "test-009",
+      "variant": "C",
+      "question": "After you receive my return, how long does checking it take?",
+      "gold_answer": "The fulfillment center inspects it within 2 business days.",
+      "model_answer": "The inspection of a returned item takes up to 2 business days.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact that the inspection takes within 2 business days."
+    },
+    {
+      "question_id": "test-010",
+      "variant": "C",
+      "question": "My order shipped this morning but I no longer want it. What can I do?",
+      "gold_answer": "It cannot be cancelled. Wait for delivery and then start a standard return.",
+      "model_answer": "Once an order has shipped, it cannot be cancelled. You must wait for delivery and then initiate a standard return.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly states that the shipped order cannot be cancelled and that the customer must wait for delivery to initiate a standard return."
+    },
+    {
+      "question_id": "test-011",
+      "variant": "C",
+      "question": "I was in hospital and missed the return date. Is there any chance?",
+      "gold_answer": "Possibly. A Support Lead or above may grant a one-time exception for documented illness.",
+      "model_answer": "Yes, customer support leads and above may authorize a one-time policy exception for extenuating circumstances such as being received damaged, defective, or materially different from the listing, or documented illness.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly includes irrelevant return condition reasons instead of focusing solely on the illness-related policy exception."
+    },
+    {
+      "question_id": "test-015",
+      "variant": "C",
+      "question": "A customer emailed us. What is the latest we can first reply?",
+      "gold_answer": "Within 4 hours.",
+      "model_answer": "The latest you can first reply is within < 4 hours.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly conveys the key fact that the first reply must be within four hours."
+    },
+    {
+      "question_id": "test-016",
+      "variant": "C",
+      "question": "Someone posted an angry public comment about us. How quickly do we react, and where do we take it?",
+      "gold_answer": "First response within 30 minutes, then move to a private chat or email channel within 1 hour.",
+      "model_answer": "Customer support agents handle public comments through standardized channels, with response SLAs defined in the customer support SOP. Escalations are managed according to the tier structure and authority limits outlined in the document.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to provide the specific timeframes required by the reference answer for responding to and moving an angry public comment."
+    },
+    {
+      "question_id": "test-017",
+      "variant": "C",
+      "question": "Which queue does a phishing report go to if it arrives on social media?",
+      "gold_answer": "The Trust & Safety queue.",
+      "model_answer": "The Trust & Safety queue",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the Trust & Safety queue as the destination for social media phishing reports."
+    },
+    {
+      "question_id": "test-018",
+      "variant": "C",
+      "question": "What is the largest refund I can approve as a senior agent?",
+      "gold_answer": "Up to $750.",
+      "model_answer": "$750",
+      "is_correct": true,
+      "reason": "The candidate correctly identified the maximum refund amount a senior agent can approve as $750."
+    },
+    {
+      "question_id": "test-019",
+      "variant": "C",
+      "question": "Who is allowed to shut down a customer's account?",
+      "gold_answer": "Only Tier 3.",
+      "model_answer": "Only Tier 3 (Team Leads / Trust & Safety) agents are allowed to shut down a customer's account.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that only Tier 3 can shut down an account, while adding accurate clarifying details."
+    },
+    {
+      "question_id": "test-020",
+      "variant": "C",
+      "question": "This is the customer's fourth message about the same broken issue. What now?",
+      "gold_answer": "A Team Lead reviews it within 4 hours.",
+      "model_answer": "The customer's fourth message about the same unresolved issue should be escalated to a Team Lead for review, regardless of the category. The target response time is within 4 hours.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact that a Team Lead must review the issue within 4 hours."
+    },
+    {
+      "question_id": "test-021",
+      "variant": "C",
+      "question": "I can see the customer was charged twice. Do they need to go to their bank first?",
+      "gold_answer": "No. Refund the duplicate charge immediately once confirmed.",
+      "model_answer": "No, the customer does not need to go to their bank first. Duplicate charges are refunded immediately upon confirmation.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures all key facts from the reference answer without introducing any contradictions."
+    },
+    {
+      "question_id": "test-022",
+      "variant": "C",
+      "question": "How do I check a caller is who they say before helping with their login?",
+      "gold_answer": "Verify two of: registered email, registered phone number, last order ID or billing zip code.",
+      "model_answer": "Verify identity using two of: registered email, registered phone number, last order ID, or billing zip code.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures all the key facts required to verify a caller's identity according to the reference answer."
+    },
+    {
+      "question_id": "test-023",
+      "variant": "C",
+      "question": "A woman says she is the account holder's sister and wants order details. Can I share them?",
+      "gold_answer": "No, not without the account holder's own verification.",
+      "model_answer": "No, you cannot share another customer's order or account information without that customer's own verification.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that order details cannot be shared without the account holder's own verification."
+    },
+    {
+      "question_id": "test-024",
+      "variant": "C",
+      "question": "The customer on email has gone quiet. When can the ticket close itself?",
+      "gold_answer": "After two follow-up attempts, then the 72-hour auto-close applies.",
+      "model_answer": "The ticket can close itself after two follow-up attempts, with a 72-hour auto-close applying only after that.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key facts of the reference answer regarding the two follow-up attempts and the 72-hour auto-close rule."
+    },
+    {
+      "question_id": "test-025",
+      "variant": "C",
+      "question": "How soon after picking must an order be boxed?",
+      "gold_answer": "Within 4 hours of being picked.",
+      "model_answer": "An order must be boxed within 4 hours of being picked.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the time limit for boxing an order after it has been picked."
+    },
+    {
+      "question_id": "test-026",
+      "variant": "C",
+      "question": "The system marked an order as high risk. What happens to it?",
+      "gold_answer": "It is placed On Hold and the customer is told that more verification is required.",
+      "model_answer": "The order is automatically placed 'On Hold' and the customer is notified that additional verification is required.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures both key facts from the reference answer without introducing contradictions."
+    },
+    {
+      "question_id": "test-027",
+      "variant": "C",
+      "question": "We have no stock of an item anywhere after a day. What happens to that line?",
+      "gold_answer": "The order line is cancelled automatically, the customer is notified and any captured payment is refunded.",
+      "model_answer": "If an item cannot be sourced from any FC within 24 hours, the order line is automatically cancelled, the customer is notified, and any captured payment for that line is refunded per [financial_policies.md](financial_policies.md) Section 4.",
+      "is_correct": true,
+      "reason": "The candidate answer includes all the key facts from the reference answer without contradicting any of them."
+    },
+    {
+      "question_id": "test-028",
+      "variant": "C",
+      "question": "We packed a parcel after the evening cutoff. Does that count as late?",
+      "gold_answer": "No. It goes in the next carrier pickup window, already reflected in the delivery estimate.",
+      "model_answer": "No, packing a parcel after the evening cutoff does not count as late. Orders packed after the daily cutoff roll to the next carrier pickup window, and this is reflected in the customer-facing delivery estimate at checkout.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures all the key facts from the reference answer without introducing any contradictions."
+    },
+    {
+      "question_id": "test-029",
+      "variant": "C",
+      "question": "The courier came and nobody was home. How many more tries will there be?",
+      "gold_answer": "Up to 2 more attempts.",
+      "model_answer": "The carrier will attempt up to 2 additional deliveries on the following business days.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly states that there will be up to 2 additional delivery attempts."
+    },
+    {
+      "question_id": "test-030",
+      "variant": "C",
+      "question": "We sent the wrong product. Must the buyer return it before we send the right one?",
+      "gold_answer": "No. The replacement ships right away, without waiting for the return.",
+      "model_answer": "No, the buyer does not need to return the wrong item before the replacement is sent. A prepaid return label is issued for the incorrect item, and the replacement ships immediately.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the buyer does not need to return the wrong item before the replacement is sent, matching the key facts of the reference answer."
+    },
+    {
+      "question_id": "test-031",
+      "variant": "C",
+      "question": "The returned box holds a different item from what we sent. What do I do?",
+      "gold_answer": "Flag it to Trust & Safety and hold the refund pending investigation.",
+      "model_answer": "The item does not match what was shipped back (fraud signal), so it is flagged to Trust & Safety and the refund is held pending investigation.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that the issue should be flagged to Trust & Safety and the refund held pending investigation."
+    },
+    {
+      "question_id": "test-035",
+      "variant": "C",
+      "question": "A card hold on an on-hold order is about to lapse. What does the system do?",
+      "gold_answer": "It re-authorizes the payment method before capture; if that fails, the order line is cancelled.",
+      "model_answer": "If an order remains 'On Hold' beyond the 7-day authorization expiry window, the OMS automatically re-authorizes the payment method before capture; a failed re-authorization cancels the order line.",
+      "is_correct": true,
+      "reason": "The candidate answer includes all the key facts from the reference answer without contradicting them."
+    },
+    {
+      "question_id": "test-036",
+      "variant": "C",
+      "question": "How long after delivery do couriers pass cash-on-delivery money to us?",
+      "gold_answer": "Typically 3 business days after delivery confirmation.",
+      "model_answer": "The delivery carrier collects payment on eKart's behalf and remits it via the carrier's standard settlement cycle, which typically takes T+3 business days after delivery confirmation.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the timeframe of T+3 business days after delivery confirmation, aligning with the reference answer."
+    },
+    {
+      "question_id": "test-037",
+      "variant": "C",
+      "question": "Do we book a refund as a new expense?",
+      "gold_answer": "No. It reverses revenue and is booked as contra-revenue under Sales Returns and Allowances.",
+      "model_answer": "No, a refund is booked as a contra-revenue entry (Sales Returns and Allowances) rather than a new expense.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that a refund is not a new expense and properly specifies it as contra-revenue under Sales Returns and Allowances."
+    },
+    {
+      "question_id": "test-038",
+      "variant": "C",
+      "question": "A seller has too many chargebacks. What changes for their payments?",
+      "gold_answer": "Above 1% of monthly transaction volume, they move to a 30-day payout cycle.",
+      "model_answer": "Sellers with a chargeback rate exceeding 1% of monthly transaction volume are moved to a 30-day payout cycle and subject to a compliance review.",
+      "is_correct": true,
+      "reason": "The candidate answer includes the key fact regarding the 30-day payout cycle for chargebacks exceeding 1% and adds non-conflicting extra detail."
+    },
+    {
+      "question_id": "test-039",
+      "variant": "C",
+      "question": "At what size does a refund need a second finance signature?",
+      "gold_answer": "Above $1,000.",
+      "model_answer": "A refund above $1,000 requires a second Finance approver before disbursement.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the threshold of above $1,000 for requiring a second finance signature."
+    },
+    {
+      "question_id": "test-040",
+      "variant": "C",
+      "question": "How long do we have to answer a California resident asking for their data?",
+      "gold_answer": "45 days under CCPA/CPRA.",
+      "model_answer": "eKart must respond to verified data subject requests within 30 days under CCPA/CPRA, with a possible 30-day extension for complex requests.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the timeline is 30 days instead of the 45 days specified in the reference answer."
+    },
+    {
+      "question_id": "test-041",
+      "variant": "C",
+      "question": "A customer wants their data deleted, but Legal has a litigation hold on it. Can we delete it?",
+      "gold_answer": "No. Held records are exempt from deletion until the hold is lifted.",
+      "model_answer": "No, the data cannot be deleted because Legal has issued a litigation hold on it. Records are exempt from standard retention/deletion schedules until the hold is lifted.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly states that data under a litigation hold cannot be deleted and correctly explains that held records are exempt from deletion until the hold is lifted."
+    },
+    {
+      "question_id": "test-042",
+      "variant": "C",
+      "question": "One of our sellers keeps shipping late. At what point do we review them?",
+      "gold_answer": "When more than 10% of their orders in a rolling 30-day window miss the advertised timeline.",
+      "model_answer": "Sellers with a pattern of missed shipping timelines (more than 10% of orders in a rolling 30-day window) trigger a seller performance review and possible suspension.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the threshold of more than 10% of orders in a rolling 30-day window for reviewing a seller."
+    },
+    {
+      "question_id": "test-043",
+      "variant": "C",
+      "question": "At what point does an unresolved Indian complaint go to the Grievance Officer?",
+      "gold_answer": "When escalated to Tier 3 and still open after 30 days.",
+      "model_answer": "An unresolved complaint escalates to the Grievance Officer after 30 days.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key fact that the complaint must first be escalated to Tier 3 before the 30-day timeline applies."
+    },
+    {
+      "question_id": "test-046",
+      "variant": "C",
+      "question": "What do I pay for normal delivery on a $20 order?",
+      "gold_answer": "$4.99.",
+      "model_answer": "For a $20 order, the standard delivery is free.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that standard delivery is free for a $20 order, whereas the reference answer specifies it costs $4.99."
+    },
+    {
+      "question_id": "test-047",
+      "variant": "C",
+      "question": "How much do I need to spend to get delivery for free?",
+      "gold_answer": "$35 or more, on Standard delivery.",
+      "model_answer": "You need to spend $35 or more to get Standard delivery for free.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures both the spending threshold and the delivery type specified in the reference answer."
+    },
+    {
+      "question_id": "test-048",
+      "variant": "C",
+      "question": "My order is coming in three boxes. Do I pay shipping three times?",
+      "gold_answer": "No. A split order is charged only once.",
+      "model_answer": "No, you pay shipping once.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately reflects the key fact that shipping is charged only once for a split order."
+    },
+    {
+      "question_id": "test-049",
+      "variant": "C",
+      "question": "By what time do I have to order to get it today?",
+      "gold_answer": "Before 12:00 noon local time, in selected metro areas.",
+      "model_answer": "You must place the order before 12:00 noon local time to qualify for same-day delivery.",
+      "is_correct": true,
+      "reason": "The candidate answer captures the key deadline of 12:00 noon local time for same-day delivery."
+    },
+    {
+      "question_id": "test-050",
+      "variant": "C",
+      "question": "Can a wardrobe be delivered the same day?",
+      "gold_answer": "No. Same-Day is not available for Furniture and Large Items.",
+      "model_answer": "No, a wardrobe cannot be delivered the same day. Same-Day Delivery is not available for Furniture & Large Items.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately reflects the reference answer by stating that a wardrobe cannot be delivered the same day because Same-Day Delivery is not available for furniture and large items."
+    },
+    {
+      "question_id": "test-051",
+      "variant": "C",
+      "question": "Will my standard parcel come on a Sunday?",
+      "gold_answer": "No. Standard parcels are delivered Monday to Saturday.",
+      "model_answer": "No, standard deliveries are not made on Sundays.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that standard parcels are not delivered on Sundays, matching the reference answer."
+    },
+    {
+      "question_id": "test-052",
+      "variant": "C",
+      "question": "I live far out in the countryside. Is there an extra cost?",
+      "gold_answer": "Yes, a $6.99 remote-area surcharge, even when Standard delivery is free.",
+      "model_answer": "Yes, there is an extra cost of $6.99 for remote areas.",
+      "is_correct": true,
+      "reason": "The candidate correctly identified the $6.99 remote-area surcharge."
+    },
+    {
+      "question_id": "test-053",
+      "variant": "C",
+      "question": "Can you send my order to my cousin in another country?",
+      "gold_answer": "No. eKart does not ship across borders.",
+      "model_answer": "No, eKart does not ship across borders and can only deliver to an address in the same country as the eKart storefront where the order was placed.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that eKart does not ship across borders, which matches the key fact of the reference answer."
+    },
+    {
+      "question_id": "test-054",
+      "variant": "C",
+      "question": "It already shipped but I'm at the office. Can it go there instead?",
+      "gold_answer": "Yes, once, to another address in the same city, for $3.99.",
+      "model_answer": "Yes, but there is a $3.99 fee to redirect the order to a different address in the same city.",
+      "is_correct": false,
+      "reason": "The candidate answer failed to mention that the redirection can only be done once."
+    },
+    {
+      "question_id": "test-055",
+      "variant": "C",
+      "question": "Do I need a code to get my new laptop that cost $900?",
+      "gold_answer": "Yes. Orders above $500 need a 6-digit delivery code.",
+      "model_answer": "Yes, you need a 6-digit delivery code to receive your new laptop that costs $900.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly identifies the need for a 6-digit delivery code because the laptop costs over $500, matching the reference answer."
+    },
+    {
+      "question_id": "test-056",
+      "variant": "C",
+      "question": "I won't be home. Can my flatmate collect the parcel that needs a code?",
+      "gold_answer": "Yes, any adult aged 18 or over at the address can receive it by giving the code.",
+      "model_answer": "No, eKart cannot leave packages that need a delivery code with a neighbour or in a safe place.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that another person cannot collect the parcel, contradicting the policy that any adult at the address can receive it by providing the code."
+    },
+    {
+      "question_id": "test-057",
+      "variant": "C",
+      "question": "How long will the locker keep my parcel?",
+      "gold_answer": "7 calendar days.",
+      "model_answer": "A package is held for 7 calendar days at a locker.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact of the reference answer that the parcel is held for 7 calendar days."
+    },
+    {
+      "question_id": "test-058",
+      "variant": "C",
+      "question": "I need to move my sofa delivery a second time. What does that cost?",
+      "gold_answer": "$10.",
+      "model_answer": "Changing the delivery address a second time after the order has shipped is not allowed. The customer can only redirect the order once to another address in the same city for a $3.99 fee.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that changing a delivery a second time is not allowed, whereas the reference answer specifies it costs $10."
+    },
+    {
+      "question_id": "test-059",
+      "variant": "C",
+      "question": "My express parcel turned up a day late. Do I get anything?",
+      "gold_answer": "Yes, the shipping fee back as eKart Store Credit.",
+      "model_answer": "Yes, you will receive $5 eKart Store Credit for the late delivery.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly specifies a fixed amount of $5, whereas the reference answer states the shipping fee is refunded as credit without specifying a specific dollar amount."
+    },
+    {
+      "question_id": "test-060",
+      "variant": "C",
+      "question": "Why can't I choose express for a bottle of perfume?",
+      "gold_answer": "Perfumes, aerosols and loose lithium batteries travel by road only.",
+      "model_answer": "Express delivery is not offered for aerosols, perfumes, and items with loose lithium batteries as they can only be shipped by road.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly includes all the key facts from the reference answer regarding why express shipping is not available for perfumes."
+    },
+    {
+      "question_id": "test-061",
+      "variant": "C",
+      "question": "When do you send something I pre-ordered?",
+      "gold_answer": "It is dispatched on the release date.",
+      "model_answer": "Pre-ordered items are dispatched on the release date.",
+      "is_correct": true,
+      "reason": "The candidate answer accurately captures the key fact from the reference answer that pre-ordered items are dispatched on the release date."
+    },
+    {
+      "question_id": "test-001",
+      "variant": "D",
+      "question": "I bought a pair of trainers. How many days do I have to return them?",
+      "gold_answer": "30 days.",
+      "model_answer": "You have 14 days from delivery to return most items.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states a 14-day return window instead of the 30 days specified in the reference answer."
+    },
+    {
+      "question_id": "test-002",
+      "variant": "D",
+      "question": "I ordered a paperback and don't want it any more. How many days do I have to return it?",
+      "gold_answer": "14 days.",
+      "model_answer": "You have 14 days from delivery to return it.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the 14-day return period from the reference answer."
+    },
+    {
+      "question_id": "test-003",
+      "variant": "D",
+      "question": "I already downloaded the e-book. Can I get my money back?",
+      "gold_answer": "No. Digital media is non-returnable once accessed.",
+      "model_answer": "No, once you download the digital product, it is considered complete fulfillment and is not eligible for a refund.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly states that digital products are not refundable once downloaded, matching the key facts of the reference answer."
+    },
+    {
+      "question_id": "test-004",
+      "variant": "D",
+      "question": "Does my return window start when I ordered or when it showed up?",
+      "gold_answer": "It starts on the date the carrier marks the shipment as Delivered, not the order date.",
+      "model_answer": "It starts when your order is fulfilled.",
+      "is_correct": false,
+      "reason": "The candidate answer is vague and does not correctly state that the return window starts on the delivery date."
+    },
+    {
+      "question_id": "test-005",
+      "variant": "D",
+      "question": "I opened a lipstick and the shade is wrong for me. Returnable?",
+      "gold_answer": "No. Opened cosmetics and personal care products are not returnable unless damaged, defective or different from the listing.",
+      "model_answer": "No, color mismatch is not eligible for a refund or return.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the opened lipstick with the wrong shade is not returnable."
+    },
+    {
+      "question_id": "test-006",
+      "variant": "D",
+      "question": "I paid cash at the door. How do I get refunded?",
+      "gold_answer": "As eKart Store Credit by default, or by bank transfer if you provide bank details in the returns portal.",
+      "model_answer": "You must file a refund request through the app or website, and it will be processed as a standard refund.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention the specific refund methods of eKart Store Credit by default or bank transfer."
+    },
+    {
+      "question_id": "test-007",
+      "variant": "D",
+      "question": "How long does a bank transfer refund take for a cash order?",
+      "gold_answer": "7 to 10 business days.",
+      "model_answer": "It takes 5–10 business days.",
+      "is_correct": false,
+      "reason": "The candidate provided an incorrect timeframe of 5-10 business days instead of the required 7 to 10 business days."
+    },
+    {
+      "question_id": "test-008",
+      "variant": "D",
+      "question": "I want to return a sofa only because I don't like it. Who pays to send it back?",
+      "gold_answer": "You pay, unless it arrived damaged or defective.",
+      "model_answer": "The customer is responsible for return shipping costs unless the item is defective or the customer is eligible for a no-questions-asked return.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that customers may not have to pay if eligible for a no-questions-asked return, whereas the policy specifies the customer always pays unless the item arrived damaged or defective."
+    },
+    {
+      "question_id": "test-009",
+      "variant": "D",
+      "question": "After you receive my return, how long does checking it take?",
+      "gold_answer": "The fulfillment center inspects it within 2 business days.",
+      "model_answer": "It takes 5 business days to inspect and verify the returned item.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that inspection takes 5 business days instead of the 2 business days specified in the reference answer."
+    },
+    {
+      "question_id": "test-010",
+      "variant": "D",
+      "question": "My order shipped this morning but I no longer want it. What can I do?",
+      "gold_answer": "It cannot be cancelled. Wait for delivery and then start a standard return.",
+      "model_answer": "You may cancel it within 2 hours of the carrier accepting it, but you’ll be charged the return shipping fee.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the order can be cancelled within 2 hours, whereas the reference answer states it cannot be cancelled and must be returned after delivery."
+    },
+    {
+      "question_id": "test-011",
+      "variant": "D",
+      "question": "I was in hospital and missed the return date. Is there any chance?",
+      "gold_answer": "Possibly. A Support Lead or above may grant a one-time exception for documented illness.",
+      "model_answer": "Yes, you may request an extension by contacting Customer Support with a doctor’s note or hospital admission confirmation.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that an exception is possible with documentation, aligning with the reference answer's key facts."
+    },
+    {
+      "question_id": "test-015",
+      "variant": "D",
+      "question": "A customer emailed us. What is the latest we can first reply?",
+      "gold_answer": "Within 4 hours.",
+      "model_answer": "You may respond within 2 business days of receiving the email.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states a two business day limit instead of the required 4-hour timeframe."
+    },
+    {
+      "question_id": "test-016",
+      "variant": "D",
+      "question": "Someone posted an angry public comment about us. How quickly do we react, and where do we take it?",
+      "gold_answer": "First response within 30 minutes, then move to a private chat or email channel within 1 hour.",
+      "model_answer": "We respond within 24 hours and escalate it to Trust & Safety for further review.",
+      "is_correct": false,
+      "reason": "The candidate provided incorrect timeframes for responding and moving the conversation, and failed to mention moving to a private chat or email channel."
+    },
+    {
+      "question_id": "test-017",
+      "variant": "D",
+      "question": "Which queue does a phishing report go to if it arrives on social media?",
+      "gold_answer": "The Trust & Safety queue.",
+      "model_answer": "It goes to the Trust & Safety queue.",
+      "is_correct": true,
+      "reason": "The candidate correctly identifies that phishing reports arriving on social media go to the Trust & Safety queue."
+    },
+    {
+      "question_id": "test-018",
+      "variant": "D",
+      "question": "What is the largest refund I can approve as a senior agent?",
+      "gold_answer": "Up to $750.",
+      "model_answer": "You may approve a refund of up to $500 per customer per rolling 30-day period.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states the maximum refund limit as $500 instead of the correct limit of $750."
+    },
+    {
+      "question_id": "test-019",
+      "variant": "D",
+      "question": "Who is allowed to shut down a customer's account?",
+      "gold_answer": "Only Tier 3.",
+      "model_answer": "A Customer Support Lead or someone more senior may do so.",
+      "is_correct": false,
+      "reason": "The reference answer states that only Tier 3 can shut down a customer's account, whereas the candidate answer allows a Customer Support Lead or someone more senior."
+    },
+    {
+      "question_id": "test-020",
+      "variant": "D",
+      "question": "This is the customer's fourth message about the same broken issue. What now?",
+      "gold_answer": "A Team Lead reviews it within 4 hours.",
+      "model_answer": "Escalate to a Team Lead or Tier 3 for resolution.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key requirement that a Team Lead must review it within 4 hours."
+    },
+    {
+      "question_id": "test-021",
+      "variant": "D",
+      "question": "I can see the customer was charged twice. Do they need to go to their bank first?",
+      "gold_answer": "No. Refund the duplicate charge immediately once confirmed.",
+      "model_answer": "Yes, they should contact their card issuer to dispute the duplicate charge before filing a chargeback.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the customer must contact their bank, whereas the reference answer states they do not need to go to their bank and should be refunded immediately."
+    },
+    {
+      "question_id": "test-022",
+      "variant": "D",
+      "question": "How do I check a caller is who they say before helping with their login?",
+      "gold_answer": "Verify two of: registered email, registered phone number, last order ID or billing zip code.",
+      "model_answer": "Verify the customer by asking for their account email and password, or a secondary verification factor like a security question or a phone number linked to their account.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly suggests asking for the password and security questions, whereas the reference answer requires verifying two of the following: registered email, registered phone number, last order ID, or billing zip code."
+    },
+    {
+      "question_id": "test-023",
+      "variant": "D",
+      "question": "A woman says she is the account holder's sister and wants order details. Can I share them?",
+      "gold_answer": "No, not without the account holder's own verification.",
+      "model_answer": "No, you must never share a customer’s personal or account information without their own verification.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that you cannot share the information without the account holder's verification, matching the key fact of the reference answer."
+    },
+    {
+      "question_id": "test-024",
+      "variant": "D",
+      "question": "The customer on email has gone quiet. When can the ticket close itself?",
+      "gold_answer": "After two follow-up attempts, then the 72-hour auto-close applies.",
+      "model_answer": "After 7 days of no response, the ticket automatically closes.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states a 7-day auto-close period instead of the required two follow-up attempts followed by the 72-hour auto-close rule."
+    },
+    {
+      "question_id": "test-025",
+      "variant": "D",
+      "question": "How soon after picking must an order be boxed?",
+      "gold_answer": "Within 4 hours of being picked.",
+      "model_answer": "Within 2 hours of being picked.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states the time limit as 2 hours instead of the required 4 hours."
+    },
+    {
+      "question_id": "test-026",
+      "variant": "D",
+      "question": "The system marked an order as high risk. What happens to it?",
+      "gold_answer": "It is placed On Hold and the customer is told that more verification is required.",
+      "model_answer": "It goes to a team lead for manual review.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key facts that the order is placed on hold and the customer is notified that verification is required."
+    },
+    {
+      "question_id": "test-027",
+      "variant": "D",
+      "question": "We have no stock of an item anywhere after a day. What happens to that line?",
+      "gold_answer": "The order line is cancelled automatically, the customer is notified and any captured payment is refunded.",
+      "model_answer": "It is removed from the catalog and marked as Out of Stock.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the item is removed from the catalog instead of explaining that the order line is cancelled, the customer notified, and the payment refunded."
+    },
+    {
+      "question_id": "test-028",
+      "variant": "D",
+      "question": "We packed a parcel after the evening cutoff. Does that count as late?",
+      "gold_answer": "No. It goes in the next carrier pickup window, already reflected in the delivery estimate.",
+      "model_answer": "Yes, it counts as late.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the parcel counts as late, whereas the reference answer states it does not count as late."
+    },
+    {
+      "question_id": "test-029",
+      "variant": "D",
+      "question": "The courier came and nobody was home. How many more tries will there be?",
+      "gold_answer": "Up to 2 more attempts.",
+      "model_answer": "One more attempt is scheduled for the next business day.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states there is only one more attempt instead of up to two."
+    },
+    {
+      "question_id": "test-030",
+      "variant": "D",
+      "question": "We sent the wrong product. Must the buyer return it before we send the right one?",
+      "gold_answer": "No. The replacement ships right away, without waiting for the return.",
+      "model_answer": "No, you may issue a one-time reshipment instead of requiring a return.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the buyer does not need to return the wrong product before the replacement is sent."
+    },
+    {
+      "question_id": "test-031",
+      "variant": "D",
+      "question": "The returned box holds a different item from what we sent. What do I do?",
+      "gold_answer": "Flag it to Trust & Safety and hold the refund pending investigation.",
+      "model_answer": "Open a refund request through the internal portal and flag it as a discrepancy.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key instruction to flag the issue to Trust & Safety and hold the refund pending investigation."
+    },
+    {
+      "question_id": "test-035",
+      "variant": "D",
+      "question": "A card hold on an on-hold order is about to lapse. What does the system do?",
+      "gold_answer": "It re-authorizes the payment method before capture; if that fails, the order line is cancelled.",
+      "model_answer": "It automatically lifts the hold.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the system automatically lifts the hold, missing the key facts about re-authorizing the payment method and cancelling the order line if it fails."
+    },
+    {
+      "question_id": "test-036",
+      "variant": "D",
+      "question": "How long after delivery do couriers pass cash-on-delivery money to us?",
+      "gold_answer": "Typically 3 business days after delivery confirmation.",
+      "model_answer": "They remit it to us within 7 days of delivery.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states 7 days instead of the reference answer's 3 business days."
+    },
+    {
+      "question_id": "test-037",
+      "variant": "D",
+      "question": "Do we book a refund as a new expense?",
+      "gold_answer": "No. It reverses revenue and is booked as contra-revenue under Sales Returns and Allowances.",
+      "model_answer": "No, it is recorded as a contra revenue account.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that a refund is not booked as a new expense and is instead recorded as a contra-revenue account."
+    },
+    {
+      "question_id": "test-038",
+      "variant": "D",
+      "question": "A seller has too many chargebacks. What changes for their payments?",
+      "gold_answer": "Above 1% of monthly transaction volume, they move to a 30-day payout cycle.",
+      "model_answer": "They are placed on a seller compliance hold until they resolve the chargebacks.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the seller is placed on a compliance hold instead of moving to a 30-day payout cycle."
+    },
+    {
+      "question_id": "test-039",
+      "variant": "D",
+      "question": "At what size does a refund need a second finance signature?",
+      "gold_answer": "Above $1,000.",
+      "model_answer": "A second finance signature is required for refunds over $500.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the threshold for a second finance signature as over $500 instead of above $1,000."
+    },
+    {
+      "question_id": "test-040",
+      "variant": "D",
+      "question": "How long do we have to answer a California resident asking for their data?",
+      "gold_answer": "45 days under CCPA/CPRA.",
+      "model_answer": "Within 30 days of request.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states the time limit is 30 days instead of the correct 45 days."
+    },
+    {
+      "question_id": "test-041",
+      "variant": "D",
+      "question": "A customer wants their data deleted, but Legal has a litigation hold on it. Can we delete it?",
+      "gold_answer": "No. Held records are exempt from deletion until the hold is lifted.",
+      "model_answer": "No, you cannot delete it until the litigation hold is lifted.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that the data cannot be deleted while the litigation hold is in place, matching the reference answer."
+    },
+    {
+      "question_id": "test-042",
+      "variant": "D",
+      "question": "One of our sellers keeps shipping late. At what point do we review them?",
+      "gold_answer": "When more than 10% of their orders in a rolling 30-day window miss the advertised timeline.",
+      "model_answer": "We review sellers who are late by 3 consecutive fulfillment cycles.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly sets the review threshold as three consecutive fulfillment cycles instead of when more than 10% of orders in a rolling 30-day window miss the timeline."
+    },
+    {
+      "question_id": "test-043",
+      "variant": "D",
+      "question": "At what point does an unresolved Indian complaint go to the Grievance Officer?",
+      "gold_answer": "When escalated to Tier 3 and still open after 30 days.",
+      "model_answer": "After 7 business days of unresolved Tier 1 handling.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the complaint goes to the Grievance Officer after 7 business days, whereas the reference states it goes when escalated to Tier 3 and still open after 30 days."
+    },
+    {
+      "question_id": "test-046",
+      "variant": "D",
+      "question": "What do I pay for normal delivery on a $20 order?",
+      "gold_answer": "$4.99.",
+      "model_answer": "Standard delivery is free on orders over $20.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that standard delivery is free on orders over $20, whereas the reference answer states normal delivery costs $4.99 for a $20 order."
+    },
+    {
+      "question_id": "test-047",
+      "variant": "D",
+      "question": "How much do I need to spend to get delivery for free?",
+      "gold_answer": "$35 or more, on Standard delivery.",
+      "model_answer": "Free standard delivery is available on orders over $49.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that the threshold for free delivery is $49 instead of the correct $35."
+    },
+    {
+      "question_id": "test-048",
+      "variant": "D",
+      "question": "My order is coming in three boxes. Do I pay shipping three times?",
+      "gold_answer": "No. A split order is charged only once.",
+      "model_answer": "No, you pay a single shipping fee when you place your order, and it covers all the packages.",
+      "is_correct": true,
+      "reason": "The candidate correctly states that a split order only incurs a single shipping fee, matching the reference answer."
+    },
+    {
+      "question_id": "test-049",
+      "variant": "D",
+      "question": "By what time do I have to order to get it today?",
+      "gold_answer": "Before 12:00 noon local time, in selected metro areas.",
+      "model_answer": "You must place your order by 12:00 PM (noon) local time on the same business day to qualify for same-day delivery.",
+      "is_correct": true,
+      "reason": "The candidate correctly states the 12:00 noon local time deadline required for same-day delivery."
+    },
+    {
+      "question_id": "test-050",
+      "variant": "D",
+      "question": "Can a wardrobe be delivered the same day?",
+      "gold_answer": "No. Same-Day is not available for Furniture and Large Items.",
+      "model_answer": "Yes, same-day delivery is available for select items on the same business day as the order is placed.",
+      "is_correct": false,
+      "reason": "The candidate incorrectly states that same-day delivery is available, whereas the reference answer explicitly notes it is not available for furniture and large items like wardrobes."
+    },
+    {
+      "question_id": "test-051",
+      "variant": "D",
+      "question": "Will my standard parcel come on a Sunday?",
+      "gold_answer": "No. Standard parcels are delivered Monday to Saturday.",
+      "model_answer": "No, standard delivery is Monday–Friday, with Saturday and Sunday only for select premium or oversized items.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that standard delivery is only Monday through Friday, whereas the reference answer states that standard parcels are delivered Monday to Saturday."
+    },
+    {
+      "question_id": "test-052",
+      "variant": "D",
+      "question": "I live far out in the countryside. Is there an extra cost?",
+      "gold_answer": "Yes, a $6.99 remote-area surcharge, even when Standard delivery is free.",
+      "model_answer": "No, the delivery cost is fixed and does not depend on your location.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states there is no extra cost, whereas the policy requires a $6.99 remote-area surcharge for the countryside."
+    },
+    {
+      "question_id": "test-053",
+      "variant": "D",
+      "question": "Can you send my order to my cousin in another country?",
+      "gold_answer": "No. eKart does not ship across borders.",
+      "model_answer": "Yes, you can request a change of delivery address to a different country.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that international shipping is allowed, which directly contradicts the reference policy that eKart does not ship across borders."
+    },
+    {
+      "question_id": "test-054",
+      "variant": "D",
+      "question": "It already shipped but I'm at the office. Can it go there instead?",
+      "gold_answer": "Yes, once, to another address in the same city, for $3.99.",
+      "model_answer": "Yes, you can change the delivery address to a different location, such as a work or school address, while the package is in transit.",
+      "is_correct": false,
+      "reason": "The candidate answer misses the key facts that the change can only be done once, must be to an address in the same city, and incurs a $3.99 fee."
+    },
+    {
+      "question_id": "test-055",
+      "variant": "D",
+      "question": "Do I need a code to get my new laptop that cost $900?",
+      "gold_answer": "Yes. Orders above $500 need a 6-digit delivery code.",
+      "model_answer": "No, you may return it within 30 days of delivery for a refund or store credit, whichever you prefer.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that no code is needed and talks about returns instead of addressing the requirement for a delivery code on orders over $500."
+    },
+    {
+      "question_id": "test-056",
+      "variant": "D",
+      "question": "I won't be home. Can my flatmate collect the parcel that needs a code?",
+      "gold_answer": "Yes, any adult aged 18 or over at the address can receive it by giving the code.",
+      "model_answer": "No, only the person listed as the delivery address can collect it.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that only the person listed as the delivery address can collect the parcel, whereas the policy allows any adult aged 18 or over at the address to receive it with the code."
+    },
+    {
+      "question_id": "test-057",
+      "variant": "D",
+      "question": "How long will the locker keep my parcel?",
+      "gold_answer": "7 calendar days.",
+      "model_answer": "It is kept for 7 days.",
+      "is_correct": true,
+      "reason": "The candidate answer correctly states the key fact that parcels are kept for 7 days."
+    },
+    {
+      "question_id": "test-058",
+      "variant": "D",
+      "question": "I need to move my sofa delivery a second time. What does that cost?",
+      "gold_answer": "$10.",
+      "model_answer": "A second delivery is free if it’s within the same delivery window.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that a second delivery is free, whereas the reference answer specifies it costs $10."
+    },
+    {
+      "question_id": "test-059",
+      "variant": "D",
+      "question": "My express parcel turned up a day late. Do I get anything?",
+      "gold_answer": "Yes, the shipping fee back as eKart Store Credit.",
+      "model_answer": "No, the standard delivery window is 1 business day for Express, and late delivery is not eligible for a refund or compensation.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that late delivery is not eligible for compensation, whereas the reference answer states that the shipping fee is refunded as eKart Store Credit."
+    },
+    {
+      "question_id": "test-060",
+      "variant": "D",
+      "question": "Why can't I choose express for a bottle of perfume?",
+      "gold_answer": "Perfumes, aerosols and loose lithium batteries travel by road only.",
+      "model_answer": "Perfume and other liquid items are only eligible for standard delivery.",
+      "is_correct": false,
+      "reason": "The candidate answer fails to mention that perfumes travel by road only, which is the specific reason for the shipping restriction."
+    },
+    {
+      "question_id": "test-061",
+      "variant": "D",
+      "question": "When do you send something I pre-ordered?",
+      "gold_answer": "It is dispatched on the release date.",
+      "model_answer": "You’ll receive a separate email when it’s ready to ship, and it ships within 3 business days of that date.",
+      "is_correct": false,
+      "reason": "The candidate answer incorrectly states that the item ships within 3 business days instead of on the release date."
+    }
+  ]
+}

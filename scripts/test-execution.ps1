@@ -40,6 +40,9 @@ if ($envContent -match "CHANGE_ME") {
 if ($envContent -notmatch "GOOGLE_API_KEY\s*=\s*\S+") {
     throw "GOOGLE_API_KEY is missing from .env - required for planning_node/synthesis_node (every graph run needs it)."
 }
+if ($envContent -notmatch "LITELLM_MASTER_KEY\s*=\s*\S+") {
+    throw "LITELLM_MASTER_KEY is missing from .env - required by the litellm proxy and every graph run."
+}
 
 # --- 2. Postgres + Redis up, then (re)seed ---
 Write-Step "Starting postgres and redis"
@@ -74,6 +77,21 @@ if ($SkipBuild) {
     docker compose up -d --build 2>$null
 }
 if ($LASTEXITCODE -ne 0) { throw "docker compose up failed." }
+
+Write-Step "Waiting for litellm to accept connections"
+$deadline = (Get-Date).AddSeconds(60)
+# Not /health: it sends paid requests to every model.
+$litellmUrl = "http://localhost:4000/health/liveliness"
+$litellmUp = $false
+do {
+    try {
+        Invoke-WebRequest -Uri $litellmUrl -UseBasicParsing -TimeoutSec 3 -ErrorAction Stop | Out-Null
+        $litellmUp = $true
+    } catch {
+        Start-Sleep -Seconds 2
+    }
+} while (-not $litellmUp -and (Get-Date) -lt $deadline)
+if (-not $litellmUp) { throw "litellm did not respond within 60s - check 'docker compose logs litellm'." }
 
 Write-Step "Waiting for auth-api to accept connections"
 $deadline = (Get-Date).AddSeconds(60)

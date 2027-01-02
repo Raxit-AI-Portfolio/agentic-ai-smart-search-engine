@@ -48,6 +48,7 @@
     "role": "manager",
     "query": "Show me the total revenue by customer this month.",
     "expect_sources": ["sql"],
+    "answer_all": ["437.92", "277.92"],
     "answer_none": ["cannot provide", "encountered an error"]
   },
   {

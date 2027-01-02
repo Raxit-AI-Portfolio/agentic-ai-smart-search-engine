@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 from langsmith import traceable
 from mcp import ClientSession
-from mcp.client.streamable_http import streamablehttp_client
+from mcp.client.streamable_http import streamable_http_client
 
 from agentic_core.configs.config import settings
 
@@ -24,10 +24,9 @@ class McpToolError(RuntimeError):
 # The extra handshake is negligible on localhost.
 @traceable(run_type="tool", name="mcp_call")
 async def call_tool(server: McpServer, tool: str, arguments: dict[str, Any] | None = None) -> Any:
-    async with streamablehttp_client(_URLS[server]) as (read, write, _):
-        async with ClientSession(read, write) as session:
-            await session.initialize()
-            result = await session.call_tool(tool, arguments or {})
+    async with streamable_http_client(_URLS[server]) as (read, write, _), ClientSession(read, write) as session:
+        await session.initialize()
+        result = await session.call_tool(tool, arguments or {})
 
     if result.isError:
         message = " ".join(block.text for block in result.content if getattr(block, "text", None))

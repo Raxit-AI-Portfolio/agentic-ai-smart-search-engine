@@ -1,0 +1,4 @@
+# For experiments/four_way/ragas_faithfulness.py only. Install into a separate virtual environment.
+ragas==0.4.4
+# Settings in agentic_core/configs/config.py.
+pydantic-settings

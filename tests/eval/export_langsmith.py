@@ -6,7 +6,7 @@
 import argparse
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from langsmith import Client
@@ -18,7 +18,7 @@ OUT = Path(__file__).parent / "results" / "langsmith_runs.json"
 
 def main(limit: int, since_minutes: int | None) -> None:
     project = os.environ.get("LANGCHAIN_PROJECT", "efsse")
-    start_time = datetime.now(timezone.utc) - timedelta(minutes=since_minutes) if since_minutes else None
+    start_time = datetime.now(UTC) - timedelta(minutes=since_minutes) if since_minutes else None
     rows = []
     for run in Client().list_runs(project_name=project, is_root=True, limit=limit, start_time=start_time):
         rows.append(

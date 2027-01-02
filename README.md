@@ -15,7 +15,8 @@ Most RAG demos hit one vector store. Most agent demos call one tool. EFSSE is bu
 | **Agentic orchestration** | A stateful LangGraph pipeline (`intent → plan → fan-out → synthesis`) where a node dynamically builds and compiles its own per-query subgraph to express step dependencies as graph edges. |
 | **Model Context Protocol** | Three standalone MCP servers (SQL, RAG, API) served over streamable HTTP and called through an MCP client. Each server is a thin tool layer over its raw backend; business logic (planning, SQL self-correction, fan-out) lives in `services/`, not in the protocol layer. |
 | **Federated / smart search** | A single query is decomposed into typed sub-queries, each mapped to exactly one resource across three heterogeneous backends, executed concurrently where dependencies allow. |
-| **Hybrid RAG retrieval** | BM25 keyword search + vector search run in parallel and are reranked before citation, instead of relying on embedding similarity alone. |
+| **Hybrid RAG retrieval** | BM25 keyword search + vector search run in parallel and are fused by rank, instead of relying on embedding similarity alone. An optional cross-encoder reranker (off by default) reorders the results. |
+| **Measured model choices** | A model gateway scorecard, and a retrieve-or-fine-tune comparison (prompt, RAG, QLoRA) with frozen test sets, a calibrated judge and an access-control check. |
 | **Self-correcting text-to-SQL** | The SQL agent validates its own output; on an error or empty result it feeds the failure back to the LLM for one revised attempt. |
 | **Role-based access control end-to-end** | A real JWT auth service (`auth-api`) gates every downstream API; the same role model filters what the planner is even allowed to see, and RAG documents carry per-document `allowed_roles`. |
 | **Microservice system design** | Four independently deployable FastAPI services + Postgres/Redis/Qdrant, wired through Docker Compose, with auth fully externalized rather than duplicated per service. |
@@ -29,7 +30,7 @@ flowchart LR
     Intent --> Plan[Planning Node<br/>LLM decomposes query into steps]
     Plan --> Fanout{{Dependency-ordered fan-out}}
     Fanout --> SQLNode[SQL Agent<br/>+ self-correct retry]
-    Fanout --> RAGNode[RAG Agent<br/>+ hybrid search + rerank]
+    Fanout --> RAGNode[RAG Agent<br/>+ hybrid search]
     Fanout --> APINode[API Agent]
     SQLNode --> Synth[Synthesis + Citation Node]
     RAGNode --> Synth
@@ -49,15 +50,53 @@ flowchart LR
 3. **Fan-out** — for each query, a *fresh* LangGraph subgraph is compiled from the plan's steps and dependency edges. Independent steps run concurrently; a dependent step only fires once its predecessors complete — LangGraph's native fan-in, no custom scheduler.
 4. **Synthesis** — merges every step's result, attributes each fact to its source, and returns one cited answer to the UI after a reasoning trace that streams step by step.
 
-See [Concept-V1.md](Concept-V1.md) for the full v1 spec (sequence diagram, node-graph diagram, deferred scope) and [Concept.md](Concept.md) for the long-term vision.
+See [design/Concept-V1.md](design/Concept-V1.md) for the system design and [design/Concept-V1-Offline.md](design/Concept-V1-Offline.md) for the offline evaluation and model adaptation.
 
 ## Architecture
+
+### Reference architecture with the model gateway
+
+Every LLM call goes through one model factory to a LiteLLM proxy, so changing `AGENT_MODEL` changes the model for all agents with no code change.
+
+```mermaid
+flowchart LR
+    U([User]) --> UI[/Streamlit UI/]
+
+    subgraph Agent["agentic_core (LangGraph)"]
+        direction TB
+        Guard[Guardrail] --> Intent[Intent] --> Plan[Planning] --> Orch["Orchestrator<br/>SQL, RAG and API steps,<br/>evaluation and retry"] --> Synth[Synthesis]
+        Factory[Model factory]
+    end
+
+    UI --> Guard
+    Synth --> UI
+
+    Guard -. LLM .-> Factory
+    Plan -. LLM .-> Factory
+    Orch -. LLM .-> Factory
+    Synth -. LLM .-> Factory
+
+    Factory --> GW["LiteLLM proxy :4000"]
+    GW --> Gemini["Gemini API<br/>(default)"]
+    GW --> OpenAI[OpenAI API]
+    GW --> Ollama["Ollama<br/>(on the host)"]
+
+    Orch -->|MCP| SQL[SQL server :8010]
+    Orch -->|MCP| RAG[RAG server :8011]
+    Orch -->|MCP| API[API server :8012]
+
+    SQL --> PG[(Postgres)]
+    RAG --> QD[(Qdrant + BM25)]
+    API --> Services[Integration APIs]
+```
+
+The MCP servers make no LLM calls, and embeddings run locally, outside the gateway. For how the models compare on accuracy, cost and latency, see the [model gateway scorecard](artifacts/model-scorecard.md).
 
 ### Application layer (`agentic_core/`)
 
 ```
 graph.py       LangGraph StateGraph wiring — no business logic
-nodes/         intent, planning, fanout, sql, rag, api, guardrail, synthesis
+nodes/         guardrail, intent, planning, orchestrator, branch, sql, rag, api, synthesis; step_graph.py
 services/      business logic (planning, SQL generation + self-correction, evaluation, input resolution) and mcp_client.py, the single path to the MCP servers
 mcp_servers/   3 standalone MCP servers (sql/rag/api); each has server.py (tool layer) over backend.py (raw I/O)
 state/         LangGraph state + pydantic models
@@ -145,6 +184,11 @@ frontend/            Streamlit chat UI (app.py, components, pages, session/graph
 documents/           Source markdown policy/SOP documents ingested into RAG
 scripts/             Incremental ingestion CLI, DB setup scripts
 tests/               pytest suite
+experiments/         Offline work: four_way (policy Q&A), triage (ticket triage), finetuning (QLoRA)
+artifacts/           Measured results and decisions
+design/              Design documents
+docs/                Execution and extension plans
+litellm/             Model gateway configuration
 docker-compose.yaml  Full stack: postgres, redis, qdrant, auth-api, shared-api,
                      customer-api, operations-api, caching-worker
 main.py              CLI runner for the graph (no UI)
@@ -159,7 +203,7 @@ app.py               Streamlit entrypoint
 docker compose up -d postgres redis
 ```
 
-Run the database setup script once Postgres is healthy (`scripts/recreate-databases.ps1`, or see [project-notes/DbSetup.md](project-notes/DbSetup.md)), then:
+Run the database setup script once Postgres is healthy (`scripts/recreate-databases.ps1`), then:
 
 ```bash
 docker compose up -d
@@ -235,4 +279,34 @@ PowerShell helper scripts under `scripts/` for local dev — each reads config f
 
 ## Results
 
-Measured on a live stack with Gemini 2.5 Flash-Lite (set via `PLANNING_MODEL`): 16 of 16 integration tests pass; across a 10-case x 3-run eval, source routing and document citation were 100% correct with 0 RBAC leaks, and fact match was 80%. Median latency 7.3s (p95 27.4s), median 7,869 tokens per query, about $0.001 per query (LangSmith estimate). Known gaps: the order-1 payment method lookup and the manager revenue query are unreliable. Reproduction steps: [tests/eval/README.md](tests/eval/README.md).
+**Agent.** Measured on a live stack through the model gateway: 10 questions, 3 runs each, 31 December 2026.
+
+| Measure | `gemini-2.5-flash-lite` (default) | `gpt-6-luna` |
+| :--- | ---: | ---: |
+| Source routing and document citation | 100% | 100% |
+| Expected facts in the answer | 88.9% | 100% |
+| Role-based access leaks | 0 | 0 |
+| Planning questions passed in all 3 runs | 15/20 | 18/20 |
+| Latency p50 / p95 | 7.2 s / 10.5 s | 11.8 s / 20.4 s |
+| Median tokens per query | 8,801 | 8,596 |
+
+The integration tests reported no failures for either model. Known gaps: with Gemini, the damaged-item return question missed an expected fact in 2 of 3 runs; with both models, the planner guesses when an order question has no order number. Details: [model gateway scorecard](artifacts/model-scorecard.md). Reproduction steps: [tests/eval/README.md](tests/eval/README.md).
+
+**Retrieve or fine-tune.** An offline comparison on `Qwen/Qwen3-4B`, with test sets that were run once on 2 January 2027.
+
+| Policy questions (test) | Prompt only | Search (C0) | Graded search (C) | Fine-tuned (D) |
+| :--- | ---: | ---: | ---: | ---: |
+| Correct answers (judge) | 4/53 | **43/53** | 42/53 | 12/53 |
+| Declined when it should | 19/22 | 16/22 | 15/22 | 1/22 |
+| Latency p95 | 4.0 s | 18.9 s | 27.1 s | 4.0 s |
+
+| Ticket triage (test) | Full rules | Rules and search | Fine-tuned |
+| :--- | ---: | ---: | ---: |
+| All three fields correct | 41/60 | 40/60 | 43/60 |
+| Latency p95 | 1.5 s | 13.0 s | 2.0 s |
+
+* **Retrieve for policy facts.** Fine-tuning did not teach the facts, and the fine-tuned model answered questions it should have declined.
+* **Do not automate ticket triage yet.** No variant reaches the bar of 90% with p95 under 3 s.
+* **Enforce access control in the search.** The search returned no restricted document in 10 tests; the fine-tuned model answered all 10 whatever the role.
+
+The judge agreed with a human on 25 of 30 labels without seeing its verdicts (27 after two corrections), below and then at the bar of 90%. Details and limits: [decision memo](artifacts/decision-memo.md), [development results](artifacts/four-way-comparison.md).

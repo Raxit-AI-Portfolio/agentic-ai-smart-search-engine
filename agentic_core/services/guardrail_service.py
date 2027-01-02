@@ -1,10 +1,12 @@
 from functools import lru_cache
+from typing import cast
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.language_models import LanguageModelInput
+from langchain_core.runnables import Runnable
 from pydantic import BaseModel
 
-from agentic_core.configs.config import settings
 from agentic_core.prompts.guardrail_prompts import GUARDRAIL_SYSTEM_PROMPT, build_guardrail_prompt
+from agentic_core.services.llm_factory import create_chat_model
 
 
 class GuardrailVerdict(BaseModel):
@@ -13,11 +15,10 @@ class GuardrailVerdict(BaseModel):
 
 
 @lru_cache
-def _guardrail() -> ChatGoogleGenerativeAI:
-    llm = ChatGoogleGenerativeAI(
-        model=settings.planning_model, google_api_key=settings.google_api_key, timeout=60, max_retries=2
-    )
-    return llm.with_structured_output(GuardrailVerdict)
+def _guardrail() -> Runnable[LanguageModelInput, GuardrailVerdict]:
+    """Return the cached model that allows or blocks a user query."""
+    llm = create_chat_model()
+    return cast("Runnable[LanguageModelInput, GuardrailVerdict]", llm.with_structured_output(GuardrailVerdict))
 
 
 async def check_query(query: str) -> GuardrailVerdict:

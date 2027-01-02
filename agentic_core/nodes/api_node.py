@@ -1,10 +1,17 @@
 import asyncio
 import re
 
+from langgraph.runtime import Runtime
+
 from agentic_core.services import api_service
-from agentic_core.services.execution_service import missing_refs, missing_refs_error, resolve_step_inputs, step_result_key
+from agentic_core.services.execution_service import (
+    missing_refs,
+    missing_refs_error,
+    resolve_step_inputs,
+    step_result_key,
+)
 from agentic_core.state.models.plan_models import PlanStep, StepResult
-from agentic_core.state.state import State
+from agentic_core.state.state import RunContext, State
 
 _PATH_PARAM = re.compile(r"\{(\w+)\}")
 
@@ -16,6 +23,14 @@ MAX_FANOUT = 25
 class _FanoutError(ValueError):
     """A ref resolved to multiple rows but fan-out can't cover it (more than
     one list-valued path param, or more rows than MAX_FANOUT)."""
+
+
+def _path_segment(name: str, value: object) -> str:
+    """Return a value as one URL path segment, or raise ValueError if it could change the path."""
+    segment = str(value)
+    if segment in ("", ".", "..") or any(character in segment for character in "/\\?#%"):
+        raise ValueError(f"'{name}' has a value that is not allowed in a URL path: {segment!r}")
+    return segment
 
 
 def _expand_paths(path: str, inputs: dict) -> tuple[list[str], dict]:
@@ -37,8 +52,8 @@ def _expand_paths(path: str, inputs: dict) -> tuple[list[str], dict]:
         def _sub(match: re.Match) -> str:
             name = match.group(1)
             if name == fan:
-                return str(fan_value)
-            return str(inputs[name]) if name in inputs else match.group(0)
+                return _path_segment(name, fan_value)
+            return _path_segment(name, inputs[name]) if name in inputs else match.group(0)
 
         return _PATH_PARAM.sub(_sub, path)
 
@@ -55,7 +70,8 @@ def _describe_error(exc: Exception, path: str) -> str:
     return str(exc)
 
 
-async def api_node(state: State, *, step: PlanStep) -> dict:
+async def api_node(state: State, runtime: Runtime[RunContext], *, step: PlanStep) -> dict:
+    """Run one API plan step with the caller's token and return its step result."""
     key = step_result_key(step.branch_id, step.approach_rank, step.step_id)
     missing = missing_refs(step, state.step_results)
     if missing:
@@ -75,7 +91,7 @@ async def api_node(state: State, *, step: PlanStep) -> dict:
                     service,
                     method,
                     p,
-                    state.authorization_header,
+                    runtime.context.authorization_header,
                     params=remaining_inputs if method.upper() == "GET" else None,
                     json=remaining_inputs if method.upper() != "GET" else None,
                 )
@@ -95,7 +111,7 @@ async def api_node(state: State, *, step: PlanStep) -> dict:
             payload = [row for o in successes for row in (o if isinstance(o, list) else [o])]
     except (_FanoutError, RuntimeError) as exc:
         error = str(exc)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - any failure becomes a step error, not a graph crash
         error = _describe_error(exc, path)
     else:
         error = None

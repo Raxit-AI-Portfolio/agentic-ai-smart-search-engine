@@ -1,0 +1,32 @@
+{
+  "sample_count": 30,
+  "agreement_count": 27,
+  "agreement_rate": 0.9,
+  "cohen_kappa": 0.8,
+  "judge_correct_but_human_wrong": 1,
+  "judge_wrong_but_human_correct": 2,
+  "passes_bar": true,
+  "disagreements": [
+    {
+      "sample_number": 1,
+      "question_id": "dev-013",
+      "variant": "D",
+      "human_is_correct": false,
+      "judge_reason": "The candidate correctly states not to issue a refund and provides appropriate guidance that aligns with the reference answer's key facts."
+    },
+    {
+      "sample_number": 3,
+      "question_id": "dev-024",
+      "variant": "D",
+      "human_is_correct": true,
+      "judge_reason": "The candidate answer misses the key fact that the seller has 5 business days to respond."
+    },
+    {
+      "sample_number": 4,
+      "question_id": "dev-005",
+      "variant": "C",
+      "human_is_correct": true,
+      "judge_reason": "The candidate answer incorrectly introduces extra reasons for a partial refund, such as a restocking fee or store credit, which are not present in the reference answer."
+    }
+  ]
+}

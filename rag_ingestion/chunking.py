@@ -44,7 +44,7 @@ def extract_description(markdown_text: str, max_chars: int = 500) -> str:
             if paragraph:
                 break
             continue
-        if stripped.startswith("**") or stripped.startswith("#"):
+        if stripped.startswith(("**", "#")):
             continue  # metadata bullet or a heading (e.g. "## 1. Purpose") — keep looking for its paragraph
         paragraph.append(stripped.lstrip("> ").strip())
 

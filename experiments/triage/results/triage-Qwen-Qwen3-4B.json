@@ -1,0 +1,2146 @@
+{
+  "model_name": "Qwen/Qwen3-4B",
+  "model_base_url": "http://127.0.0.1:8000/v1",
+  "adapter_name": "ticket-triage-v1",
+  "created_at": "2027-01-02T00:26:30.517646",
+  "summaries": [
+    {
+      "variant": "A",
+      "message_count": 20,
+      "json_valid_rate": 1.0,
+      "category_accuracy": 0.65,
+      "escalate_to_accuracy": 0.3,
+      "urgency_accuracy": 0.4,
+      "all_correct_rate": 0.05,
+      "latency_p95_seconds": 1.1628137459999834,
+      "mean_input_tokens": 153.75,
+      "mean_output_tokens": 28.8,
+      "error_count": 0,
+      "passes_bar": false
+    },
+    {
+      "variant": "B",
+      "message_count": 20,
+      "json_valid_rate": 1.0,
+      "category_accuracy": 0.9,
+      "escalate_to_accuracy": 0.85,
+      "urgency_accuracy": 0.95,
+      "all_correct_rate": 0.75,
+      "latency_p95_seconds": 1.4038320180000028,
+      "mean_input_tokens": 712.75,
+      "mean_output_tokens": 27.6,
+      "error_count": 0,
+      "passes_bar": false
+    },
+    {
+      "variant": "C0",
+      "message_count": 20,
+      "json_valid_rate": 1.0,
+      "category_accuracy": 0.85,
+      "escalate_to_accuracy": 0.9,
+      "urgency_accuracy": 0.95,
+      "all_correct_rate": 0.75,
+      "latency_p95_seconds": 12.715647828999863,
+      "mean_input_tokens": 1480.2,
+      "mean_output_tokens": 27.45,
+      "error_count": 0,
+      "passes_bar": false
+    },
+    {
+      "variant": "D",
+      "message_count": 20,
+      "json_valid_rate": 1.0,
+      "category_accuracy": 0.95,
+      "escalate_to_accuracy": 0.95,
+      "urgency_accuracy": 1.0,
+      "all_correct_rate": 0.9,
+      "latency_p95_seconds": 1.9937049339998794,
+      "mean_input_tokens": 153.75,
+      "mean_output_tokens": 22.5,
+      "error_count": 0,
+      "passes_bar": true
+    }
+  ],
+  "scores": [
+    {
+      "variant": "A",
+      "message_id": "triage-dev-001",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "order_status",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"order_status\", \"escalate_to\": \"tier_1\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_1",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.1183561970001392,
+        "input_tokens": 145,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-002",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "order_status",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"order_status\", \"escalate_to\": \"tier_1\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_1",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.0786293269998168,
+        "input_tokens": 141,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-003",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_2\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.0014279439999427,
+        "input_tokens": 143,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-004",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.148003701999869,
+        "input_tokens": 145,
+        "output_tokens": 30,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-005",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "account_access",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"account_access\", \"escalate_to\": \"tier_1\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "account_access",
+          "escalate_to": "tier_1",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.0040359540000736,
+        "input_tokens": 148,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-006",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"product_listing\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.0096489019999808,
+        "input_tokens": 206,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-007",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_2",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.2578017650000675,
+        "input_tokens": 140,
+        "output_tokens": 33,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-008",
+      "label_reason": "payments and billing",
+      "expected_decision": {
+        "category": "payments_billing",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"payments_billing\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_2",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.110426413000141,
+        "input_tokens": 143,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-009",
+      "label_reason": "payments and billing",
+      "expected_decision": {
+        "category": "payments_billing",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"payments_billing\", \"escalate_to\": \"tier_1\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_1",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.1117971969999871,
+        "input_tokens": 140,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-010",
+      "label_reason": "refund over $150",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.1490058199999567,
+        "input_tokens": 146,
+        "output_tokens": 30,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-011",
+      "label_reason": "refund over $750",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_3",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_4_hours\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "within_4_hours"
+        },
+        "latency_seconds": 1.1628137459999834,
+        "input_tokens": 212,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-012",
+      "label_reason": "asks for a manager",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_15_minutes"
+      },
+      "category_correct": false,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"order_status\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_2",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.1132166009999764,
+        "input_tokens": 143,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-013",
+      "label_reason": "third or later contact",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_4_hours"
+      },
+      "category_correct": false,
+      "escalate_to_correct": false,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"order_status\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_2",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.1626379500000894,
+        "input_tokens": 212,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-014",
+      "label_reason": "legal threat",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": false,
+      "escalate_to_correct": false,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.1532555920000505,
+        "input_tokens": 141,
+        "output_tokens": 30,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-015",
+      "label_reason": "product safety",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": false,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_2\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_2",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.1478421320000507,
+        "input_tokens": 143,
+        "output_tokens": 30,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-016",
+      "label_reason": "fraud",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": false,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_2\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_2",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.1514931320000414,
+        "input_tokens": 147,
+        "output_tokens": 30,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-017",
+      "label_reason": "fraud",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"fraud_security\", \"escalate_to\": \"tier_2\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "tier_2",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.0470294709998598,
+        "input_tokens": 147,
+        "output_tokens": 27,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-018",
+      "label_reason": "fraud + legal threat",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"fraud_security\", \"escalate_to\": \"tier_3\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "tier_3",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.0479594849998648,
+        "input_tokens": 145,
+        "output_tokens": 27,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-019",
+      "label_reason": "third or later contact + payments and billing",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_4_hours"
+      },
+      "category_correct": false,
+      "escalate_to_correct": false,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"payments_billing\", \"escalate_to\": \"tier_2\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_2",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.1178574010000375,
+        "input_tokens": 146,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "A",
+      "message_id": "triage-dev-020",
+      "label_reason": "product safety + asks for a manager",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": false,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_2\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_2",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.1531858220000686,
+        "input_tokens": 142,
+        "output_tokens": 30,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-001",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "order_status",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"order_status\", \"escalate_to\": \"tier_2\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.0811281569999664,
+        "input_tokens": 704,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-002",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "order_status",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"order_status\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.0719629669999904,
+        "input_tokens": 700,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-003",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.121704543000078,
+        "input_tokens": 702,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-004",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": false,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"product_listing\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.0874094349999268,
+        "input_tokens": 704,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-005",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "account_access",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"account_access\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "account_access",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.0907825479998792,
+        "input_tokens": 707,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-006",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"product_listing\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.149046191000025,
+        "input_tokens": 765,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-007",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.2357512030000635,
+        "input_tokens": 699,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-008",
+      "label_reason": "payments and billing",
+      "expected_decision": {
+        "category": "payments_billing",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"payments_billing\", \"escalate_to\": \"tier_2\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.0810215439998956,
+        "input_tokens": 702,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-009",
+      "label_reason": "payments and billing",
+      "expected_decision": {
+        "category": "payments_billing",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"payments_billing\", \"escalate_to\": \"tier_2\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.076750198999889,
+        "input_tokens": 699,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-010",
+      "label_reason": "refund over $150",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_2\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.1240520279998236,
+        "input_tokens": 705,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-011",
+      "label_reason": "refund over $750",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_3",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_2\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.1975315970000793,
+        "input_tokens": 771,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-012",
+      "label_reason": "asks for a manager",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_15_minutes"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.4038320180000028,
+        "input_tokens": 702,
+        "output_tokens": 33,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-013",
+      "label_reason": "third or later contact",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_4_hours"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"within_4_hours\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_4_hours"
+        },
+        "latency_seconds": 1.4385766650000278,
+        "input_tokens": 771,
+        "output_tokens": 32,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-014",
+      "label_reason": "legal threat",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.2679769659998783,
+        "input_tokens": 700,
+        "output_tokens": 30,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-015",
+      "label_reason": "product safety",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"product_listing\", \"escalate_to\": \"tier_3\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_3",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.1296716429999378,
+        "input_tokens": 702,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-016",
+      "label_reason": "fraud",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"fraud_security\", \"escalate_to\": \"trust_and_safety\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.1954486940001061,
+        "input_tokens": 706,
+        "output_tokens": 28,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-017",
+      "label_reason": "fraud",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"fraud_security\", \"escalate_to\": \"trust_and_safety\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.2041870240000208,
+        "input_tokens": 706,
+        "output_tokens": 28,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-018",
+      "label_reason": "fraud + legal threat",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"fraud_security\", \"escalate_to\": \"trust_and_safety\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.2051670920000106,
+        "input_tokens": 704,
+        "output_tokens": 28,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-019",
+      "label_reason": "third or later contact + payments and billing",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_4_hours"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"within_4_hours\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_4_hours"
+        },
+        "latency_seconds": 1.351496238999971,
+        "input_tokens": 705,
+        "output_tokens": 32,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "B",
+      "message_id": "triage-dev-020",
+      "label_reason": "product safety + asks for a manager",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": false,
+      "escalate_to_correct": true,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 1.391896948000067,
+        "input_tokens": 701,
+        "output_tokens": 33,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-001",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "order_status",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"order_status\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 8.91167537299998,
+        "input_tokens": 1553,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-002",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "order_status",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"order_status\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 8.562456302999863,
+        "input_tokens": 1616,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-003",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 9.880482855000082,
+        "input_tokens": 1537,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-004",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": false,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"product_listing\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 10.27380562899998,
+        "input_tokens": 1576,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-005",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "account_access",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"account_access\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "account_access",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 8.95694682200019,
+        "input_tokens": 1450,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-006",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"product_listing\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 13.305231920999859,
+        "input_tokens": 1594,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-007",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "standard"
+        },
+        "latency_seconds": 8.990035075999913,
+        "input_tokens": 1373,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-008",
+      "label_reason": "payments and billing",
+      "expected_decision": {
+        "category": "payments_billing",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"payments_billing\", \"escalate_to\": \"tier_2\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 10.030974503999914,
+        "input_tokens": 1468,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-009",
+      "label_reason": "payments and billing",
+      "expected_decision": {
+        "category": "payments_billing",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"payments_billing\", \"escalate_to\": \"tier_2\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 9.81542414200021,
+        "input_tokens": 1511,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-010",
+      "label_reason": "refund over $150",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_1\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 8.894812465000086,
+        "input_tokens": 1453,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-011",
+      "label_reason": "refund over $750",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_3",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_3\", \"urgency\": \"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_3",
+          "urgency": "standard"
+        },
+        "latency_seconds": 12.715647828999863,
+        "input_tokens": 1437,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-012",
+      "label_reason": "asks for a manager",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_15_minutes"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 8.822229974000038,
+        "input_tokens": 1582,
+        "output_tokens": 33,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-013",
+      "label_reason": "third or later contact",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_4_hours"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"within_4_hours\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_4_hours"
+        },
+        "latency_seconds": 12.373582165000016,
+        "input_tokens": 1415,
+        "output_tokens": 32,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-014",
+      "label_reason": "legal threat",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 10.042375346999961,
+        "input_tokens": 1515,
+        "output_tokens": 30,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-015",
+      "label_reason": "product safety",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"product_listing\", \"escalate_to\": \"tier_3\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_3",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 9.0997503279998,
+        "input_tokens": 1448,
+        "output_tokens": 26,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-016",
+      "label_reason": "fraud",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"fraud_security\", \"escalate_to\": \"trust_and_safety\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 11.010170994999953,
+        "input_tokens": 1350,
+        "output_tokens": 28,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-017",
+      "label_reason": "fraud",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"fraud_security\", \"escalate_to\": \"trust_and_safety\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 8.431040021999934,
+        "input_tokens": 1346,
+        "output_tokens": 28,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-018",
+      "label_reason": "fraud + legal threat",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"fraud_security\", \"escalate_to\": \"trust_and_safety\", \"urgency\": \"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 11.127936600999874,
+        "input_tokens": 1330,
+        "output_tokens": 28,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-019",
+      "label_reason": "third or later contact + payments and billing",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_4_hours"
+      },
+      "category_correct": false,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"returns_refunds\", \"escalate_to\": \"tier_3\", \"urgency\": \"within_4_hours\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_3",
+          "urgency": "within_4_hours"
+        },
+        "latency_seconds": 8.988826210999832,
+        "input_tokens": 1505,
+        "output_tokens": 29,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "C0",
+      "message_id": "triage-dev-020",
+      "label_reason": "product safety + asks for a manager",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": false,
+      "escalate_to_correct": true,
+      "urgency_correct": false,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\": \"complaints_escalations\", \"escalate_to\": \"tier_3\", \"urgency\": \"within_15_minutes\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 10.65247269800011,
+        "input_tokens": 1545,
+        "output_tokens": 33,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-001",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "order_status",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"order_status\",\"escalate_to\":\"tier_1\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.478379299000153,
+        "input_tokens": 145,
+        "output_tokens": 20,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-002",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "order_status",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"order_status\",\"escalate_to\":\"tier_1\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "order_status",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.4723151649998272,
+        "input_tokens": 141,
+        "output_tokens": 20,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-003",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"returns_refunds\",\"escalate_to\":\"tier_1\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.5402184150000267,
+        "input_tokens": 143,
+        "output_tokens": 21,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-004",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"returns_refunds\",\"escalate_to\":\"tier_1\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.5496713150000687,
+        "input_tokens": 145,
+        "output_tokens": 21,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-005",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "account_access",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"account_access\",\"escalate_to\":\"tier_1\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "account_access",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.479913826000029,
+        "input_tokens": 148,
+        "output_tokens": 20,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-006",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"product_listing\",\"escalate_to\":\"tier_1\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.5160885820000658,
+        "input_tokens": 206,
+        "output_tokens": 20,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-007",
+      "label_reason": "no escalation rule applies",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_1",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"complaints_escalations\",\"escalate_to\":\"tier_1\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_1",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.7551017690000208,
+        "input_tokens": 140,
+        "output_tokens": 24,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-008",
+      "label_reason": "payments and billing",
+      "expected_decision": {
+        "category": "payments_billing",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"payments_billing\",\"escalate_to\":\"tier_2\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.480032964999964,
+        "input_tokens": 143,
+        "output_tokens": 20,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-009",
+      "label_reason": "payments and billing",
+      "expected_decision": {
+        "category": "payments_billing",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"payments_billing\",\"escalate_to\":\"tier_2\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "payments_billing",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.4835223509999196,
+        "input_tokens": 140,
+        "output_tokens": 20,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-010",
+      "label_reason": "refund over $150",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_2",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"returns_refunds\",\"escalate_to\":\"tier_2\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.5514115299999958,
+        "input_tokens": 146,
+        "output_tokens": 21,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-011",
+      "label_reason": "refund over $750",
+      "expected_decision": {
+        "category": "returns_refunds",
+        "escalate_to": "tier_3",
+        "urgency": "standard"
+      },
+      "category_correct": true,
+      "escalate_to_correct": false,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"returns_refunds\",\"escalate_to\":\"tier_2\",\"urgency\":\"standard\"}",
+        "decision": {
+          "category": "returns_refunds",
+          "escalate_to": "tier_2",
+          "urgency": "standard"
+        },
+        "latency_seconds": 1.5864004000000023,
+        "input_tokens": 212,
+        "output_tokens": 21,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-012",
+      "label_reason": "asks for a manager",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_15_minutes"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"complaints_escalations\",\"escalate_to\":\"tier_3\",\"urgency\":\"within_15_minutes\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_15_minutes"
+        },
+        "latency_seconds": 2.0230861090001326,
+        "input_tokens": 143,
+        "output_tokens": 28,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-013",
+      "label_reason": "third or later contact",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_4_hours"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"complaints_escalations\",\"escalate_to\":\"tier_3\",\"urgency\":\"within_4_hours\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_4_hours"
+        },
+        "latency_seconds": 1.9937049339998794,
+        "input_tokens": 212,
+        "output_tokens": 27,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-014",
+      "label_reason": "legal threat",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"complaints_escalations\",\"escalate_to\":\"tier_3\",\"urgency\":\"immediate\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.8136370719998922,
+        "input_tokens": 141,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-015",
+      "label_reason": "product safety",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"product_listing\",\"escalate_to\":\"tier_3\",\"urgency\":\"immediate\"}",
+        "decision": {
+          "category": "product_listing",
+          "escalate_to": "tier_3",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.5472849150000911,
+        "input_tokens": 143,
+        "output_tokens": 21,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-016",
+      "label_reason": "fraud",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"fraud_security\",\"escalate_to\":\"trust_and_safety\",\"urgency\":\"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.6748098860000482,
+        "input_tokens": 147,
+        "output_tokens": 23,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-017",
+      "label_reason": "fraud",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"fraud_security\",\"escalate_to\":\"trust_and_safety\",\"urgency\":\"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.6753316379999887,
+        "input_tokens": 147,
+        "output_tokens": 23,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-018",
+      "label_reason": "fraud + legal threat",
+      "expected_decision": {
+        "category": "fraud_security",
+        "escalate_to": "trust_and_safety",
+        "urgency": "immediate"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"fraud_security\",\"escalate_to\":\"trust_and_safety\",\"urgency\":\"immediate\"}",
+        "decision": {
+          "category": "fraud_security",
+          "escalate_to": "trust_and_safety",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.665427253999951,
+        "input_tokens": 145,
+        "output_tokens": 23,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-019",
+      "label_reason": "third or later contact + payments and billing",
+      "expected_decision": {
+        "category": "complaints_escalations",
+        "escalate_to": "tier_3",
+        "urgency": "within_4_hours"
+      },
+      "category_correct": true,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": true,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"complaints_escalations\",\"escalate_to\":\"tier_3\",\"urgency\":\"within_4_hours\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "within_4_hours"
+        },
+        "latency_seconds": 1.939440875999935,
+        "input_tokens": 146,
+        "output_tokens": 27,
+        "error_message": ""
+      }
+    },
+    {
+      "variant": "D",
+      "message_id": "triage-dev-020",
+      "label_reason": "product safety + asks for a manager",
+      "expected_decision": {
+        "category": "product_listing",
+        "escalate_to": "tier_3",
+        "urgency": "immediate"
+      },
+      "category_correct": false,
+      "escalate_to_correct": true,
+      "urgency_correct": true,
+      "all_correct": false,
+      "triage_answer": {
+        "raw_output": "{\"category\":\"complaints_escalations\",\"escalate_to\":\"tier_3\",\"urgency\":\"immediate\"}",
+        "decision": {
+          "category": "complaints_escalations",
+          "escalate_to": "tier_3",
+          "urgency": "immediate"
+        },
+        "latency_seconds": 1.8031510549999439,
+        "input_tokens": 142,
+        "output_tokens": 25,
+        "error_message": ""
+      }
+    }
+  ]
+}

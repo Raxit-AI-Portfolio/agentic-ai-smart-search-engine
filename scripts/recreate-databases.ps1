@@ -30,9 +30,9 @@ Write-Host "Terminating existing connections..."
 docker exec -e PGPASSWORD=$PgPassword $Container psql -U postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname IN ('customerdb','operationsdb','membershipdb') AND pid <> pg_backend_pid();"
 
 Write-Host "Dropping existing databases..."
-docker exec -e PGPASSWORD=$PgPassword $Container psql -U postgres -c "DROP DATABASE IF EXISTS customerdb;"
-docker exec -e PGPASSWORD=$PgPassword $Container psql -U postgres -c "DROP DATABASE IF EXISTS operationsdb;"
-docker exec -e PGPASSWORD=$PgPassword $Container psql -U postgres -c "DROP DATABASE IF EXISTS membershipdb;"
+docker exec -e PGPASSWORD=$PgPassword $Container psql -U postgres -c "DROP DATABASE IF EXISTS customerdb WITH (FORCE);"
+docker exec -e PGPASSWORD=$PgPassword $Container psql -U postgres -c "DROP DATABASE IF EXISTS operationsdb WITH (FORCE);"
+docker exec -e PGPASSWORD=$PgPassword $Container psql -U postgres -c "DROP DATABASE IF EXISTS membershipdb WITH (FORCE);"
 
 Write-Host "Creating databases..."
 docker exec -e PGPASSWORD=$PgPassword $Container psql -U postgres -c "CREATE DATABASE customerdb;"

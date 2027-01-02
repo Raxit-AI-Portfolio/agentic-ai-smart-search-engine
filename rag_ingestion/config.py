@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dim: int = 384
 
+    # Reranking is off by default until the retrieval metrics show that it helps.
+    rerank_enabled: bool = False
+    rerank_model: str = "BAAI/bge-reranker-base"
     documents_dir: str = "documents"
     corpus_path: str = "rag_ingestion/data/corpus.json"
 

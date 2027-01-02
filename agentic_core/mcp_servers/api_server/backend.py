@@ -32,6 +32,10 @@ async def call_api(
     params: dict | None = None,
     json: dict | None = None,
 ) -> dict | list:
+    """Call one read endpoint with the caller's token; any method other than GET is refused."""
+    # The agent runs with no human approval, so it must not be able to change data.
+    if method.upper() != "GET":
+        raise ValueError(f"Only GET endpoints are allowed, not {method}.")
     async with httpx.AsyncClient(base_url=_BASE_URLS[service]) as client:
         response = await client.request(
             method, path, params=params, json=json, headers={"Authorization": authorization_header}

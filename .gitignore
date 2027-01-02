@@ -27,3 +27,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Integration test output, rewritten on each run
+tests/integration_tests/results/

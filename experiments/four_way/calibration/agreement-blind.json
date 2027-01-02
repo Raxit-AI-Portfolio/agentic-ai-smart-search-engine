@@ -1,0 +1,46 @@
+{
+  "sample_count": 30,
+  "agreement_count": 25,
+  "agreement_rate": 0.8333333333333334,
+  "cohen_kappa": 0.6666666666666667,
+  "judge_correct_but_human_wrong": 2,
+  "judge_wrong_but_human_correct": 3,
+  "passes_bar": false,
+  "disagreements": [
+    {
+      "sample_number": 1,
+      "question_id": "dev-013",
+      "variant": "D",
+      "human_is_correct": false,
+      "judge_reason": "The candidate correctly states not to issue a refund and provides appropriate guidance that aligns with the reference answer's key facts."
+    },
+    {
+      "sample_number": 3,
+      "question_id": "dev-024",
+      "variant": "D",
+      "human_is_correct": true,
+      "judge_reason": "The candidate answer misses the key fact that the seller has 5 business days to respond."
+    },
+    {
+      "sample_number": 4,
+      "question_id": "dev-005",
+      "variant": "C",
+      "human_is_correct": true,
+      "judge_reason": "The candidate answer incorrectly introduces extra reasons for a partial refund, such as a restocking fee or store credit, which are not present in the reference answer."
+    },
+    {
+      "sample_number": 7,
+      "question_id": "dev-006",
+      "variant": "C0",
+      "human_is_correct": true,
+      "judge_reason": "The candidate incorrectly suggests that the order can still be cancelled even though it has been past the one-hour limit for personalized items."
+    },
+    {
+      "sample_number": 16,
+      "question_id": "dev-005",
+      "variant": "C0",
+      "human_is_correct": false,
+      "judge_reason": "The candidate answer includes all the key facts from the reference answer regarding missing packaging, tags, accessories, and partial bundle returns, even though it adds extra details."
+    }
+  ]
+}

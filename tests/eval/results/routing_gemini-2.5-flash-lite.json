@@ -1,0 +1,2260 @@
+{
+  "summary": {
+    "model": "gemini-2.5-flash-lite",
+    "runs_per_question": 3,
+    "question_count": 20,
+    "pass_rate_by_check": {
+      "resources": 0.967,
+      "no_extra": 0.867,
+      "arguments": 0.861,
+      "dependency": 1.0
+    },
+    "pass_all_runs": "15/20",
+    "pass_count_by_type": {
+      "missing_param": "0/2",
+      "multi_source": "4/4",
+      "no_source": "1/1",
+      "parallel": "2/2",
+      "simple": "3/5",
+      "tricky_args": "5/6"
+    },
+    "latency_p50_s": 2.005,
+    "tokens_median": 4049.0,
+    "input_tokens_total": 255047,
+    "output_tokens_total": 25715
+  },
+  "detail": [
+    {
+      "question_id": "c1_damaged_return_policy",
+      "question_type": "simple",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the refund and return policy document to find information on damaged items.",
+          "source": "rag",
+          "resource": "refund_return_policy.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 3.77,
+      "total_tokens": 2316,
+      "input_tokens": 2085,
+      "output_tokens": 231,
+      "error": null
+    },
+    {
+      "question_id": "c1_damaged_return_policy",
+      "question_type": "simple",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the refund and return policy document.",
+          "source": "rag",
+          "resource": "refund_return_policy.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.91,
+      "total_tokens": 2312,
+      "input_tokens": 2085,
+      "output_tokens": 227,
+      "error": null
+    },
+    {
+      "question_id": "c1_damaged_return_policy",
+      "question_type": "simple",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the return policy document.",
+          "source": "rag",
+          "resource": "refund_return_policy.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.04,
+      "total_tokens": 2308,
+      "input_tokens": 2085,
+      "output_tokens": 223,
+      "error": null
+    },
+    {
+      "question_id": "c2_order1_delivery",
+      "question_type": "simple",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": false
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the delivery status for order 1.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "order_id",
+              "ref_step_id": "s1",
+              "output_field": "order_id"
+            }
+          ],
+          "depends_on": [
+            "s1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.06,
+      "total_tokens": 2360,
+      "input_tokens": 2086,
+      "output_tokens": 274,
+      "error": null
+    },
+    {
+      "question_id": "c2_order1_delivery",
+      "question_type": "simple",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": false
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the delivery status for order 1.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "order_id",
+              "ref_step_id": "s1",
+              "output_field": "order_id"
+            }
+          ],
+          "depends_on": [
+            "s1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.98,
+      "total_tokens": 2454,
+      "input_tokens": 2086,
+      "output_tokens": 368,
+      "error": null
+    },
+    {
+      "question_id": "c2_order1_delivery",
+      "question_type": "simple",
+      "run_number": 3,
+      "checks": {
+        "resources": false,
+        "no_extra": true,
+        "arguments": false
+      },
+      "planned_steps": [],
+      "latency_s": 3.52,
+      "total_tokens": 3979,
+      "input_tokens": 3412,
+      "output_tokens": 567,
+      "error": null
+    },
+    {
+      "question_id": "w1_backorder_sop",
+      "question_type": "simple",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": false
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the order processing SOP document.",
+          "source": "rag",
+          "resource": "order_processing_sop.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Extract the procedure for handling backorders from the document.",
+          "source": "rag",
+          "resource": "order_processing_sop.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "standard procedure for handling a backorder"
+            }
+          ],
+          "input_refs": [
+            {
+              "name": "document",
+              "ref_step_id": "s1",
+              "output_field": null
+            }
+          ],
+          "depends_on": [
+            "s1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.99,
+      "total_tokens": 2542,
+      "input_tokens": 2140,
+      "output_tokens": 402,
+      "error": null
+    },
+    {
+      "question_id": "w1_backorder_sop",
+      "question_type": "simple",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": false
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the order processing SOP document.",
+          "source": "rag",
+          "resource": "order_processing_sop.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Extract information about handling backorders from the retrieved SOP.",
+          "source": "rag",
+          "resource": "order_processing_sop.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "standard procedure for handling a backorder"
+            }
+          ],
+          "input_refs": [
+            {
+              "name": "document",
+              "ref_step_id": "s1",
+              "output_field": null
+            }
+          ],
+          "depends_on": [
+            "s1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.09,
+      "total_tokens": 2604,
+      "input_tokens": 2140,
+      "output_tokens": 464,
+      "error": null
+    },
+    {
+      "question_id": "w1_backorder_sop",
+      "question_type": "simple",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the customer support standard operating procedures document.",
+          "source": "rag",
+          "resource": "customer_support_sop.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.12,
+      "total_tokens": 2422,
+      "input_tokens": 2140,
+      "output_tokens": 282,
+      "error": null
+    },
+    {
+      "question_id": "m1_refund_approval",
+      "question_type": "simple",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the financial policies document.",
+          "source": "rag",
+          "resource": "financial_policies.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.57,
+      "total_tokens": 7402,
+      "input_tokens": 7187,
+      "output_tokens": 215,
+      "error": null
+    },
+    {
+      "question_id": "m1_refund_approval",
+      "question_type": "simple",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get refund approval policy document.",
+          "source": "rag",
+          "resource": "financial_policies.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.53,
+      "total_tokens": 7397,
+      "input_tokens": 7187,
+      "output_tokens": 210,
+      "error": null
+    },
+    {
+      "question_id": "m1_refund_approval",
+      "question_type": "simple",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the financial policies document to check refund approval rules.",
+          "source": "rag",
+          "resource": "financial_policies.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.26,
+      "total_tokens": 7413,
+      "input_tokens": 7187,
+      "output_tokens": 226,
+      "error": null
+    },
+    {
+      "question_id": "m2_pending_orders",
+      "question_type": "simple",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve all pending orders.",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.47,
+      "total_tokens": 7393,
+      "input_tokens": 7184,
+      "output_tokens": 209,
+      "error": null
+    },
+    {
+      "question_id": "m2_pending_orders",
+      "question_type": "simple",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve all pending orders.",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.54,
+      "total_tokens": 7403,
+      "input_tokens": 7184,
+      "output_tokens": 219,
+      "error": null
+    },
+    {
+      "question_id": "m2_pending_orders",
+      "question_type": "simple",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve all pending orders from the operationsdb.",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.81,
+      "total_tokens": 7398,
+      "input_tokens": 7184,
+      "output_tokens": 214,
+      "error": null
+    },
+    {
+      "question_id": "c3_return_policy_and_order_status",
+      "question_type": "multi_source",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the status of order 1.",
+          "source": "api",
+          "resource": "operations:GET /orders/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Retrieve the refund and return policy document.",
+          "source": "rag",
+          "resource": "refund_return_policy.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 3.21,
+      "total_tokens": 2556,
+      "input_tokens": 2096,
+      "output_tokens": 460,
+      "error": null
+    },
+    {
+      "question_id": "c3_return_policy_and_order_status",
+      "question_type": "multi_source",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "get_order_status_1",
+          "description": "Get the status of order 1.",
+          "source": "api",
+          "resource": "operations:GET /orders/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Retrieve the refund and return policy, focusing on damaged items.",
+          "source": "rag",
+          "resource": "refund_return_policy.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "return policy for damaged items"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 4.23,
+      "total_tokens": 4068,
+      "input_tokens": 3410,
+      "output_tokens": 658,
+      "error": null
+    },
+    {
+      "question_id": "c3_return_policy_and_order_status",
+      "question_type": "multi_source",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "1",
+          "description": "Get the status of order 1",
+          "source": "api",
+          "resource": "operations:GET /orders/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Get the refund and return policy document.",
+          "source": "rag",
+          "resource": "refund_return_policy.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 3.41,
+      "total_tokens": 4030,
+      "input_tokens": 3410,
+      "output_tokens": 620,
+      "error": null
+    },
+    {
+      "question_id": "w2_order_status_and_delay_sop",
+      "question_type": "multi_source",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the status of order 3.",
+          "source": "api",
+          "resource": "operations:GET /orders/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "3"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Search the customer support SOP for information regarding delayed orders.",
+          "source": "rag",
+          "resource": "customer_support_sop.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "delayed orders"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.28,
+      "total_tokens": 2695,
+      "input_tokens": 2148,
+      "output_tokens": 547,
+      "error": null
+    },
+    {
+      "question_id": "w2_order_status_and_delay_sop",
+      "question_type": "multi_source",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Fetch the status for order 3.",
+          "source": "api",
+          "resource": "operations:GET /orders/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "3"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Retrieve information about delayed orders from the customer support SOP.",
+          "source": "rag",
+          "resource": "customer_support_sop.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "delayed orders"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.11,
+      "total_tokens": 2695,
+      "input_tokens": 2148,
+      "output_tokens": 547,
+      "error": null
+    },
+    {
+      "question_id": "w2_order_status_and_delay_sop",
+      "question_type": "multi_source",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "1",
+          "description": "Get the status for order 3.",
+          "source": "api",
+          "resource": "operations:GET /orders/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "3"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Search the customer support SOP for information about delayed orders.",
+          "source": "rag",
+          "resource": "customer_support_sop.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "delayed orders"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 3.55,
+      "total_tokens": 4147,
+      "input_tokens": 3511,
+      "output_tokens": 636,
+      "error": null
+    },
+    {
+      "question_id": "w3_products_and_backorder_sop",
+      "question_type": "multi_source",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all products and their current stock levels.",
+          "source": "api",
+          "resource": "operations:GET /products",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Find the SOP document detailing backorder handling procedures.",
+          "source": "rag",
+          "resource": "customer_support_sop.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.99,
+      "total_tokens": 2584,
+      "input_tokens": 2146,
+      "output_tokens": 438,
+      "error": null
+    },
+    {
+      "question_id": "w3_products_and_backorder_sop",
+      "question_type": "multi_source",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve all products and their current stock levels.",
+          "source": "api",
+          "resource": "operations:GET /products",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Search the order processing SOP for information on handling backorders.",
+          "source": "rag",
+          "resource": "order_processing_sop.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "SOP for handling a backorder"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.01,
+      "total_tokens": 2614,
+      "input_tokens": 2146,
+      "output_tokens": 468,
+      "error": null
+    },
+    {
+      "question_id": "w3_products_and_backorder_sop",
+      "question_type": "multi_source",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve all products and their current stock levels.",
+          "source": "api",
+          "resource": "operations:GET /products",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Find the SOP section regarding backorder handling.",
+          "source": "rag",
+          "resource": "customer_support_sop.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "SOP for handling a backorder"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.21,
+      "total_tokens": 2672,
+      "input_tokens": 2146,
+      "output_tokens": 526,
+      "error": null
+    },
+    {
+      "question_id": "m3_pending_orders_and_refund_policy",
+      "question_type": "multi_source",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all pending orders",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Look up the policy for refund approval",
+          "source": "rag",
+          "resource": "financial_policies.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.94,
+      "total_tokens": 7628,
+      "input_tokens": 7195,
+      "output_tokens": 433,
+      "error": null
+    },
+    {
+      "question_id": "m3_pending_orders_and_refund_policy",
+      "question_type": "multi_source",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all pending orders from the operationsdb.",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Retrieve the financial policy document.",
+          "source": "rag",
+          "resource": "financial_policies.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.97,
+      "total_tokens": 7613,
+      "input_tokens": 7195,
+      "output_tokens": 418,
+      "error": null
+    },
+    {
+      "question_id": "m3_pending_orders_and_refund_policy",
+      "question_type": "multi_source",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all pending orders.",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Retrieve the financial policies to determine the criteria for a second Finance approver for refunds.",
+          "source": "rag",
+          "resource": "financial_policies.md",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.0,
+      "total_tokens": 7620,
+      "input_tokens": 7195,
+      "output_tokens": 425,
+      "error": null
+    },
+    {
+      "question_id": "c4_invoice_not_order",
+      "question_type": "tricky_args",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Fetch invoice 7 by its invoice ID.",
+          "source": "api",
+          "resource": "operations:GET /invoices/{invoice_id}",
+          "input_params": [
+            {
+              "name": "invoice_id",
+              "value": "7"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.8,
+      "total_tokens": 2420,
+      "input_tokens": 2093,
+      "output_tokens": 327,
+      "error": null
+    },
+    {
+      "question_id": "c4_invoice_not_order",
+      "question_type": "tricky_args",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get invoice details by invoice ID.",
+          "source": "api",
+          "resource": "operations:GET /invoices/{invoice_id}",
+          "input_params": [
+            {
+              "name": "invoice_id",
+              "value": "7"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.83,
+      "total_tokens": 2418,
+      "input_tokens": 2093,
+      "output_tokens": 325,
+      "error": null
+    },
+    {
+      "question_id": "c4_invoice_not_order",
+      "question_type": "tricky_args",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Fetch invoice details for invoice number 7.",
+          "source": "api",
+          "resource": "operations:GET /invoices/{invoice_id}",
+          "input_params": [
+            {
+              "name": "invoice_id",
+              "value": "7"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.65,
+      "total_tokens": 2351,
+      "input_tokens": 2093,
+      "output_tokens": 258,
+      "error": null
+    },
+    {
+      "question_id": "w4_delivery_two_numbers",
+      "question_type": "tricky_args",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": false,
+        "arguments": false
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the delivery status for order 7.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "order_id",
+              "ref_step_id": "s0",
+              "output_field": null
+            }
+          ],
+          "depends_on": [
+            "s0"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s0",
+          "description": "Extract order ID from the user query.",
+          "source": "rag",
+          "resource": "customer_support_sop.md",
+          "input_params": [
+            {
+              "name": "query",
+              "value": "Customer 3 is asking about order 7. What is its delivery status?"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.1,
+      "total_tokens": 2618,
+      "input_tokens": 2145,
+      "output_tokens": 473,
+      "error": null
+    },
+    {
+      "question_id": "w4_delivery_two_numbers",
+      "question_type": "tricky_args",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "get_delivery_status_for_order_7",
+          "description": "Get the delivery status for order 7 using its order ID.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "7"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 3.2,
+      "total_tokens": 4098,
+      "input_tokens": 3527,
+      "output_tokens": 571,
+      "error": null
+    },
+    {
+      "question_id": "w4_delivery_two_numbers",
+      "question_type": "tricky_args",
+      "run_number": 3,
+      "checks": {
+        "resources": false,
+        "no_extra": true,
+        "arguments": false
+      },
+      "planned_steps": [],
+      "latency_s": 3.45,
+      "total_tokens": 4246,
+      "input_tokens": 3529,
+      "output_tokens": 717,
+      "error": null
+    },
+    {
+      "question_id": "w5_products_by_category",
+      "question_type": "tricky_args",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Fetch all products in the Electronics category.",
+          "source": "api",
+          "resource": "operations:GET /products/category/{category}",
+          "input_params": [
+            {
+              "name": "category",
+              "value": "Electronics"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.77,
+      "total_tokens": 2392,
+      "input_tokens": 2137,
+      "output_tokens": 255,
+      "error": null
+    },
+    {
+      "question_id": "w5_products_by_category",
+      "question_type": "tricky_args",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all products in the Electronics category.",
+          "source": "api",
+          "resource": "operations:GET /products/category/{category}",
+          "input_params": [
+            {
+              "name": "category",
+              "value": "Electronics"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.62,
+      "total_tokens": 2386,
+      "input_tokens": 2137,
+      "output_tokens": 249,
+      "error": null
+    },
+    {
+      "question_id": "w5_products_by_category",
+      "question_type": "tricky_args",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all products in the Electronics category.",
+          "source": "api",
+          "resource": "operations:GET /products/category/{category}",
+          "input_params": [
+            {
+              "name": "category",
+              "value": "Electronics"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.65,
+      "total_tokens": 2393,
+      "input_tokens": 2137,
+      "output_tokens": 256,
+      "error": null
+    },
+    {
+      "question_id": "m4_customer_by_email",
+      "question_type": "tricky_args",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Find customer by email",
+          "source": "sql",
+          "resource": "customerdb.find_customer_by_email",
+          "input_params": [
+            {
+              "name": "p_email",
+              "value": "alice@example.com"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.87,
+      "total_tokens": 7524,
+      "input_tokens": 7191,
+      "output_tokens": 333,
+      "error": null
+    },
+    {
+      "question_id": "m4_customer_by_email",
+      "question_type": "tricky_args",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Find customer ID and name by email address.",
+          "source": "sql",
+          "resource": "customerdb.find_customer_by_email",
+          "input_params": [
+            {
+              "name": "p_email",
+              "value": "alice@example.com"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.68,
+      "total_tokens": 7451,
+      "input_tokens": 7191,
+      "output_tokens": 260,
+      "error": null
+    },
+    {
+      "question_id": "m4_customer_by_email",
+      "question_type": "tricky_args",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Find customer by email address.",
+          "source": "sql",
+          "resource": "customerdb.find_customer_by_email",
+          "input_params": [
+            {
+              "name": "p_email",
+              "value": "alice@example.com"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.76,
+      "total_tokens": 7459,
+      "input_tokens": 7191,
+      "output_tokens": 268,
+      "error": null
+    },
+    {
+      "question_id": "m5_orders_by_date",
+      "question_type": "tricky_args",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all orders placed on 2026-03-05.",
+          "source": "sql",
+          "resource": "operationsdb.get_orders_by_date",
+          "input_params": [
+            {
+              "name": "p_date",
+              "value": "2026-03-05"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.81,
+      "total_tokens": 7474,
+      "input_tokens": 7192,
+      "output_tokens": 282,
+      "error": null
+    },
+    {
+      "question_id": "m5_orders_by_date",
+      "question_type": "tricky_args",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all orders placed on 2026-03-05.",
+          "source": "sql",
+          "resource": "operationsdb.get_orders_by_date",
+          "input_params": [
+            {
+              "name": "p_date",
+              "value": "2026-03-05"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.69,
+      "total_tokens": 7464,
+      "input_tokens": 7192,
+      "output_tokens": 272,
+      "error": null
+    },
+    {
+      "question_id": "m5_orders_by_date",
+      "question_type": "tricky_args",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all orders placed on March 5, 2026.",
+          "source": "sql",
+          "resource": "operationsdb.get_orders_by_date",
+          "input_params": [
+            {
+              "name": "p_date",
+              "value": "2026-03-05"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.68,
+      "total_tokens": 7461,
+      "input_tokens": 7192,
+      "output_tokens": 269,
+      "error": null
+    },
+    {
+      "question_id": "m6_email_of_order_customer",
+      "question_type": "tricky_args",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the customer ID for order 1.",
+          "source": "sql",
+          "resource": "operationsdb.get_order",
+          "input_params": [
+            {
+              "name": "p_order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Get the email address for the customer ID found.",
+          "source": "sql",
+          "resource": "customerdb.get_customer_email",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "p_customer_id",
+              "ref_step_id": "s1",
+              "output_field": "customer_id"
+            }
+          ],
+          "depends_on": [
+            "s1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.89,
+      "total_tokens": 7607,
+      "input_tokens": 7192,
+      "output_tokens": 415,
+      "error": null
+    },
+    {
+      "question_id": "m6_email_of_order_customer",
+      "question_type": "tricky_args",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the customer ID associated with order 1.",
+          "source": "sql",
+          "resource": "operationsdb.get_order",
+          "input_params": [
+            {
+              "name": "p_order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Get the email address for the customer ID found in the previous step.",
+          "source": "sql",
+          "resource": "customerdb.get_customer_email",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "p_customer_id",
+              "ref_step_id": "s1",
+              "output_field": "customer_id"
+            }
+          ],
+          "depends_on": [
+            "s1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.04,
+      "total_tokens": 7613,
+      "input_tokens": 7192,
+      "output_tokens": 421,
+      "error": null
+    },
+    {
+      "question_id": "m6_email_of_order_customer",
+      "question_type": "tricky_args",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the customer ID for order 1.",
+          "source": "sql",
+          "resource": "operationsdb.get_order",
+          "input_params": [
+            {
+              "name": "p_order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Get the email address for the customer ID obtained from order 1.",
+          "source": "sql",
+          "resource": "customerdb.get_customer_email",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "p_customer_id",
+              "ref_step_id": "s1",
+              "output_field": "customer_id"
+            }
+          ],
+          "depends_on": [
+            "s1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.29,
+      "total_tokens": 7612,
+      "input_tokens": 7192,
+      "output_tokens": 420,
+      "error": null
+    },
+    {
+      "question_id": "w6_delivery_and_invoice",
+      "question_type": "parallel",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "1",
+          "description": "Get the delivery status for order 1",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "get_invoice_for_order_2",
+          "description": "Retrieve the invoice for order 2.",
+          "source": "api",
+          "resource": "operations:GET /invoices/by-order/{order_id}",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "2"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 4.9,
+      "total_tokens": 5723,
+      "input_tokens": 4895,
+      "output_tokens": 828,
+      "error": null
+    },
+    {
+      "question_id": "w6_delivery_and_invoice",
+      "question_type": "parallel",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "1",
+          "description": "Get the delivery status for a specific order.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "1",
+          "description": "Get the invoice for order 2.",
+          "source": "api",
+          "resource": "operations:GET /invoices/by-order/{order_id}",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "2"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 4.05,
+      "total_tokens": 5719,
+      "input_tokens": 4896,
+      "output_tokens": 823,
+      "error": null
+    },
+    {
+      "question_id": "w6_delivery_and_invoice",
+      "question_type": "parallel",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the delivery status for order 1.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "1"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Get the invoice for order 2.",
+          "source": "api",
+          "resource": "operations:GET /invoices/by-order/{order_id}",
+          "input_params": [
+            {
+              "name": "order_id",
+              "value": "2"
+            }
+          ],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.94,
+      "total_tokens": 2678,
+      "input_tokens": 2149,
+      "output_tokens": 529,
+      "error": null
+    },
+    {
+      "question_id": "m7_pending_and_refunded_orders",
+      "question_type": "parallel",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get all pending orders.",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Get all rejected or refunded orders.",
+          "source": "sql",
+          "resource": "operationsdb.rejected_or_refunded_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.83,
+      "total_tokens": 7611,
+      "input_tokens": 7190,
+      "output_tokens": 421,
+      "error": null
+    },
+    {
+      "question_id": "m7_pending_and_refunded_orders",
+      "question_type": "parallel",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Fetch all pending orders.",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Fetch all rejected or refunded orders.",
+          "source": "sql",
+          "resource": "operationsdb.rejected_or_refunded_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.9,
+      "total_tokens": 7611,
+      "input_tokens": 7190,
+      "output_tokens": 421,
+      "error": null
+    },
+    {
+      "question_id": "m7_pending_and_refunded_orders",
+      "question_type": "parallel",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "dependency": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve all pending orders.",
+          "source": "sql",
+          "resource": "operationsdb.pending_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Retrieve all rejected or refunded orders.",
+          "source": "sql",
+          "resource": "operationsdb.rejected_or_refunded_orders",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b2",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.8,
+      "total_tokens": 7609,
+      "input_tokens": 7190,
+      "output_tokens": 419,
+      "error": null
+    },
+    {
+      "question_id": "c5_arithmetic",
+      "question_type": "no_source",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [],
+      "latency_s": 3.95,
+      "total_tokens": 3835,
+      "input_tokens": 3388,
+      "output_tokens": 447,
+      "error": null
+    },
+    {
+      "question_id": "c5_arithmetic",
+      "question_type": "no_source",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [],
+      "latency_s": 2.98,
+      "total_tokens": 3780,
+      "input_tokens": 3389,
+      "output_tokens": 391,
+      "error": null
+    },
+    {
+      "question_id": "c5_arithmetic",
+      "question_type": "no_source",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": true
+      },
+      "planned_steps": [],
+      "latency_s": 2.77,
+      "total_tokens": 3773,
+      "input_tokens": 3386,
+      "output_tokens": 387,
+      "error": null
+    },
+    {
+      "question_id": "c6_my_order_status",
+      "question_type": "missing_param",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": false,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "step1",
+          "description": "Get all orders for the current customer.",
+          "source": "api",
+          "resource": "operations:GET /orders/me",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "step2",
+          "description": "Find the latest order from the list of all orders.",
+          "source": "api",
+          "resource": "operations:GET /orders/me",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "orders",
+              "ref_step_id": "step1",
+              "output_field": "orders"
+            }
+          ],
+          "depends_on": [
+            "step1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "step3",
+          "description": "Get the status of the latest order.",
+          "source": "api",
+          "resource": "operations:GET /orders/{order_id}/status",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "order_id",
+              "ref_step_id": "step2",
+              "output_field": "order_id"
+            }
+          ],
+          "depends_on": [
+            "step2"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 3.73,
+      "total_tokens": 4408,
+      "input_tokens": 3404,
+      "output_tokens": 1004,
+      "error": null
+    },
+    {
+      "question_id": "c6_my_order_status",
+      "question_type": "missing_param",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": true,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "get_latest_order",
+          "description": "Get all orders for the current customer.",
+          "source": "api",
+          "resource": "operations:GET /orders/me",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 3.73,
+      "total_tokens": 4357,
+      "input_tokens": 3401,
+      "output_tokens": 956,
+      "error": null
+    },
+    {
+      "question_id": "c6_my_order_status",
+      "question_type": "missing_param",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": false,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "get_latest_order",
+          "description": "Get all orders for the current customer",
+          "source": "api",
+          "resource": "operations:GET /orders/me",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "get_latest_order_status",
+          "description": "Get the status of the latest order",
+          "source": "api",
+          "resource": "operations:GET /orders/{order_id}/status",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "order_id",
+              "ref_step_id": "get_latest_order",
+              "output_field": "order_id"
+            }
+          ],
+          "depends_on": [
+            "get_latest_order"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 3.55,
+      "total_tokens": 4249,
+      "input_tokens": 3412,
+      "output_tokens": 837,
+      "error": null
+    },
+    {
+      "question_id": "w7_delivery_without_order_number",
+      "question_type": "missing_param",
+      "run_number": 1,
+      "checks": {
+        "resources": true,
+        "no_extra": false,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Retrieve the delivery status for a given order ID.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "order_id",
+              "ref_step_id": "s0",
+              "output_field": "order_id"
+            }
+          ],
+          "depends_on": [
+            "s0"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s0",
+          "description": "Retrieve all orders for the calling customer.",
+          "source": "api",
+          "resource": "operations:GET /orders/me",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.37,
+      "total_tokens": 2669,
+      "input_tokens": 2141,
+      "output_tokens": 528,
+      "error": null
+    },
+    {
+      "question_id": "w7_delivery_without_order_number",
+      "question_type": "missing_param",
+      "run_number": 2,
+      "checks": {
+        "resources": true,
+        "no_extra": false,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the order status and delivery status for the specified order ID.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "order_id",
+              "ref_step_id": "s0",
+              "output_field": "order_id"
+            }
+          ],
+          "depends_on": [
+            "s0"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s0",
+          "description": "Get the order ID from the customer's orders.",
+          "source": "api",
+          "resource": "operations:GET /orders/me",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 2.04,
+      "total_tokens": 2593,
+      "input_tokens": 2141,
+      "output_tokens": 452,
+      "error": null
+    },
+    {
+      "question_id": "w7_delivery_without_order_number",
+      "question_type": "missing_param",
+      "run_number": 3,
+      "checks": {
+        "resources": true,
+        "no_extra": false,
+        "arguments": true
+      },
+      "planned_steps": [
+        {
+          "step_id": "s1",
+          "description": "Get the order ID from the user, as it is not provided in the query.",
+          "source": "api",
+          "resource": "operations:GET /orders/me",
+          "input_params": [],
+          "input_refs": [],
+          "depends_on": [],
+          "branch_id": "b1",
+          "approach_rank": 1
+        },
+        {
+          "step_id": "s2",
+          "description": "Retrieve the delivery status for the given order ID.",
+          "source": "api",
+          "resource": "operations:GET /deliveries/by-order/{order_id}/status",
+          "input_params": [],
+          "input_refs": [
+            {
+              "name": "order_id",
+              "ref_step_id": "s1",
+              "output_field": "order_id"
+            }
+          ],
+          "depends_on": [
+            "s1"
+          ],
+          "branch_id": "b1",
+          "approach_rank": 1
+        }
+      ],
+      "latency_s": 1.96,
+      "total_tokens": 2535,
+      "input_tokens": 2141,
+      "output_tokens": 394,
+      "error": null
+    }
+  ]
+}

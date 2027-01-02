@@ -43,7 +43,7 @@ async def get_payment(
     current_user: CurrentUser = Depends(get_current_user),
     pool: asyncpg.Pool = Depends(get_pool),
 ) -> PaymentOut:
-    """ONE payment, given its known payment_id (not an order_id — there is no get-payment-by-order; fetch the order's invoice first, which carries payment_id)."""
+    """ONE payment, given its known payment_id (not an order_id — there is no get-payment-by-order; fetch the order's invoice first, which carries payment_id). Returns payment_method_id only; for card type, call customer:GET /payment-methods/{payment_method_id}."""
     row = await pool.fetchrow("SELECT * FROM ss.get_payment($1)", payment_id)
     if row is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Payment not found")

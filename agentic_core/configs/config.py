@@ -1,4 +1,5 @@
 from dotenv import load_dotenv
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Settings only reads .env into its own fields; LangSmith tracing reads os.environ.
@@ -23,8 +24,15 @@ class Settings(BaseSettings):
     rag_mcp_url: str = "http://127.0.0.1:8011/mcp"
     api_mcp_url: str = "http://127.0.0.1:8012/mcp"
 
-    google_api_key: str
-    planning_model: str = "gemini-2.5-flash"
+    # A model_name from litellm/config.yaml.
+    agent_model: str = "gemini-2.5-flash-lite"
+    litellm_base_url: str = "http://localhost:4000"
+    litellm_master_key: SecretStr
+    # Grades answers in offline scoring; kept apart so changing AGENT_MODEL does not change the grader.
+    judge_model: str = "gemini-3.5-flash-lite"
+    # Off by default so the scored baseline does not change.
+    rag_graded_retrieval: bool = False
 
 
-settings = Settings()
+# Required fields come from the environment, which Pylance cannot see.
+settings = Settings()  # pyright: ignore[reportCallIssue]

@@ -1,9 +1,10 @@
 from functools import lru_cache
+from typing import cast
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.language_models import LanguageModelInput
+from langchain_core.runnables import Runnable
 from pydantic import BaseModel, Field
 
-from agentic_core.configs.config import settings
 from agentic_core.prompts.intent_prompts import (
     PLANNING_SYSTEM_PROMPT,
     REFINE_SYSTEM_PROMPT,
@@ -11,6 +12,7 @@ from agentic_core.prompts.intent_prompts import (
     build_refine_prompt,
 )
 from agentic_core.services import api_service, rag_service, sql_service
+from agentic_core.services.llm_factory import create_chat_model
 from agentic_core.state.models.plan_models import Branch, CatalogEntry, PlanStep, Source
 from agentic_core.state.state import Role
 
@@ -65,19 +67,18 @@ class _StepList(BaseModel):
 
 
 @lru_cache
-def _planner():
-    llm = ChatGoogleGenerativeAI(
-        model=settings.planning_model, google_api_key=settings.google_api_key, timeout=60, max_retries=2
-    )
-    return llm.with_structured_output(_DecomposedQuery)
+def _planner() -> Runnable[LanguageModelInput, _DecomposedQuery]:
+    """Return the cached model that splits a query into branches."""
+    llm = create_chat_model()
+    # LangChain types the output as dict | BaseModel; a pydantic schema yields that model.
+    return cast("Runnable[LanguageModelInput, _DecomposedQuery]", llm.with_structured_output(_DecomposedQuery))
 
 
 @lru_cache
-def _refiner():
-    llm = ChatGoogleGenerativeAI(
-        model=settings.planning_model, google_api_key=settings.google_api_key, timeout=60, max_retries=2
-    )
-    return llm.with_structured_output(_StepList)
+def _refiner() -> Runnable[LanguageModelInput, _StepList]:
+    """Return the cached model that rewrites the steps of a fallback approach."""
+    llm = create_chat_model()
+    return cast("Runnable[LanguageModelInput, _StepList]", llm.with_structured_output(_StepList))
 
 
 def _stamp_steps(steps: list[PlanStep], branch_id: str, approach_rank: int) -> None:
@@ -111,19 +112,19 @@ async def refine_approach(
 
 
 def validate_plan(steps: list[PlanStep], catalog: list[CatalogEntry]) -> list[PlanStep]:
+    """Keep the steps that use a permitted resource and whose dependencies can all run before them."""
     allowed = {(entry.source, entry.resource_id) for entry in catalog}
-    kept: list[PlanStep] = [step for step in steps if (step.source, step.resource) in allowed]
-    valid_ids = {step.step_id for step in kept}
+    allowed_steps = [step for step in steps if (step.source, step.resource) in allowed]
 
-    # Cascade-drop steps whose upstream dependency got rejected above — their
-    # input_refs can no longer be resolved.
+    # A step with a dropped, unknown or circular dependency can never start, and a step graph
+    # with no startable step fails to compile.
+    runnable_ids: set[str] = set()
     changed = True
     while changed:
         changed = False
-        for step in list(kept):
-            if any(dep not in valid_ids for dep in step.depends_on):
-                kept.remove(step)
-                valid_ids.discard(step.step_id)
+        for step in allowed_steps:
+            if step.step_id not in runnable_ids and runnable_ids.issuperset(step.depends_on):
+                runnable_ids.add(step.step_id)
                 changed = True
 
-    return kept
+    return [step for step in allowed_steps if step.step_id in runnable_ids]

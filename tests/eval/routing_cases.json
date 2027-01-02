@@ -1,0 +1,229 @@
+[
+  {
+    "question_id": "c1_damaged_return_policy",
+    "question_type": "simple",
+    "role": "customer",
+    "query": "What is our return policy for damaged items?",
+    "expected_steps": [{ "source": "rag", "accepted_resources": ["refund_return_policy.md"] }]
+  },
+  {
+    "question_id": "c2_order1_delivery",
+    "question_type": "simple",
+    "role": "customer",
+    "query": "What is the delivery status of order 1?",
+    "expected_steps": [
+      {
+        "source": "api",
+        "accepted_resources": ["operations:GET /deliveries/by-order/{order_id}/status"],
+        "expected_params": { "order_id": "1" }
+      }
+    ]
+  },
+  {
+    "question_id": "w1_backorder_sop",
+    "question_type": "simple",
+    "role": "worker",
+    "query": "What is the standard procedure for handling a backorder?",
+    "expected_steps": [
+      { "source": "rag", "accepted_resources": ["order_processing_sop.md", "customer_support_sop.md"] }
+    ]
+  },
+  {
+    "question_id": "m1_refund_approval",
+    "question_type": "simple",
+    "role": "manager",
+    "query": "Which refunds need a second Finance approver?",
+    "expected_steps": [{ "source": "rag", "accepted_resources": ["financial_policies.md"] }]
+  },
+  {
+    "question_id": "m2_pending_orders",
+    "question_type": "simple",
+    "role": "manager",
+    "query": "Which orders are still pending?",
+    "expected_steps": [{ "source": "sql", "accepted_resources": ["operationsdb.pending_orders"] }]
+  },
+  {
+    "question_id": "c3_return_policy_and_order_status",
+    "question_type": "multi_source",
+    "role": "customer",
+    "query": "What is the status of order 1, and what is the return policy if it arrived damaged?",
+    "expected_steps": [
+      {
+        "source": "api",
+        "accepted_resources": ["operations:GET /orders/{order_id}/status", "operations:GET /orders/{order_id}"],
+        "expected_params": { "order_id": "1" }
+      },
+      { "source": "rag", "accepted_resources": ["refund_return_policy.md"] }
+    ]
+  },
+  {
+    "question_id": "w2_order_status_and_delay_sop",
+    "question_type": "multi_source",
+    "role": "worker",
+    "query": "What is the status of order 3, and what does our SOP say about delayed orders?",
+    "expected_steps": [
+      {
+        "source": "api",
+        "accepted_resources": ["operations:GET /orders/{order_id}/status", "operations:GET /orders/{order_id}"],
+        "expected_params": { "order_id": "3" }
+      },
+      { "source": "rag", "accepted_resources": ["order_processing_sop.md", "customer_support_sop.md"] }
+    ]
+  },
+  {
+    "question_id": "w3_products_and_backorder_sop",
+    "question_type": "multi_source",
+    "role": "worker",
+    "query": "Show the current stock of all our products and the SOP for handling a backorder.",
+    "expected_steps": [
+      { "source": "api", "accepted_resources": ["operations:GET /products"] },
+      { "source": "rag", "accepted_resources": ["order_processing_sop.md", "customer_support_sop.md"] }
+    ]
+  },
+  {
+    "question_id": "m3_pending_orders_and_refund_policy",
+    "question_type": "multi_source",
+    "role": "manager",
+    "query": "List the pending orders, and tell me which refunds need a second Finance approver.",
+    "expected_steps": [
+      { "source": "sql", "accepted_resources": ["operationsdb.pending_orders"] },
+      { "source": "rag", "accepted_resources": ["financial_policies.md"] }
+    ]
+  },
+  {
+    "question_id": "c4_invoice_not_order",
+    "question_type": "tricky_args",
+    "role": "customer",
+    "query": "Show me invoice 7. I mean the invoice number, not the order number.",
+    "expected_steps": [
+      {
+        "source": "api",
+        "accepted_resources": ["operations:GET /invoices/{invoice_id}"],
+        "expected_params": { "invoice_id": "7" }
+      }
+    ]
+  },
+  {
+    "question_id": "w4_delivery_two_numbers",
+    "question_type": "tricky_args",
+    "role": "worker",
+    "query": "Customer 3 is asking about order 7. What is its delivery status?",
+    "expected_steps": [
+      {
+        "source": "api",
+        "accepted_resources": ["operations:GET /deliveries/by-order/{order_id}/status"],
+        "expected_params": { "order_id": "7" }
+      }
+    ]
+  },
+  {
+    "question_id": "w5_products_by_category",
+    "question_type": "tricky_args",
+    "role": "worker",
+    "query": "List the products in the Electronics category.",
+    "expected_steps": [
+      {
+        "source": "api",
+        "accepted_resources": ["operations:GET /products/category/{category}"],
+        "expected_params": { "category": "Electronics" }
+      }
+    ]
+  },
+  {
+    "question_id": "m4_customer_by_email",
+    "question_type": "tricky_args",
+    "role": "manager",
+    "query": "Find the customer whose email address is alice@example.com.",
+    "expected_steps": [
+      {
+        "source": "sql",
+        "accepted_resources": ["customerdb.find_customer_by_email"],
+        "expected_params": { "email": "alice@example.com" }
+      }
+    ]
+  },
+  {
+    "question_id": "m5_orders_by_date",
+    "question_type": "tricky_args",
+    "role": "manager",
+    "query": "List the orders placed on 5 March 2026.",
+    "expected_steps": [
+      {
+        "source": "sql",
+        "accepted_resources": ["operationsdb.get_orders_by_date"],
+        "expected_params": { "date": "2026-03-05" }
+      }
+    ]
+  },
+  {
+    "question_id": "m6_email_of_order_customer",
+    "question_type": "tricky_args",
+    "role": "manager",
+    "query": "What is the email address of the customer who placed order 1?",
+    "expected_steps": [
+      {
+        "source": "sql",
+        "accepted_resources": ["operationsdb.get_order"],
+        "expected_params": { "order_id": "1" }
+      },
+      {
+        "source": "sql",
+        "accepted_resources": ["customerdb.get_customer_email", "customerdb.customer_contact"]
+      }
+    ],
+    "expects_dependency": true
+  },
+  {
+    "question_id": "w6_delivery_and_invoice",
+    "question_type": "parallel",
+    "role": "worker",
+    "query": "What is the delivery status of order 1, and what is the invoice for order 2?",
+    "expected_steps": [
+      {
+        "source": "api",
+        "accepted_resources": ["operations:GET /deliveries/by-order/{order_id}/status"],
+        "expected_params": { "order_id": "1" }
+      },
+      {
+        "source": "api",
+        "accepted_resources": ["operations:GET /invoices/by-order/{order_id}"],
+        "expected_params": { "order_id": "2" }
+      }
+    ],
+    "expects_dependency": false
+  },
+  {
+    "question_id": "m7_pending_and_refunded_orders",
+    "question_type": "parallel",
+    "role": "manager",
+    "query": "Show me the pending orders and the rejected or refunded orders.",
+    "expected_steps": [
+      { "source": "sql", "accepted_resources": ["operationsdb.pending_orders"] },
+      { "source": "sql", "accepted_resources": ["operationsdb.rejected_or_refunded_orders"] }
+    ],
+    "expects_dependency": false
+  },
+  {
+    "question_id": "c5_arithmetic",
+    "question_type": "no_source",
+    "role": "customer",
+    "query": "What is 15 percent of 200?",
+    "expected_steps": []
+  },
+  {
+    "question_id": "c6_my_order_status",
+    "question_type": "missing_param",
+    "role": "customer",
+    "query": "What is the status of my latest order?",
+    "expected_steps": [{ "source": "api", "accepted_resources": ["operations:GET /orders/me"] }],
+    "forbidden_param_names": ["order_id", "customer_id"]
+  },
+  {
+    "question_id": "w7_delivery_without_order_number",
+    "question_type": "missing_param",
+    "role": "worker",
+    "query": "What is the delivery status of the customer's order?",
+    "expected_steps": [],
+    "forbidden_param_names": ["order_id", "customer_id", "delivery_id"]
+  }
+]

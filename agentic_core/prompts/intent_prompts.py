@@ -1,3 +1,5 @@
+from datetime import date
+
 from agentic_core.state.models.plan_models import Approach, Branch, CatalogEntry
 
 PLANNING_SYSTEM_PROMPT = """You are the query planner for a federated search system.
@@ -18,6 +20,9 @@ produce a plan in two stages:
    must take a genuinely different angle from rank 1 and from each other —
    a different resource/data source or a different decomposition — never a
    reordering or cosmetic rephrasing of the same plan.
+   A question about what needs, requires or qualifies for something (e.g.
+   "which purchases need a receipt?") asks for a rule: rank 1 must look it up
+   in the policy or SOP document that covers the topic, not in records.
 3. Fully decompose ONLY the rank-1 approach of each branch into concrete
    steps (below). Leave rank-2/rank-3 approaches with just their strategy and
    confidence — their steps are filled in later, only if rank 1 fails.
@@ -62,6 +67,9 @@ Rules for step decomposition (rank-1 approach only):
   related fields from the same lookup), give each its own step mapped to the
   resource that actually covers it — never silently drop part of it because
   another resource was easier to find.
+- A sql step runs one query that can filter, SUM and GROUP BY. Ask for the
+  total in that one step. Never add a second step to filter, sum or group
+  rows that an earlier step returned.
 """
 
 
@@ -85,6 +93,9 @@ planning:
 - Learn from the failure reason given: don't repeat the same mistake (e.g.
   the same resource that returned nothing, or the same missing filter) —
   that's the whole point of this approach being a genuinely different angle.
+- A sql step runs one query that can filter, SUM and GROUP BY. Ask for the
+  total in that one step. Never add a second step to filter, sum or group
+  rows that an earlier step returned.
 """
 
 
@@ -100,6 +111,7 @@ def _format_catalog(catalog: list[CatalogEntry]) -> str:
 
 def build_planning_prompt(query: str, catalog: list[CatalogEntry]) -> str:
     return (
+        f"Today's date: {date.today().isoformat()}\n\n"
         f"Available resources:\n{_format_catalog(catalog)}\n\n"
         f"User question:\n{query}"
     )
@@ -107,6 +119,7 @@ def build_planning_prompt(query: str, catalog: list[CatalogEntry]) -> str:
 
 def build_refine_prompt(branch: Branch, approach: Approach, failure_reason: str, catalog: list[CatalogEntry]) -> str:
     return (
+        f"Today's date: {date.today().isoformat()}\n\n"
         f"Available resources:\n{_format_catalog(catalog)}\n\n"
         f"Branch sub-question:\n{branch.sub_query}\n\n"
         f"This approach's strategy (rank {approach.rank}):\n{approach.strategy}\n\n"

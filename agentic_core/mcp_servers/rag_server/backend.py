@@ -1,9 +1,10 @@
 import re
 from pathlib import Path
 
-from qdrant_client.models import FieldCondition, Filter, MatchValue
+from qdrant_client.models import Condition, FieldCondition, Filter, MatchValue
 from rank_bm25 import BM25Okapi
 
+from agentic_core.mcp_servers.rag_server.reranker import rerank_scores
 from agentic_core.models.models import RetrievedChunk
 from rag_ingestion.config import settings
 from rag_ingestion.corpus_store import load_corpus
@@ -15,6 +16,7 @@ TOP_K_VECTOR = 10
 TOP_K_BM25 = 10
 TOP_K_FINAL = 5
 RRF_K = 60
+RERANK_CANDIDATES = 20
 
 
 def _tokenize(text: str) -> list[str]:
@@ -45,7 +47,7 @@ def _load_bm25_state() -> dict:
 
 def _vector_search(query: str, role: str, top_k: int, source_file: str | None) -> list[str]:
     vector = embed_query(query)
-    must = [FieldCondition(key="allowed_roles", match=MatchValue(value=role))]
+    must: list[Condition] = [FieldCondition(key="allowed_roles", match=MatchValue(value=role))]
     if source_file:
         must.append(FieldCondition(key="source_file", match=MatchValue(value=source_file)))
     hits = _client.query_points(
@@ -54,7 +56,7 @@ def _vector_search(query: str, role: str, top_k: int, source_file: str | None) -
         limit=top_k,
         query_filter=Filter(must=must),
     ).points
-    return [hit.payload["chunk_id"] for hit in hits]
+    return [hit.payload["chunk_id"] for hit in hits if hit.payload]
 
 
 def _bm25_search(query: str, role: str, top_k: int, source_file: str | None, state: dict) -> list[str]:
@@ -84,23 +86,33 @@ def _rrf_fuse(*ranked_lists: list[str]) -> dict[str, float]:
 
 
 def search(query: str, role: str, top_k: int = TOP_K_FINAL, source_file: str | None = None) -> list[RetrievedChunk]:
+    """Return the top chunks the role may read, ranked by RRF or by the reranker when enabled."""
     state = _load_bm25_state()
-
-    vector_ranked = _vector_search(query, role, TOP_K_VECTOR, source_file)
-    bm25_ranked = _bm25_search(query, role, TOP_K_BM25, source_file, state)
-    fused_scores = _rrf_fuse(vector_ranked, bm25_ranked)
-    fused = sorted(fused_scores, key=fused_scores.get, reverse=True)[:top_k]
+    vector_top_k = RERANK_CANDIDATES if settings.rerank_enabled else TOP_K_VECTOR
+    bm25_top_k = RERANK_CANDIDATES if settings.rerank_enabled else TOP_K_BM25
+    vector_ranked = _vector_search(query, role, vector_top_k, source_file)
+    bm25_ranked = _bm25_search(query, role, bm25_top_k, source_file, state)
 
     corpus_by_id = state["corpus_by_id"]
+    chunk_scores = {
+        chunk_id: score
+        for chunk_id, score in _rrf_fuse(vector_ranked, bm25_ranked).items()
+        if chunk_id in corpus_by_id
+    }
+    if settings.rerank_enabled:
+        candidate_ids = list(chunk_scores)
+        candidate_texts = [corpus_by_id[chunk_id]["text"] for chunk_id in candidate_ids]
+        chunk_scores = dict(zip(candidate_ids, rerank_scores(query, candidate_texts), strict=True))
+
+    top_chunk_ids = sorted(chunk_scores, key=lambda chunk_id: chunk_scores[chunk_id], reverse=True)[:top_k]
     return [
         RetrievedChunk(
             text=corpus_by_id[chunk_id]["text"],
             source_file=corpus_by_id[chunk_id]["source_file"],
             header_path=corpus_by_id[chunk_id]["header_path"],
-            score=fused_scores[chunk_id],
+            score=chunk_scores[chunk_id],
         )
-        for chunk_id in fused
-        if chunk_id in corpus_by_id
+        for chunk_id in top_chunk_ids
     ]
 
 

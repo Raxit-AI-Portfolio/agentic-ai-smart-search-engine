@@ -1,5 +1,4 @@
 import ast
-import re
 from datetime import date, datetime
 from decimal import Decimal
 from uuid import UUID
@@ -19,14 +18,19 @@ _DB_URLS = {
 
 _pools: dict[str, asyncpg.Pool] = {}
 
+# Limits for model-written SQL.
+STATEMENT_TIMEOUT_MILLISECONDS = 10_000
+MAX_RESULT_ROWS = 1000
+
 
 async def _get_pool(database: str) -> asyncpg.Pool:
     if database not in _pools:
-        _pools[database] = await asyncpg.create_pool(_DB_URLS[database])
+        _pools[database] = await asyncpg.create_pool(
+            _DB_URLS[database], server_settings={"statement_timeout": str(STATEMENT_TIMEOUT_MILLISECONDS)}
+        )
     return _pools[database]
 
 
-_CAST_RE = re.compile(r"\$(\d+)::([\w ]+(?:\[\])?)")
 _INT_TYPES = {"integer", "int", "int4", "int8", "bigint", "smallint", "int2", "serial", "bigserial"}
 _NUMERIC_TYPES = {"numeric", "decimal", "real", "double precision", "float", "float4", "float8"}
 _BOOL_TYPES = {"boolean", "bool"}
@@ -54,38 +58,41 @@ def _coerce_scalar(value: str, pg_type: str) -> object:
     return value
 
 
-def _coerce_params(query: str, params: list) -> list:
+def _coerce_params(param_types: tuple, params: list) -> list:
     """asyncpg's binary codecs (int4, date, uuid, ...) require the matching
-    native Python type even when the SQL explicitly casts the placeholder —
-    Postgres infers the parameter's wire type from that cast, so asyncpg
-    still rejects a plain str there. Every LLM-generated param arrives as
-    text (and as JSON text over MCP) and SQL_SYSTEM_PROMPT tells the LLM to
-    cast any non-text placeholder, so convert each param using that same
-    cast before executing, instead of sending text asyncpg won't accept.
+    native Python type, but every LLM-generated param arrives as text (and as
+    JSON text over MCP). Convert each one using the type Postgres inferred for
+    that placeholder, which also covers placeholders the LLM forgot to cast.
     Lives server-side because native types can't cross the MCP boundary."""
     coerced: list = list(params)
-    for index, pg_type in _CAST_RE.findall(query):
-        position = int(index) - 1
-        if position >= len(coerced) or not isinstance(coerced[position], str):
+    for position, param_type in enumerate(param_types[: len(coerced)]):
+        if not isinstance(coerced[position], str):
             continue
-        pg_type = pg_type.strip().lower()
-        if pg_type.endswith("[]"):
-            element_type = pg_type[:-2].strip()
+        name = param_type.name
+        # Array types are named "_int4" or "int4[]".
+        if param_type.kind == "array" or name.startswith("_") or name.endswith("[]"):
+            element_type = name.lstrip("_").removesuffix("[]")
             try:
                 items = ast.literal_eval(coerced[position])
             except (ValueError, SyntaxError):
                 continue
-            if isinstance(items, (list, tuple)):
+            if isinstance(items, (list, tuple, set)):
                 coerced[position] = [_coerce_scalar(str(item), element_type) for item in items]
             continue
-        coerced[position] = _coerce_scalar(coerced[position], pg_type)
+        coerced[position] = _coerce_scalar(coerced[position], name)
     return coerced
 
 
 async def execute_query(database: str, query: str, params: list | None = None) -> list[dict]:
+    """Run one query read-only and return its rows, refusing a result above the row limit."""
     pool = await _get_pool(database)
-    async with pool.acquire() as conn:
-        rows = await conn.fetch(query, *_coerce_params(query, params or []))
+    async with pool.acquire() as conn, conn.transaction(readonly=True):
+        statement = await conn.prepare(query)
+        cursor = await statement.cursor(*_coerce_params(statement.get_parameters(), params or []))
+        rows = await cursor.fetch(MAX_RESULT_ROWS + 1)
+    # An error, not a cut-off: a silently shortened result would give wrong totals.
+    if len(rows) > MAX_RESULT_ROWS:
+        raise ValueError(f"The query returns more than {MAX_RESULT_ROWS} rows. Narrow or aggregate it.")
     return [dict(row) for row in rows]
 
 
@@ -101,8 +108,8 @@ _SS_OBJECTS_QUERY = """
     WHERE n.nspname = 'ss'
       -- The SQL server always connects as manager (see module docstring) —
       -- checking real EXECUTE/SELECT grants (rather than assuming every ss
-      -- object is usable) keeps not-actually-callable internal helpers like
-      -- ss.order_amount out of the catalog manager is offered.
+      -- object is usable) keeps anything manager cannot call out of the
+      -- catalog manager is offered.
       AND has_function_privilege(p.oid, 'EXECUTE')
 
     UNION ALL

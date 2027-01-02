@@ -1,7 +1,7 @@
 ROLE_PERMISSIONS_DELTA = {
     "customer": {
         "api": {"profile", "order", "invoice", "products", "payment"},
-        "rag": {"refund_return_policy"},
+        "rag": {"refund_return_policy", "shipping_delivery_policy"},
         "sql": set(),
     },
     "worker": {

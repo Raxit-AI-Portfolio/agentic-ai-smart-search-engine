@@ -19,11 +19,11 @@ The manual steps below are what that script automates, for when you want to run 
 ### Prerequisites
 
 1. Fill in `.env` at the repo root (copy from `.env.example` if starting fresh) — every key in `.env.example` needs a real value, especially `GOOGLE_API_KEY`.
-2. Start Postgres and Redis, then seed the databases (order matters — see [project-notes/DbSetup.md](../project-notes/DbSetup.md)):
+2. Start Postgres and Redis, then seed the databases (order matters):
    ```bash
    docker compose up -d postgres redis
    ```
-   Once postgres is healthy, run `scripts/recreate-databases.ps1` (or the manual steps in `DbSetup.md`) against it. This seeds `membershipdb`'s three demo accounts used by the tests: `alice`/`customer123` (customer), `bob`/`worker123` (worker), `carol`/`manager123` (manager).
+   Once postgres is healthy, run `scripts/recreate-databases.ps1` against it. This seeds `membershipdb`'s three demo accounts used by the tests: `alice`/`customer123` (customer), `bob`/`worker123` (worker), `carol`/`manager123` (manager).
 3. Bring up the rest of the stack:
    ```bash
    docker compose up -d
@@ -37,7 +37,11 @@ The manual steps below are what that script automates, for when you want to run 
    ```bash
    python scripts/ingest_documents.py
    ```
-   After a fresh Qdrant volume, run `python -m rag_ingestion.build_index` instead: the incremental script skips files whose hash is already in the manifest.
+   The script skips files whose hash is already in the manifest. After a fresh Qdrant volume, ingest every file again:
+   ```bash
+   python -c "from pathlib import Path; from rag_ingestion.ingest import ingest_document; [ingest_document(path) for path in sorted(Path('documents').glob('*.md'))]"
+   ```
+   Do not use `python -m rag_ingestion.build_index` for this: it drops the document descriptions.
 
 6. Start the MCP servers. The graph reaches SQL, RAG and the APIs only through them (SQL on 8010, RAG on 8011, API on 8012):
    ```powershell

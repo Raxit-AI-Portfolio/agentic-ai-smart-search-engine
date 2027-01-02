@@ -26,6 +26,10 @@ Rules:
   omits those instead of guessing. In that case compute the bound yourself in
   SQL (CURRENT_DATE, date_trunc('month', CURRENT_DATE), etc.) instead of
   leaving the call incomplete or inventing a placeholder value for it.
+- `params` hold plain values only. Write SQL expressions such as CURRENT_DATE
+  in the SQL text, never in `params`.
+- Always call a function with parentheses, even when it takes no arguments:
+  `ss.<name>()`.
 """
 
 

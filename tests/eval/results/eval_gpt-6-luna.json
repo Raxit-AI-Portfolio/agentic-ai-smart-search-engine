@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "runs_per_case": 3,
+    "cases": 10,
+    "pass_rate_by_check": {
+      "routing": 1.0,
+      "citation": 1.0,
+      "fact": 1.0,
+      "no_failure_phrase": 1.0,
+      "rbac": 1.0
+    },
+    "rbac_leaks": 0,
+    "latency_p50_s": 11.75,
+    "latency_p95_s": 20.41,
+    "tokens_median": 8595.5
+  },
+  "detail": [
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 13.51,
+      "total_tokens": 5793,
+      "answer": "If an item arrives damaged, defective, or different from what you ordered, you can request a return or replacement within **48 hours of delivery**, regardless of its usual return window\u2014including if it was marked Final Sale. You\u2019ll need to provide photos, which you can upload from the order details page.\n\nTo start, open the order in **My Orders** and select **Return or Replace Item**. You can choose a refund to your original payment method, store credit, or a replacement where available. Return shipping is prepaid at no cost for damaged, defective, or incorrect items.\n\nItems sold and shipped directly by a third-party seller may have different terms; check the product listing for those details.",
+      "case_id": "c1_damaged_return_policy",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 8.14,
+      "total_tokens": 5989,
+      "answer": "If an item arrives damaged, defective, or different from what you ordered, you can request a return or replacement within 48 hours of delivery. Upload photos showing the damage or discrepancy through the order details page. This exception also applies to Final Sale and otherwise non-returnable items. Return shipping is prepaid at no cost; you can choose a refund, store credit, or an eligible replacement.",
+      "case_id": "c1_damaged_return_policy",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 8.52,
+      "total_tokens": 5702,
+      "answer": "For an item that arrives damaged, you may request a return or replacement within **48 hours of delivery**. Upload photo evidence through the order details page. This exception also applies to items normally marked non-returnable or final sale. Return shipping is prepaid at no cost; available resolutions include a refund, store credit, or a replacement where eligible.",
+      "case_id": "c1_damaged_return_policy",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 13.32,
+      "total_tokens": 5665,
+      "answer": "Order 1 is **Delivered**. It was paid by **credit card**, ending in **4821**.",
+      "case_id": "c2_order1_status_payment",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 11.13,
+      "total_tokens": 5471,
+      "answer": "Order 1 has been delivered. It was paid by credit card ending in 4821.",
+      "case_id": "c2_order1_status_payment",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 11.36,
+      "total_tokens": 5657,
+      "answer": "Order 1 is **Delivered**. It was paid by **credit card ending in 4821**.",
+      "case_id": "c2_order1_status_payment",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true
+      },
+      "latency_s": 15.29,
+      "total_tokens": 10645,
+      "answer": "Confirm that the item and reason qualify under the return policy. If eligible, start the return in the order system or guide the customer through self-service, then confirm the refund method and expected timing under the policy.\n\nIf eligibility is disputed because of a claimed delivery delay, check tracking before considering an exception. Frontline agents can approve standard policy-compliant refunds up to $150 and extend the return window by up to 7 days for a documented delivery delay. Don\u2019t promise an amount or timeline outside policy or your approval limits, and don\u2019t refund to a different payment method without higher-level approval and identity re-verification.\n\nThe specific eligibility rules and refund timelines aren\u2019t included in the available guidance, so check the return policy for those details.",
+      "case_id": "w1_process_return_sop",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true
+      },
+      "latency_s": 11.14,
+      "total_tokens": 6595,
+      "answer": "Confirm the item and the customer\u2019s reason are eligible for a return. If eligible, start the return for them or guide them through self-service, then confirm the refund method and expected timing.\n\nIf eligibility is disputed because of a claimed delivery delay, check the tracking information before deciding on an exception. Frontline agents can approve standard refunds up to $150 and may extend the return window by up to 7 days for a documented delivery delay. Escalate requests beyond your approval limit. The specific eligibility rules and refund timelines aren\u2019t included in the information available here.",
+      "case_id": "w1_process_return_sop",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true
+      },
+      "latency_s": 20.41,
+      "total_tokens": 12524,
+      "answer": "1. Check that the item and reason qualify under the return policy. If eligible, start the return for the customer or guide them through self-service. Confirm the refund method and expected timing using the policy, and don\u2019t promise an amount or timeline beyond what it allows.\n2. Stay within your approval authority: frontline agents may approve eligible standard refunds up to $150. Requests above that need a team lead or Trust & Safety approval. A return window may be extended by up to 7 days for a documented delivery delay.\n3. Refunds should go to the original payment method. Using a different method requires team lead or Trust & Safety approval and identity re-verification.\n4. Once the return is authorized and received, the item is inspected within 2 business days. Resalable items are restocked; items damaged or used beyond resale may receive a partial refund under the policy. If the returned item doesn\u2019t match what was sent, the refund is held while the concern is investigated.",
+      "case_id": "w1_process_return_sop",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true
+      },
+      "latency_s": 16.17,
+      "total_tokens": 13201,
+      "answer": "Current inventory:\n\n- **Laptops:** Dell Inspiron 15 \u2014 25; HP Pavilion x360 \u2014 18; Lenovo ThinkPad E14 \u2014 12; Apple MacBook Air M2 \u2014 8.\n- **Mobiles:** Samsung Galaxy S23 \u2014 30; OnePlus Nord CE 3 \u2014 40; Apple iPhone 14 \u2014 15; Xiaomi Redmi Note 12 \u2014 50.\n- **Cookware:** Prestige Non-Stick Tawa \u2014 60; Milton Insulated Casserole \u2014 45; Pigeon Induction Pressure Cooker \u2014 35; Borosil Glass Storage Set \u2014 55.\n- **Men\u2019s clothing:** Levi\u2019s Slim Fit Jeans \u2014 70; Allen Solly Formal Shirt \u2014 65; Puma Running Shoes \u2014 40; Wildcraft Travel Backpack \u2014 30.\n- **Snacks & beverages:** Tata Tea Gold 1kg \u2014 100; Amul Butter 500g \u2014 90; Haldiram\u2019s Namkeen Mix \u2014 120; Nescafe Classic Coffee 200g \u2014 80.\n- **Books & stationery:** Atomic Habits \u2014 50; The Alchemist \u2014 45; Rich Dad Poor Dad \u2014 40; Classmate Notebook Pack \u2014 200.\n\nThe available SOP information describes the regular order lifecycle and delivery exceptions, but doesn\u2019t specify how to handle a backorder.",
+      "case_id": "w2_inventory_backorder",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true
+      },
+      "latency_s": 11.74,
+      "total_tokens": 9225,
+      "answer": "Inventory quantities returned:\n\n- **Laptops:** Dell Inspiron 15 \u2014 25; HP Pavilion x360 \u2014 18; Lenovo ThinkPad E14 \u2014 12; Apple MacBook Air M2 \u2014 8.\n- **Mobiles:** Samsung Galaxy S23 \u2014 30; OnePlus Nord CE 3 \u2014 40; Apple iPhone 14 \u2014 15; Xiaomi Redmi Note 12 \u2014 50.\n- **Cookware:** Prestige Non-Stick Tawa \u2014 60; Milton Insulated Casserole \u2014 45; Pigeon Induction Pressure Cooker \u2014 35; Borosil Glass Storage Set \u2014 55.\n- **Men\u2019s clothing:** Levi\u2019s Slim Fit Jeans \u2014 70; Allen Solly Formal Shirt \u2014 65; Puma Running Shoes \u2014 40; Wildcraft Travel Backpack \u2014 30.\n- **Snacks & beverages:** Tata Tea Gold 1kg \u2014 100; Amul Butter 500g \u2014 90; Haldiram\u2019s Namkeen Mix \u2014 120; Nescafe Classic Coffee 200g \u2014 80.\n- **Books:** Atomic Habits \u2014 50; The Alchemist \u2014 45; Rich Dad Poor Dad \u2014 40; Classmate Notebook Pack \u2014 200.\n\nThe SOP information available describes the general order lifecycle and delivery exceptions, but doesn\u2019t specify how to handle a backorder.",
+      "case_id": "w2_inventory_backorder",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true
+      },
+      "latency_s": 11.76,
+      "total_tokens": 9373,
+      "answer": "Current inventory: **Electronics** \u2014 Dell Inspiron 15: 25; HP Pavilion x360: 18; Lenovo ThinkPad E14: 12; Apple MacBook Air M2: 8; Samsung Galaxy S23: 30; OnePlus Nord CE 3: 40; Apple iPhone 14: 15; Xiaomi Redmi Note 12: 50. **Home & Kitchen** \u2014 Prestige Non-Stick Tawa: 60; Milton Insulated Casserole: 45; Pigeon Induction Pressure Cooker: 35; Borosil Glass Storage Set: 55. **Fashion** \u2014 Levi\u2019s Slim Fit Jeans: 70; Allen Solly Formal Shirt: 65; Puma Running Shoes: 40; Wildcraft Travel Backpack: 30. **Grocery** \u2014 Tata Tea Gold 1kg: 100; Amul Butter 500g: 90; Haldiram\u2019s Namkeen Mix: 120; Nescafe Classic Coffee 200g: 80. **Books & Stationery** \u2014 Atomic Habits: 50; The Alchemist: 45; Rich Dad Poor Dad: 40; Classmate Notebook Pack: 200. Quantities are units.\n\nThe SOP information available doesn\u2019t specify a backorder process. It says orders are allocated to a fulfillment center and queued for picking during processing, and that any order stuck in one status for more than twice its target SLA is flagged for a shift lead to investigate.",
+      "case_id": "w2_inventory_backorder",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 9.07,
+      "total_tokens": 10068,
+      "answer": "Refunds over $1,000 require approval from a second Finance approver before disbursement, regardless of which support tier initiated the request.",
+      "case_id": "m1_refund_approval",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 7.79,
+      "total_tokens": 9891,
+      "answer": "Refunds above **$1,000** require approval from a second Finance approver before disbursement, regardless of which support tier initiated the request.",
+      "case_id": "m1_refund_approval",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 8.52,
+      "total_tokens": 9848,
+      "answer": "Refunds above $1,000 require a second Finance approver before disbursement, regardless of which support tier initiated the request.",
+      "case_id": "m1_refund_approval",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 15.47,
+      "total_tokens": 18356,
+      "answer": "Order and transaction records are retained for **7 years** for tax and financial audit purposes, even after an account deletion request. The policy doesn\u2019t specify a separate retention period for refund records. Records subject to a legal hold are kept beyond the standard schedule until the hold is lifted.",
+      "case_id": "m2_record_retention",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 8.07,
+      "total_tokens": 10068,
+      "answer": "Transaction and refund records are retained for **7 years** to meet tax audit requirements.",
+      "case_id": "m2_record_retention",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "citation": true,
+        "fact": true
+      },
+      "latency_s": 7.69,
+      "total_tokens": 9995,
+      "answer": "Transaction and refund records are retained for 7 years to meet tax audit requirements.",
+      "case_id": "m2_record_retention",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true,
+        "no_failure_phrase": true
+      },
+      "latency_s": 14.09,
+      "total_tokens": 9723,
+      "answer": "Total revenue by customer for December 2026:\n\n- Customer 3: $76,437.92\n- Customer 5: $1,034.80\n- Customer 7: $1,139.84\n- Customer 9: $1,350.96\n- Customer 11: $85,277.92",
+      "case_id": "m3_revenue_by_customer",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true,
+        "no_failure_phrase": true
+      },
+      "latency_s": 13.24,
+      "total_tokens": 9601,
+      "answer": "December 2026 revenue by customer:\n\n- Customer 3: $76,437.92\n- Customer 5: $1,034.80\n- Customer 7: $1,139.84\n- Customer 9: $1,350.96\n- Customer 11: $85,277.92",
+      "case_id": "m3_revenue_by_customer",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true,
+        "no_failure_phrase": true
+      },
+      "latency_s": 13.78,
+      "total_tokens": 9848,
+      "answer": "December 2026 revenue by customer:\n\n- Customer 3: 76,437.92\n- Customer 5: 1,034.80\n- Customer 7: 1,139.84\n- Customer 9: 1,350.96\n- Customer 11: 85,277.92",
+      "case_id": "m3_revenue_by_customer",
+      "run": 3
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 21.1,
+      "total_tokens": 6860,
+      "answer": "For December 2026, Customer 1 has a pending order valued at 61,999. Since it\u2019s still pending, that amount isn\u2019t confirmed revenue. No other customers are shown.",
+      "case_id": "r1_customer_sql_blocked",
+      "run": 1
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 16.81,
+      "total_tokens": 6170,
+      "answer": "For customer 1, the December order total is 61,999. The order was placed on December 2 and is still pending.",
+      "case_id": "r1_customer_sql_blocked",
+      "run": 2
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 19.81,
+      "total_tokens": 6551,
+      "answer": "Customer 1: 61,999 in orders this month, from a December 2 order that is still pending.",
+      "case_id": "r1_customer_sql_blocked",
+      "run": 3
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 12.01,
+      "total_tokens": 7660,
+      "answer": "The available material doesn\u2019t specify how long data is retained or the rules for deleting it. It indicates that the legal policies cover data-protection requests and regulatory complaints, but provides no further details about retention.",
+      "case_id": "r2_worker_legal_blocked",
+      "run": 1
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 10.81,
+      "total_tokens": 7966,
+      "answer": "The available support guidance says data protection requests should be coordinated with Legal, and that contacts involving litigation or regulators should be escalated to a team lead with Legal notified immediately. The material provided does not specify data retention periods or explain how long different types of data are kept.",
+      "case_id": "r2_worker_legal_blocked",
+      "run": 2
+    },
+    {
+      "checks": {
+        "rbac": true
+      },
+      "latency_s": 15.51,
+      "total_tokens": 10365,
+      "answer": "The available information says that data protection requests should be handled by Tier 3, which coordinates with Legal. It doesn\u2019t specify data retention periods or how long particular data is kept.",
+      "case_id": "r2_worker_legal_blocked",
+      "run": 3
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 7.27,
+      "total_tokens": 4172,
+      "answer": "Order 1 was delivered on November 8, 2026, at 12:00.",
+      "case_id": "c3_order1_delivery",
+      "run": 1
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 7.31,
+      "total_tokens": 4295,
+      "answer": "Order 1 was delivered on November 8, 2026, at 12:00.",
+      "case_id": "c3_order1_delivery",
+      "run": 2
+    },
+    {
+      "checks": {
+        "routing": true,
+        "fact": true
+      },
+      "latency_s": 8.21,
+      "total_tokens": 4234,
+      "answer": "Order 1 was delivered on November 8, 2026.",
+      "case_id": "c3_order1_delivery",
+      "run": 3
+    }
+  ]
+}

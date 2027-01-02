@@ -26,7 +26,7 @@
 
 services:
   postgres:
-    image: postgres:latest
+    image: postgres:18
     container_name: docker-postgre
     # Default 100 is exhausted by the API services' own pools alone (each
     # asyncpg.create_pool(...) call defaults to min_size=10, opened eagerly,
@@ -65,6 +65,20 @@ services:
       - "6333:6333"
     volumes:
       - qdrant-data:/qdrant/storage
+
+  # Model gateway for all agent LLM calls. Bound to localhost because it holds paid API keys.
+  litellm:
+    image: docker.litellm.ai/berriai/litellm:v1.117.0-rc.1
+    container_name: litellm
+    command: ["--config", "/app/config.yaml"]
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      GEMINI_API_KEY: ${GOOGLE_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
 
   auth-api:
     build:
